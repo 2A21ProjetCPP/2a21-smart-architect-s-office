@@ -1,0 +1,20 @@
+# ninja log v6
+21	218	7629102755353190	Gemployee_autogen/timestamp	a854f607ae23a0b3
+21	218	7629102755353190	Gemployee_autogen/mocs_compilation.cpp	a854f607ae23a0b3
+1275	1611	7628976263109864	CMakeFiles/Gemployee.dir/Gemployee_autogen/EWIEGA46WW/qrc_resources.cpp.obj	3babbb62ed544
+21	218	7629102755353190	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Gemployee_autogen/timestamp	a854f607ae23a0b3
+21	218	7629102755353190	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Gemployee_autogen/mocs_compilation.cpp	a854f607ae23a0b3
+1038	1250	7628976262194186	Gemployee_autogen/EWIEGA46WW/qrc_resources.cpp	6fcda78317ea364b
+1038	1250	7628976262194186	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Gemployee_autogen/EWIEGA46WW/qrc_resources.cpp	6fcda78317ea364b
+1270	3403	7628976263055285	CMakeFiles/Gemployee.dir/connection.cpp.obj	b4e467fbd274889e
+223	2154	7629102757363349	CMakeFiles/Gemployee.dir/employee.cpp.obj	a4bc9c071cb86f8d
+1061	4028	7629068383263759	CMakeFiles/Gemployee.dir/main.cpp.obj	f365ff95604f22e9
+1055	4059	7629068383203485	CMakeFiles/Gemployee.dir/Gemployee_autogen/mocs_compilation.cpp.obj	f8352dff991be320
+219	3411	7629102757332759	CMakeFiles/Gemployee.dir/gemployee.cpp.obj	fc8f7bc3be7d9bae
+3411	3677	7629102789244060	Gemployee.exe	48fd166c3e7f18b7
+52	269	7629108046254346	Gemployee_autogen/timestamp	a854f607ae23a0b3
+52	269	7629108046254346	Gemployee_autogen/mocs_compilation.cpp	a854f607ae23a0b3
+52	269	7629108046254346	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Gemployee_autogen/timestamp	a854f607ae23a0b3
+52	269	7629108046254346	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Gemployee_autogen/mocs_compilation.cpp	a854f607ae23a0b3
+270	3703	7629108048435115	CMakeFiles/Gemployee.dir/gemployee.cpp.obj	fc8f7bc3be7d9bae
+3703	4011	7629108082769425	Gemployee.exe	48fd166c3e7f18b7

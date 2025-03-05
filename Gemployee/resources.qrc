@@ -1,0 +1,23 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>Assets/add.png</file>
+        <file>Assets/arrow-down.png</file>
+        <file>Assets/back.png</file>
+        <file>Assets/clientslogo.png</file>
+        <file>Assets/employeeslogo.png</file>
+        <file>Assets/filled-profile.png</file>
+        <file>Assets/logo.png</file>
+        <file>Assets/logoutlogo.png</file>
+        <file>Assets/pdf.png</file>
+        <file>Assets/planlogo.png</file>
+        <file>Assets/profil.png</file>
+        <file>Assets/profile.png</file>
+        <file>Assets/projectlogo.png</file>
+        <file>Assets/providerlogo.png</file>
+        <file>Assets/ressourceslogo.png</file>
+        <file>Assets/search.png</file>
+        <file>Assets/sort.png</file>
+        <file>Assets/yellow.png</file>
+        <file>Assets/image.png</file>
+    </qresource>
+</RCC>
