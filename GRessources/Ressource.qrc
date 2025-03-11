@@ -1,0 +1,26 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>accountlogo.png</file>
+        <file>addressources.png</file>
+        <file>clientslogo.png</file>
+        <file>employeeslogo.png</file>
+        <file>graphressources.png</file>
+        <file>graphressources2.png</file>
+        <file>logo.png</file>
+        <file>logoutlogo.png</file>
+        <file>pdfressources.png</file>
+        <file>planlogo.png</file>
+        <file>projectlogo.png</file>
+        <file>providerlogo.png</file>
+        <file>ressourceslogo.png</file>
+        <file>searchressources.png</file>
+        <file>sortressources.png</file>
+        <file>51-min.jpg</file>
+        <file>check.png</file>
+        <file>OIP.jpg</file>
+        <file>R.jpg</file>
+        <file>Refresh.png</file>
+        <file>change.png</file>
+        <file>a background that matches the existing elements in the screenshot.png</file>
+    </qresource>
+</RCC>

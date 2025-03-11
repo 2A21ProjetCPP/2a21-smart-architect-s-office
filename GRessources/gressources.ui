@@ -1,0 +1,1440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GRessources</class>
+ <widget class="QMainWindow" name="GRessources">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1531</width>
+    <height>1163</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>GRessources</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true"/>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+     <widget class="QFrame" name="frame">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>263</width>
+        <height>102</height>
+       </size>
+      </property>
+      <property name="cursor">
+       <cursorShape>ArrowCursor</cursorShape>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame {
+                     min-width: 261px;
+                     max-width: 261px;
+                     min-height: 100px;
+                     max-height: 1150px;
+background-color: rgb(130, 130, 130);
+                     }
+</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+      <widget class="QPushButton" name="pushButton_13">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>760</y>
+         <width>261</width>
+         <height>80</height>
+        </rect>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+font-family:sans-serif;
+font-size:16px;
+color:#FFFFE7;
+background-color:transparent;
+border:none;
+min-height:80px;
+text-align:left;
+padding-left:80px;
+}
+QPushButton:hover{
+background-color: rgb(116, 116, 116);
+}
+
+</string>
+       </property>
+       <property name="text">
+        <string> Log Out</string>
+       </property>
+       <property name="icon">
+        <iconset resource="Ressource.qrc">
+         <normaloff>:/icons/logoutlogo.png</normaloff>:/icons/logoutlogo.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_8">
+       <property name="geometry">
+        <rect>
+         <x>-9</x>
+         <y>550</y>
+         <width>271</width>
+         <height>80</height>
+        </rect>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+font-family:sans-serif;
+font-size:16px;
+color:#FFFFE7;
+background-color:transparent;
+border:none;
+min-height:80px;
+text-align:left;
+padding-left:80px;
+}
+QPushButton:hover{
+background-color: rgb(116, 116, 116);
+
+}
+
+</string>
+       </property>
+       <property name="text">
+        <string>Supplier</string>
+       </property>
+       <property name="icon">
+        <iconset resource="Ressource.qrc">
+         <normaloff>:/icons/providerlogo.png</normaloff>:/icons/providerlogo.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_6">
+       <property name="geometry">
+        <rect>
+         <x>-9</x>
+         <y>390</y>
+         <width>271</width>
+         <height>80</height>
+        </rect>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+font-family:sans-serif;
+font-size:16px;
+color:#FFFFE7;
+background-color:transparent;
+border:none;
+min-height:80px;
+text-align:left;
+padding-left:80px;
+}
+QPushButton:hover{
+	
+	background-color: rgb(116, 116, 116);
+}
+
+</string>
+       </property>
+       <property name="text">
+        <string> Clients</string>
+       </property>
+       <property name="icon">
+        <iconset resource="Ressource.qrc">
+         <normaloff>:/icons/clientslogo.png</normaloff>:/icons/clientslogo.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_5">
+       <property name="geometry">
+        <rect>
+         <x>-9</x>
+         <y>300</y>
+         <width>271</width>
+         <height>80</height>
+        </rect>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+font-family:sans-serif;
+font-size:16px;
+color:#FFFFE7;
+background-color:transparent;
+border:none;
+min-height:80px;
+text-align:left;
+padding-left:80px;
+}
+QPushButton:hover{
+background-color: rgb(116, 116, 116);
+}
+
+</string>
+       </property>
+       <property name="text">
+        <string> Employees</string>
+       </property>
+       <property name="icon">
+        <iconset resource="Ressource.qrc">
+         <normaloff>:/icons/employeeslogo.png</normaloff>:/icons/employeeslogo.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_3">
+       <property name="geometry">
+        <rect>
+         <x>-10</x>
+         <y>150</y>
+         <width>271</width>
+         <height>80</height>
+        </rect>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+font-family:sans-serif;
+font-size:16px;
+color:#FFFFE7;
+background-color:transparent;
+border:none;
+min-height:80px;
+text-align:left;
+padding-left:80px;
+}
+QPushButton:hover{
+background-color: rgb(116, 116, 116);
+}
+
+</string>
+       </property>
+       <property name="text">
+        <string> Projects</string>
+       </property>
+       <property name="icon">
+        <iconset resource="Ressource.qrc">
+         <normaloff>:/icons/projectlogo.png</normaloff>:/icons/projectlogo.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_4">
+       <property name="geometry">
+        <rect>
+         <x>-10</x>
+         <y>230</y>
+         <width>271</width>
+         <height>80</height>
+        </rect>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+font-family:sans-serif;
+font-size:16px;
+color:#FFFFE7;
+background-color:transparent;
+border:none;
+min-height:80px;
+text-align:left;
+padding-left:80px;
+}
+QPushButton:hover{
+background-color: rgb(116, 116, 116);
+}
+
+</string>
+       </property>
+       <property name="text">
+        <string> Constructions Sites</string>
+       </property>
+       <property name="icon">
+        <iconset resource="Ressource.qrc">
+         <normaloff>:/icons/planlogo.png</normaloff>:/icons/planlogo.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_7">
+       <property name="geometry">
+        <rect>
+         <x>-9</x>
+         <y>470</y>
+         <width>271</width>
+         <height>80</height>
+        </rect>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+font-family:sans-serif;
+font-size:16px;
+color:#FFFFE7;
+background-color:#929292;
+border:none;
+min-height:80px;
+text-align:left;
+padding-left:80px;
+}
+QPushButton:hover{
+background-color:#929292;
+min-height:80px
+}
+
+</string>
+       </property>
+       <property name="text">
+        <string> Ressources</string>
+       </property>
+       <property name="icon">
+        <iconset resource="Ressource.qrc">
+         <normaloff>:/icons/ressourceslogo.png</normaloff>:/icons/ressourceslogo.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>20</y>
+         <width>101</width>
+         <height>91</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+background-color:transparent;
+border:null;
+min-width:50px;
+min-height:50px;
+}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="Ressource.qrc">
+         <normaloff>:/icons/logo.png</normaloff>:/icons/logo.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>150</width>
+         <height>150</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_38">
+       <property name="geometry">
+        <rect>
+         <x>100</x>
+         <y>10</y>
+         <width>261</width>
+         <height>100</height>
+        </rect>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>261</width>
+         <height>100</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">font: 9pt &quot;Segoe Script&quot;;
+color:rgb(255, 170, 0);</string>
+       </property>
+       <property name="text">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;Maquette+&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="styleSheet">
+       <string notr="true">QStackedWidget
+{
+border-radius:8px;
+border:1px solid #ffb43e
+}</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::Box</enum>
+      </property>
+      <widget class="QWidget" name="page">
+       <property name="styleSheet">
+        <string notr="true">QScrollBar:vertical{
+    border:none;
+    background-color: rgb(255, 170, 0);
+    width:14px;
+    margin:15px 0 15px 0;
+    border-radius:0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: rgb(198, 121, 27);
+    min-height:30px;
+    border-radius:7px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: rgb(255, 141, 137);
+}
+
+QScrollBar::handle:vertical:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::sub-line:vertical {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    height:15px;
+    border-top-left-radius:7px;
+    border-top-right-radius:7px;
+    subcontrol-position:top;
+    subcontrol-origin:margin;
+}
+
+QScrollBar::sub-line:vertical:hover {
+    background-color: rgb(233, 169, 18);
+}
+
+QScrollBar::sub-line:vertical:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::add-line:vertical {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    height:15px;
+    border-bottom-left-radius:7px;
+    border-bottom-right-radius:7px;
+    subcontrol-position:bottom;
+    subcontrol-origin:margin;
+}
+
+QScrollBar::add-line:vertical:hover {
+    background-color: rgb(233, 169, 18);
+}
+
+QScrollBar::add-line:vertical:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical {
+    background:none;
+}
+
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background:none;
+}
+
+QScrollBar:horizontal {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    height:14px;
+    margin:0 15px 0 15px;
+    border-radius:0px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: rgb(198, 121, 27);
+    min-width:30px;
+    border-radius:7px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: rgb(255, 141, 137);
+}
+
+QScrollBar::handle:horizontal:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::sub-line:horizontal {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    width:15px;
+    border-top-left-radius:7px;
+    border-top-right-radius:7px;
+    subcontrol-position:left;
+    subcontrol-origin:margin;
+}
+
+QScrollBar::sub-line:horizontal:hover {
+    background-color: rgb(233, 169, 18);
+}
+
+QScrollBar::sub-line:horizontal:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::add-line:horizontal {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    width:15px;
+    border-bottom-left-radius:7px;
+    border-bottom-right-radius:7px;
+    subcontrol-position:right;
+    subcontrol-origin:margin;
+}
+
+QScrollBar::add-line:horizontal:hover {
+    background-color: rgb(233, 169, 18);
+}
+
+QScrollBar::add-line:horizontal:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::up-arrow:horizontal, QScrollBar::down-arrow:horizontal {
+    background:none;
+}
+
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background:none;
+}
+</string>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout">
+        <item>
+         <widget class="QScrollArea" name="scrollArea">
+          <property name="styleSheet">
+           <string notr="true">QScrollArea{
+background:none;
+}
+QScrollBar:vertical{
+    border:none;
+    background-color: rgb(255, 170, 0);
+    width:14px;
+    margin:15px 0 15px 0;
+    border-radius:0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: rgb(198, 121, 27);
+    min-height:30px;
+    border-radius:7px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: rgb(255, 141, 137);
+}
+
+QScrollBar::handle:vertical:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::sub-line:vertical {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    height:15px;
+    border-top-left-radius:7px;
+    border-top-right-radius:7px;
+    subcontrol-position:top;
+    subcontrol-origin:margin;
+}
+
+QScrollBar::sub-line:vertical:hover {
+    background-color: rgb(233, 169, 18);
+}
+
+QScrollBar::sub-line:vertical:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::add-line:vertical {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    height:15px;
+    border-bottom-left-radius:7px;
+    border-bottom-right-radius:7px;
+    subcontrol-position:bottom;
+    subcontrol-origin:margin;
+}
+
+QScrollBar::add-line:vertical:hover {
+    background-color: rgb(233, 169, 18);
+}
+
+QScrollBar::add-line:vertical:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical {
+    background:none;
+}
+
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background:none;
+}
+
+QScrollBar:horizontal {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    height:14px;
+    margin:0 15px 0 15px;
+    border-radius:0px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: rgb(198, 121, 27);
+    min-width:30px;
+    border-radius:7px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: rgb(255, 141, 137);
+}
+
+QScrollBar::handle:horizontal:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::sub-line:horizontal {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    width:15px;
+    border-top-left-radius:7px;
+    border-top-right-radius:7px;
+    subcontrol-position:left;
+    subcontrol-origin:margin;
+}
+
+QScrollBar::sub-line:horizontal:hover {
+    background-color: rgb(233, 169, 18);
+}
+
+QScrollBar::sub-line:horizontal:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::add-line:horizontal {
+    border:none;
+    background-color: rgb(255, 170, 0);
+    width:15px;
+    border-bottom-left-radius:7px;
+    border-bottom-right-radius:7px;
+    subcontrol-position:right;
+    subcontrol-origin:margin;
+}
+
+QScrollBar::add-line:horizontal:hover {
+    background-color: rgb(233, 169, 18);
+}
+
+QScrollBar::add-line:horizontal:pressed {
+    background-color: rgb(255, 122, 5);
+}
+
+QScrollBar::up-arrow:horizontal, QScrollBar::down-arrow:horizontal {
+    background:none;
+}
+
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background:none;
+}
+</string>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::Shape::NoFrame</enum>
+          </property>
+          <property name="lineWidth">
+           <number>0</number>
+          </property>
+          <property name="widgetResizable">
+           <bool>true</bool>
+          </property>
+          <widget class="QWidget" name="scrollAreaWidgetContents">
+           <property name="geometry">
+            <rect>
+             <x>0</x>
+             <y>0</y>
+             <width>1222</width>
+             <height>1222</height>
+            </rect>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_2">
+            <item>
+             <widget class="QFrame" name="frame_2">
+              <property name="minimumSize">
+               <size>
+                <width>1200</width>
+                <height>1200</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background:transparent;</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::Shape::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Shadow::Raised</enum>
+              </property>
+              <widget class="QPushButton" name="pushButton_10">
+               <property name="geometry">
+                <rect>
+                 <x>320</x>
+                 <y>60</y>
+                 <width>50</width>
+                 <height>50</height>
+                </rect>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>141</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="whatsThis">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton{
+background-color:transparent;
+border:null;
+min-width:50px;
+min-height:50px;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="Ressource.qrc">
+                 <normaloff>:/icons/sortressources.png</normaloff>:/icons/sortressources.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>40</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </widget>
+              <widget class="QTableWidget" name="tableView">
+               <property name="geometry">
+                <rect>
+                 <x>20</x>
+                 <y>120</y>
+                 <width>501</width>
+                 <height>351</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">  QHeaderView::section {
+    background-color: #FFB43E;  
+    color: #FFFFFF;             
+    font-weight: bold;      
+    font-size: 14px;        
+    border: 1px solid #000000; 
+    padding: 5px;         
+    text-align: center;        
+    }
+</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::Shape::StyledPanel</enum>
+               </property>
+               <property name="lineWidth">
+                <number>2</number>
+               </property>
+               <column>
+                <property name="text">
+                 <string>ID</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Type</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Price</string>
+                </property>
+               </column>
+               <column>
+                <property name="text">
+                 <string>Quantity</string>
+                </property>
+               </column>
+              </widget>
+              <widget class="QLineEdit" name="lE_SearchR">
+               <property name="geometry">
+                <rect>
+                 <x>80</x>
+                 <y>70</y>
+                 <width>181</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="toolTip">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;search...&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+               <property name="whatsThis">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;search...&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">border-radius:8px;
+border:1px solid #ffb43e</string>
+               </property>
+               <property name="placeholderText">
+                <string>Search for Ressource...</string>
+               </property>
+              </widget>
+              <widget class="QPushButton" name="pushButton_9">
+               <property name="geometry">
+                <rect>
+                 <x>270</x>
+                 <y>60</y>
+                 <width>50</width>
+                 <height>50</height>
+                </rect>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>141</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="whatsThis">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton{
+background-color:transparent;
+border:null;
+min-width:50px;
+min-height:50px;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="Ressource.qrc">
+                 <normaloff>:/icons/searchressources.png</normaloff>:/icons/searchressources.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>40</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_28">
+               <property name="geometry">
+                <rect>
+                 <x>20</x>
+                 <y>70</y>
+                 <width>61</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: 9pt &quot;Rockwell&quot;;
+</string>
+               </property>
+               <property name="text">
+                <string>Search</string>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_10">
+               <property name="geometry">
+                <rect>
+                 <x>170</x>
+                 <y>0</y>
+                 <width>231</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: 9pt &quot;Rockwell&quot;;
+color:rgb(255, 170, 0);</string>
+               </property>
+               <property name="text">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;LIST Ressources&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+              </widget>
+              <widget class="QPushButton" name="RefreshButton">
+               <property name="geometry">
+                <rect>
+                 <x>440</x>
+                 <y>70</y>
+                 <width>111</width>
+                 <height>41</height>
+                </rect>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>141</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="whatsThis">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton {
+    background-color: #FFB43E;
+    color: white;
+    font: bold 14px &quot;Segoe UI&quot;;
+    border: 2px solid #E69A2D;
+    border-radius: 8px;
+    padding: 8px 16px;
+    outline: none;
+}
+
+QPushButton:hover {
+    background-color: #E69A2D;
+    border-color: #D68926;
+}
+
+QPushButton:pressed {
+    background-color: #D68926;
+    border-color: #B57420;
+    padding-top: 10px; /* Slight press effect */
+}
+
+QPushButton:disabled {
+    background-color: #B0B0B0;
+    border-color: #909090;
+    color: #F0F0F0;
+}</string>
+               </property>
+               <property name="text">
+                <string>REFRESH</string>
+               </property>
+               <property name="icon">
+                <iconset resource="Ressource.qrc">
+                 <normaloff>:/icons/Refresh.png</normaloff>:/icons/Refresh.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>18</width>
+                 <height>18</height>
+                </size>
+               </property>
+              </widget>
+              <widget class="QPushButton" name="pushButton_2">
+               <property name="geometry">
+                <rect>
+                 <x>380</x>
+                 <y>60</y>
+                 <width>50</width>
+                 <height>50</height>
+                </rect>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton{
+background-color:transparent;
+border:null;
+min-width:50px;
+min-height:50px;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="Ressource.qrc">
+                 <normaloff>:/icons/pdfressources.png</normaloff>:/icons/pdfressources.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>40</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_11">
+               <property name="geometry">
+                <rect>
+                 <x>770</x>
+                 <y>0</y>
+                 <width>351</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: 9pt &quot;Rockwell&quot;;
+color:rgb(255, 170, 0);</string>
+               </property>
+               <property name="text">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;ADD/UPDATE Ressources&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+              </widget>
+              <widget class="Line" name="line_5">
+               <property name="geometry">
+                <rect>
+                 <x>600</x>
+                 <y>0</y>
+                 <width>3</width>
+                 <height>1200</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: rgb(255, 170, 0);
+min-width: 0px;
+                     max-width: 10px;</string>
+               </property>
+               <property name="lineWidth">
+                <number>2</number>
+               </property>
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_29">
+               <property name="geometry">
+                <rect>
+                 <x>770</x>
+                 <y>270</y>
+                 <width>61</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: 9pt &quot;Rockwell&quot;;
+</string>
+               </property>
+               <property name="text">
+                <string>Quantity</string>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_30">
+               <property name="geometry">
+                <rect>
+                 <x>770</x>
+                 <y>190</y>
+                 <width>61</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: 9pt &quot;Rockwell&quot;;
+</string>
+               </property>
+               <property name="text">
+                <string>Price</string>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_31">
+               <property name="geometry">
+                <rect>
+                 <x>770</x>
+                 <y>110</y>
+                 <width>61</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: 9pt &quot;Rockwell&quot;;
+</string>
+               </property>
+               <property name="text">
+                <string>Type</string>
+               </property>
+              </widget>
+              <widget class="QLineEdit" name="lineEditType">
+               <property name="geometry">
+                <rect>
+                 <x>870</x>
+                 <y>110</y>
+                 <width>171</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">border-radius:8px;
+border:1px solid #ffb43e</string>
+               </property>
+               <property name="placeholderText">
+                <string>Sol...</string>
+               </property>
+              </widget>
+              <widget class="QLineEdit" name="lineEditPrix">
+               <property name="geometry">
+                <rect>
+                 <x>870</x>
+                 <y>190</y>
+                 <width>171</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">border-radius:8px;
+border:1px solid #ffb43e</string>
+               </property>
+               <property name="placeholderText">
+                <string>548...</string>
+               </property>
+              </widget>
+              <widget class="QLineEdit" name="lineEditQuantity">
+               <property name="geometry">
+                <rect>
+                 <x>870</x>
+                 <y>270</y>
+                 <width>171</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">border-radius:8px;
+border:1px solid #ffb43e</string>
+               </property>
+               <property name="placeholderText">
+                <string>50...</string>
+               </property>
+              </widget>
+              <widget class="QPushButton" name="ADDButton">
+               <property name="geometry">
+                <rect>
+                 <x>760</x>
+                 <y>360</y>
+                 <width>111</width>
+                 <height>41</height>
+                </rect>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>141</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="whatsThis">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton {
+    background-color: #FFB43E;
+    color: white;
+    font: bold 14px &quot;Segoe UI&quot;;
+    border: 2px solid #E69A2D;
+    border-radius: 8px;
+    padding: 8px 16px;
+    outline: none;
+}
+
+QPushButton:hover {
+    background-color: #E69A2D;
+    border-color: #D68926;
+}
+
+QPushButton:pressed {
+    background-color: #D68926;
+    border-color: #B57420;
+    padding-top: 10px; /* Slight press effect */
+}
+
+QPushButton:disabled {
+    background-color: #B0B0B0;
+    border-color: #909090;
+    color: #F0F0F0;
+}</string>
+               </property>
+               <property name="text">
+                <string>ADD</string>
+               </property>
+               <property name="icon">
+                <iconset resource="Ressource.qrc">
+                 <normaloff>:/icons/check.png</normaloff>:/icons/check.png</iconset>
+               </property>
+              </widget>
+              <widget class="Line" name="line_4">
+               <property name="geometry">
+                <rect>
+                 <x>-10</x>
+                 <y>490</y>
+                 <width>1291</width>
+                 <height>3</height>
+                </rect>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16777215</width>
+                 <height>12</height>
+                </size>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">background-color: rgb(255, 170, 0);
+min-height: 0px;
+                     max-height: 10px;</string>
+               </property>
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_12">
+               <property name="geometry">
+                <rect>
+                 <x>220</x>
+                 <y>500</y>
+                 <width>151</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: 9pt &quot;Rockwell&quot;;
+color:rgb(255, 170, 0);</string>
+               </property>
+               <property name="text">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;CHAT-BOT&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+              </widget>
+              <widget class="QLabel" name="label_13">
+               <property name="geometry">
+                <rect>
+                 <x>810</x>
+                 <y>500</y>
+                 <width>251</width>
+                 <height>31</height>
+                </rect>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">font: 9pt &quot;Rockwell&quot;;
+color:rgb(255, 170, 0);</string>
+               </property>
+               <property name="text">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;STATS Ressources&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+              </widget>
+              <widget class="QFrame" name="frame_3">
+               <property name="geometry">
+                <rect>
+                 <x>20</x>
+                 <y>540</y>
+                 <width>551</width>
+                 <height>441</height>
+                </rect>
+               </property>
+               <property name="cursor">
+                <cursorShape>WaitCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">border-radius:8px;
+background-image: url(:/icons/51-min.jpg);
+border:1px solid #ffb43e</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::Shape::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Shadow::Raised</enum>
+               </property>
+              </widget>
+              <widget class="QFrame" name="frame_4">
+               <property name="geometry">
+                <rect>
+                 <x>660</x>
+                 <y>590</y>
+                 <width>511</width>
+                 <height>311</height>
+                </rect>
+               </property>
+               <property name="cursor">
+                <cursorShape>WaitCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">border-radius:8px;
+background-image: url(:/icons/OIP.jpg);
+border:1px solid #ffb43e</string>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::Shape::StyledPanel</enum>
+               </property>
+               <property name="frameShadow">
+                <enum>QFrame::Shadow::Raised</enum>
+               </property>
+              </widget>
+              <widget class="QPushButton" name="UPDATEButton">
+               <property name="geometry">
+                <rect>
+                 <x>970</x>
+                 <y>360</y>
+                 <width>111</width>
+                 <height>41</height>
+                </rect>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>141</width>
+                 <height>16777215</height>
+                </size>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="whatsThis">
+                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton {
+    background-color: #FFB43E;
+    color: white;
+    font: bold 14px &quot;Segoe UI&quot;;
+    border: 2px solid #E69A2D;
+    border-radius: 8px;
+    padding: 8px 16px;
+    outline: none;
+}
+
+QPushButton:hover {
+    background-color: #E69A2D;
+    border-color: #D68926;
+}
+
+QPushButton:pressed {
+    background-color: #D68926;
+    border-color: #B57420;
+    padding-top: 10px; /* Slight press effect */
+}
+
+QPushButton:disabled {
+    background-color: #B0B0B0;
+    border-color: #909090;
+    color: #F0F0F0;
+}</string>
+               </property>
+               <property name="text">
+                <string>UPDATE</string>
+               </property>
+               <property name="icon">
+                <iconset resource="Ressource.qrc">
+                 <normaloff>:/icons/change.png</normaloff>:/icons/change.png</iconset>
+               </property>
+              </widget>
+              <widget class="QPushButton" name="pushButton_11">
+               <property name="geometry">
+                <rect>
+                 <x>1150</x>
+                 <y>0</y>
+                 <width>50</width>
+                 <height>50</height>
+                </rect>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton{
+background-color:transparent;
+border:null;
+min-width:50px;
+min-height:50px;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="Ressource.qrc">
+                 <normaloff>:/icons/accountlogo.png</normaloff>:/icons/accountlogo.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>40</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </widget>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_2"/>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources>
+  <include location="Ressource.qrc"/>
+ </resources>
+ <connections/>
+</ui>
