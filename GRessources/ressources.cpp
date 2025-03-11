@@ -48,27 +48,20 @@ bool Ressource::supprimer(QString ID)
 }
 void Ressource::ajout(Ui::GRessources *ui)
 {
-    // 1. Controle de saisie (input validation)
-    QString type = ui->lineEditType->text().trimmed();
-    QString prix = ui->lineEditPrix->text().trimmed();
-    QString quantite = ui->lineEditQuantity->text().trimmed();
+    QString type = ui->lineEditType->text();
+    QString prix = ui->lineEditPrix->text();
+    QString quantite = ui->lineEditQuantity->text();
 
     if (type.isEmpty() || prix.isEmpty() || quantite.isEmpty()) {
         QMessageBox::warning(nullptr, "Champs vides", "Veuillez remplir tous les champs !");
-        return; // Stop the function if inputs are empty
+        return;
     }
-
-    // Optionally: Check if prix and quantite are numbers
-    bool okPrix, okQuantite;
-    double prixValue = prix.toDouble(&okPrix);
-    int quantiteValue = quantite.toInt(&okQuantite);
-
-    if (!okPrix || !okQuantite || prixValue < 0 || quantiteValue < 0) {
-        QMessageBox::warning(nullptr, "Valeurs invalides", "Veuillez entrer des nombres valides pour le prix et la quantité !");
-        return; // Stop if invalid numbers
+    double prixValue = prix.toDouble();
+    int quantiteValue = quantite.toInt();
+    if (prixValue <= 0 || quantiteValue <= 0) {
+        QMessageBox::warning(nullptr, "Valeurs invalides", "Le prix et la quantité doivent être des nombres positifs !");
+        return;
     }
-
-    // 2. Database connection and insertion
     Connection c;
     c.dbase.open();
 
@@ -122,6 +115,35 @@ void Ressource::afficher(Ui::GRessources *ui)
 
     c.dbase.close();
 }
+void Ressource::tri(Ui::GRessources *ui)
+{
+    Connection c;
+
+
+    QSqlQuery query(c.dbase);
+    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX FROM RESSOURCES ORDER BY PRIX ASC");
+
+    if (query.exec()) {
+
+        ui->tableView->setRowCount(0);
+        int row = 0;
+        while (query.next()) {
+            ui->tableView->insertRow(row);
+            ui->tableView->setItem(row, 0, new QTableWidgetItem(QString::number(query.value("ID").toInt())));
+            ui->tableView->setItem(row, 1, new QTableWidgetItem(query.value("TYPE").toString()));
+            ui->tableView->setItem(row, 2, new QTableWidgetItem(QString::number(query.value("PRIX").toInt())));
+            ui->tableView->setItem(row, 3, new QTableWidgetItem(QString::number(query.value("QUANTITE").toInt())));
+
+            qDebug() << query.value("ID").toInt() << query.value("PRIX").toInt() << query.value("QUANTITE").toInt() << query.value("TYPE").toString();
+
+            row++;
+        }
+    } else {
+        qDebug() << "Query execution failed:" << query.lastError().text();
+    }
+
+    c.dbase.close();
+}
 
 bool Ressource::update(QString newPrice , QString newQuantity , QString newType , QString id)
 {
@@ -137,6 +159,35 @@ bool Ressource::update(QString newPrice , QString newQuantity , QString newType 
     } else {
         return false;
     }
+}
+void Ressource::search(Ui::GRessources *ui)
+{
+    QString searchType = ui->lineEditSearch->text().trimmed();
+    Connection c;
+    c.dbase.open();
+    QSqlQuery query;
+    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX FROM RESSOURCES WHERE TYPE = :type");
+    query.bindValue(":type", searchType);
+
+    if (query.exec()) {
+
+        ui->tableView->setRowCount(0);
+        int row = 0;
+        while (query.next()) {
+            ui->tableView->insertRow(row);
+            ui->tableView->setItem(row, 0, new QTableWidgetItem(QString::number(query.value("ID").toInt())));
+            ui->tableView->setItem(row, 1, new QTableWidgetItem(query.value("TYPE").toString()));
+            ui->tableView->setItem(row, 2, new QTableWidgetItem(QString::number(query.value("PRIX").toInt())));
+            ui->tableView->setItem(row, 3, new QTableWidgetItem(QString::number(query.value("QUANTITE").toInt())));
+
+            qDebug() << query.value("ID").toInt() << query.value("PRIX").toInt() << query.value("QUANTITE").toInt() << query.value("TYPE").toString();
+
+            row++;
+        }
+    } else {
+        qDebug() << "Query execution failed:" << query.lastError().text();
+    }
+    c.dbase.close();
 }
 
 

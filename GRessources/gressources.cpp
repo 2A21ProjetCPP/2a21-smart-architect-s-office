@@ -12,6 +12,8 @@ GRessources::GRessources(QWidget *parent)
     connect(ui->tableView , &QTableView::doubleClicked , this , &GRessources::onRowDoubleClicked);
     connect(ui->tableView, &QTableWidget::cellClicked, this, &GRessources::onTableRowSelected);
      connect(ui->UPDATEButton, &QPushButton::clicked, this, &GRessources::on_UPDATEButton_clicked);
+    connect(ui->pushButtonSort, &QPushButton::clicked, this, &GRessources::on_pushButtonSort_clicked);
+
 
 }
 
@@ -51,16 +53,13 @@ void GRessources::onRowDoubleClicked(const QModelIndex &index)
 }
 void GRessources::onTableRowSelected(int row, int column)
 {
-    Q_UNUSED(column); // Column is not needed
+    Q_UNUSED(column);
 
-    // Get data from the selected row (assuming ID is in column 0)
     selectedRow = row;
 
-    QString price = ui->tableView->item(row, 2)->text(); // Column 1: Price
-    QString quantity = ui->tableView->item(row, 3)->text(); // Column 2: Quantity
-    QString type = ui->tableView->item(row, 1)->text(); // Column 3: Type
-
-    // Populate QLineEdits
+    QString price = ui->tableView->item(row, 2)->text();
+    QString quantity = ui->tableView->item(row, 3)->text();
+    QString type = ui->tableView->item(row, 1)->text();
     ui->lineEditPrix->setText(price);
     ui->lineEditQuantity->setText(quantity);
     ui->lineEditType->setText(type);
@@ -72,33 +71,46 @@ void GRessources::onTableRowSelected(int row, int column)
 void GRessources::on_UPDATEButton_clicked()
 {
     if (selectedRow == -1) {
-        QMessageBox::warning(this, "Selection Error", "Please select a row first!");
+        QMessageBox::warning(this, "Erreur de sélection", "Veuillez sélectionner une ligne d'abord !");
         return;
     }
-
-    // Get updated values from QLineEdit fields
+    QString newType = ui->lineEditType->text();
     QString newPrice = ui->lineEditPrix->text();
     QString newQuantity = ui->lineEditQuantity->text();
-    QString newType = ui->lineEditType->text();
+    if (newType.isEmpty() || newPrice.isEmpty() || newQuantity.isEmpty()) {
+        QMessageBox::warning(this, "Champs vides", "Veuillez remplir tous les champs !");
+        return;
+    }
+    double priceValue = newPrice.toDouble();
+    int quantityValue = newQuantity.toInt();
 
-    // Get the ID directly from the table
-    QString id = ui->tableView->item(selectedRow, 0)->text(); // Column 0: ID
-
-    // Update the QTableWidget
+    if (priceValue <= 0 || quantityValue <= 0) {
+        QMessageBox::warning(this, "Valeurs invalides", "Le prix et la quantité doivent être des nombres positifs !");
+        return;
+    }
+    QString id = ui->tableView->item(selectedRow, 0)->text();
+    ui->tableView->setItem(selectedRow, 1, new QTableWidgetItem(newType));
     ui->tableView->setItem(selectedRow, 2, new QTableWidgetItem(newPrice));
     ui->tableView->setItem(selectedRow, 3, new QTableWidgetItem(newQuantity));
-    ui->tableView->setItem(selectedRow, 1, new QTableWidgetItem(newType));
-
-    // Update the database
-    bool test =R.update(newPrice , newQuantity , newType , id);
-    if (test)
-    {
-        QMessageBox::information(this, "Success", "Data updated successfully!");
-
+    bool success = R.update(newPrice, newQuantity, newType, id);
+    if (success) {
+        QMessageBox::information(this, "Succès", "Données mises à jour avec succès !");
+    } else {
+        QMessageBox::critical(this, "Erreur", "Échec de la mise à jour des données !");
     }
-    else{
-        QMessageBox::critical(this, "Error", "Failed to update data: ");
+}
 
-    }
+void GRessources::on_pushButtonSort_clicked()
+{
+    ui->tableView->clearContents();
+    R.tri(ui);
+}
+
+
+
+void GRessources::on_pushButtonSearch_clicked()
+{
+    ui->tableView->clearContents();
+    R.search(ui);
 }
 

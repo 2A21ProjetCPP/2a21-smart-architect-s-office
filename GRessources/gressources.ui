@@ -737,7 +737,7 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
               <property name="frameShadow">
                <enum>QFrame::Shadow::Raised</enum>
               </property>
-              <widget class="QPushButton" name="pushButton_10">
+              <widget class="QPushButton" name="pushButtonSort">
                <property name="geometry">
                 <rect>
                  <x>320</x>
@@ -828,7 +828,7 @@ min-height:50px;
                 </property>
                </column>
               </widget>
-              <widget class="QLineEdit" name="lE_SearchR">
+              <widget class="QLineEdit" name="lineEditSearch">
                <property name="geometry">
                 <rect>
                  <x>80</x>
@@ -851,7 +851,7 @@ border:1px solid #ffb43e</string>
                 <string>Search for Ressource...</string>
                </property>
               </widget>
-              <widget class="QPushButton" name="pushButton_9">
+              <widget class="QPushButton" name="pushButtonSearch">
                <property name="geometry">
                 <rect>
                  <x>270</x>

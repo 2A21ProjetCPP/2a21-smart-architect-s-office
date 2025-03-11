@@ -20,6 +20,8 @@ public:
     bool supprimer(QString ID);
     void ajout(Ui::GRessources *ui);
     void afficher(Ui::GRessources *ui);
+    void tri(Ui::GRessources *ui);
+    void search(Ui::GRessources *ui);
     bool update(QString newPrice , QString newQuantity , QString newType , QString id);
 private:
     int ID;

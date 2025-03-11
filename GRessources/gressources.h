@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include"ressources.h"
+#include <QSqlTableModel>
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class GRessources;
@@ -20,6 +21,7 @@ public:
     void onTableRowSelected(int row, int column);
     GRessources(QWidget *parent = nullptr);
     Ui::GRessources *ui;
+    QSqlTableModel *model;
     ~GRessources();
 
 private slots:
@@ -30,6 +32,10 @@ private slots:
     void on_RefreshButton_clicked();
 
     void on_UPDATEButton_clicked();
+
+    void on_pushButtonSort_clicked();
+
+    void on_pushButtonSearch_clicked();
 
 private:
 
