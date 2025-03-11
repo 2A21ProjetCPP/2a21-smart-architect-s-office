@@ -1,0 +1,26 @@
+<RCC>
+    <qresource prefix="/icon">
+        <file>accountlogo.png</file>
+        <file>addressources.png</file>
+        <file>clientslogo.png</file>
+        <file>employeeslogo.png</file>
+        <file>graphressources.png</file>
+        <file>graphressources2.png</file>
+        <file>logo.png</file>
+        <file>logoutlogo.png</file>
+        <file>planlogo.png</file>
+        <file>projectlogo.png</file>
+        <file>providerlogo.png</file>
+        <file>ressourceslogo.png</file>
+        <file>searchressources.png</file>
+        <file>sortressources.png</file>
+        <file>micro.png</file>
+        <file>afficher.png</file>
+        <file>envoye.png</file>
+        <file>591855.png</file>
+        <file>retour.png</file>
+        <file>stat.png</file>
+        <file>pdf.png</file>
+        <file>affiche.png</file>
+    </qresource>
+</RCC>
