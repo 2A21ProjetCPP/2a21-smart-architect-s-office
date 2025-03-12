@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/">
+        <file>accountlogo.png</file>
+        <file>assets.qrc</file>
+        <file>clientslogo.png</file>
+        <file>e8d67b28-f9ca-44c3-afbf-b9b1b6b6bf4c.jpg</file>
+        <file>employeeslogo.png</file>
+        <file>graphressources.png</file>
+        <file>logo.png</file>
+        <file>pdfressources.png</file>
+        <file>planlogo.png</file>
+        <file>projectlogo.png</file>
+        <file>providerlogo.png</file>
+        <file>ressourceslogo.png</file>
+        <file>Screenshot 2025-02-19 160237.png</file>
+    </qresource>
+</RCC>
