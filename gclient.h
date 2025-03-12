@@ -1,5 +1,5 @@
-#ifndef MAINWINDOW_H
-#define MAINWINDOW_H
+#ifndef GCLIENT_H
+#define GCLIENT_H
 
 #include <QMainWindow>
 #include "clients.h"
@@ -19,9 +19,9 @@ public:
 private slots:
     void on_ajouter_clicked();
 
-    void on_pushbutton_CANCEL_clicked();
+    void on_pushbutton_update_clicked();
 
-    void on_pushbutton_CANCEL_2_clicked();
+    void on_pushbutton_delete_clicked();
 
     void on_tabc_activated(const QModelIndex &index);
 
@@ -29,4 +29,4 @@ private:
     Ui::MainWindow *ui;
     Clients c;
 };
-#endif // MAINWINDOW_H
+#endif // GCLIENT_H

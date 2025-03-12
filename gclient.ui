@@ -40,8 +40,8 @@ background-color: rgb(95, 95, 95);</string>
       <widget class="QPushButton" name="pushButton_2">
        <property name="geometry">
         <rect>
-         <x>10</x>
-         <y>340</y>
+         <x>20</x>
+         <y>490</y>
          <width>221</width>
          <height>80</height>
         </rect>
@@ -74,7 +74,7 @@ background-color:#929292;
        <property name="geometry">
         <rect>
          <x>-30</x>
-         <y>220</y>
+         <y>230</y>
          <width>301</width>
          <height>80</height>
         </rect>
@@ -107,7 +107,7 @@ background-color:#929292;
        <property name="geometry">
         <rect>
          <x>20</x>
-         <y>280</y>
+         <y>360</y>
          <width>221</width>
          <height>80</height>
         </rect>
@@ -140,7 +140,7 @@ background-color:#929292;
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>400</y>
+         <y>420</y>
          <width>231</width>
          <height>80</height>
         </rect>
@@ -174,7 +174,7 @@ background-color:#929292;
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>460</y>
+         <y>300</y>
          <width>251</width>
          <height>80</height>
         </rect>
@@ -216,7 +216,6 @@ background-color:#929292;
         <font>
          <family>sans-serif</family>
          <pointsize>-1</pointsize>
-         <weight>50</weight>
          <bold>false</bold>
          <strikeout>false</strikeout>
         </font>
@@ -249,7 +248,7 @@ background-color:#929292;
        <property name="geometry">
         <rect>
          <x>140</x>
-         <y>550</y>
+         <y>610</y>
          <width>93</width>
          <height>29</height>
         </rect>
@@ -510,7 +509,6 @@ background-color:#929292;
          <font>
           <family>sans-serif</family>
           <pointsize>-1</pointsize>
-          <weight>50</weight>
           <bold>false</bold>
           <strikeout>false</strikeout>
          </font>
@@ -578,7 +576,7 @@ color:rgb(255, 170, 0);</string>
        <property name="geometry">
         <rect>
          <x>0</x>
-         <y>50</y>
+         <y>20</y>
          <width>241</width>
          <height>171</height>
         </rect>
@@ -617,8 +615,8 @@ background-color:#929292;
      <widget class="QPushButton" name="pushbutton_add">
       <property name="geometry">
        <rect>
-        <x>440</x>
-        <y>40</y>
+        <x>400</x>
+        <y>30</y>
         <width>161</width>
         <height>41</height>
        </rect>
@@ -627,7 +625,6 @@ background-color:#929292;
        <font>
         <family>Segoe UI</family>
         <pointsize>-1</pointsize>
-        <weight>75</weight>
         <italic>false</italic>
         <bold>true</bold>
        </font>
@@ -749,48 +746,20 @@ QPushButton#pushButton_TRI1:disabled {
      <widget class="QFrame" name="frame">
       <property name="geometry">
        <rect>
-        <x>310</x>
-        <y>90</y>
-        <width>371</width>
-        <height>611</height>
+        <x>300</x>
+        <y>80</y>
+        <width>381</width>
+        <height>621</height>
        </rect>
       </property>
       <property name="frameShape">
-       <enum>QFrame::NoFrame</enum>
+       <enum>QFrame::Shape::NoFrame</enum>
       </property>
-      <widget class="QLabel" name="label_3">
-       <property name="geometry">
-        <rect>
-         <x>20</x>
-         <y>30</y>
-         <width>131</width>
-         <height>20</height>
-        </rect>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>11</pointsize>
-        </font>
-       </property>
-       <property name="text">
-        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:11pt;&quot;&gt;Your ID:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-       </property>
-      </widget>
-      <widget class="QLineEdit" name="idc">
-       <property name="geometry">
-        <rect>
-         <x>160</x>
-         <y>30</y>
-         <width>171</width>
-         <height>31</height>
-        </rect>
-       </property>
-      </widget>
       <widget class="QLabel" name="label_4">
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>100</y>
+         <y>50</y>
          <width>91</width>
          <height>20</height>
         </rect>
@@ -808,7 +777,7 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>180</y>
+         <y>120</y>
          <width>81</width>
          <height>20</height>
         </rect>
@@ -826,7 +795,7 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="geometry">
         <rect>
          <x>160</x>
-         <y>100</y>
+         <y>50</y>
          <width>171</width>
          <height>31</height>
         </rect>
@@ -836,7 +805,7 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="geometry">
         <rect>
          <x>20</x>
-         <y>240</y>
+         <y>190</y>
          <width>63</width>
          <height>20</height>
         </rect>
@@ -854,7 +823,7 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>320</y>
+         <y>270</y>
          <width>131</width>
          <height>20</height>
         </rect>
@@ -872,7 +841,7 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>400</y>
+         <y>350</y>
          <width>171</width>
          <height>21</height>
         </rect>
@@ -890,7 +859,7 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="geometry">
         <rect>
          <x>160</x>
-         <y>170</y>
+         <y>120</y>
          <width>171</width>
          <height>31</height>
         </rect>
@@ -900,7 +869,7 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="geometry">
         <rect>
          <x>160</x>
-         <y>240</y>
+         <y>190</y>
          <width>171</width>
          <height>31</height>
         </rect>
@@ -910,7 +879,7 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="geometry">
         <rect>
          <x>160</x>
-         <y>320</y>
+         <y>270</y>
          <width>171</width>
          <height>26</height>
         </rect>
@@ -919,8 +888,8 @@ QPushButton#pushButton_TRI1:disabled {
       <widget class="QDateEdit" name="datec">
        <property name="geometry">
         <rect>
-         <x>170</x>
-         <y>400</y>
+         <x>180</x>
+         <y>340</y>
          <width>161</width>
          <height>31</height>
         </rect>
@@ -938,13 +907,12 @@ QPushButton#pushButton_TRI1:disabled {
        <property name="font">
         <font>
          <family>Segoe UI</family>
-         <weight>75</weight>
          <italic>false</italic>
          <bold>true</bold>
         </font>
        </property>
        <property name="styleSheet">
-        <string notr="true">QPushButton#pushbutton_CANCEL {
+        <string notr="true">QPushButton#pushbutton_ajouter {
     background-color: #FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
@@ -954,18 +922,18 @@ QPushButton#pushButton_TRI1:disabled {
     outline: none;
 }
 
-QPushButton#pushbutton_CANCEL:hover {
+QPushButton#pushbutton_ajouter:hover {
     background-color: #E69A2D;
     border-color: #D68926;
 }
 
-QPushButton#pushbutton_CANCEL:pressed {
+QPushButton#pushbutton_ajouter:pressed {
     background-color: #D68926;
     border-color: #B57420;
     padding-top: 10px; /* Slight press effect */
 }
 
-QPushButton#pushbutton_CANCEL:disabled {
+QPushButton#pushbutton_ajouter:disabled {
     background-color: #B0B0B0;
     border-color: #909090;
     color: #F0F0F0;
@@ -975,7 +943,7 @@ QPushButton#pushbutton_CANCEL:disabled {
         <string>ADD </string>
        </property>
       </widget>
-      <widget class="QPushButton" name="pushbutton_CANCEL">
+      <widget class="QPushButton" name="pushbutton_update">
        <property name="geometry">
         <rect>
          <x>200</x>
@@ -988,13 +956,12 @@ QPushButton#pushbutton_CANCEL:disabled {
         <font>
          <family>Segoe UI</family>
          <pointsize>-1</pointsize>
-         <weight>75</weight>
          <italic>false</italic>
          <bold>true</bold>
         </font>
        </property>
        <property name="styleSheet">
-        <string notr="true">QPushButton#pushbutton_CANCEL {
+        <string notr="true">QPushButton#pushbutton_update {
     background-color: #FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
@@ -1004,18 +971,18 @@ QPushButton#pushbutton_CANCEL:disabled {
     outline: none;
 }
 
-QPushButton#pushbutton_CANCEL:hover {
+QPushButton#pushbutton_update:hover {
     background-color: #E69A2D;
     border-color: #D68926;
 }
 
-QPushButton#pushbutton_CANCEL:pressed {
+QPushButton#pushbutton_update:pressed {
     background-color: #D68926;
     border-color: #B57420;
     padding-top: 10px; /* Slight press effect */
 }
 
-QPushButton#pushbutton_CANCEL:disabled {
+QPushButton#pushbutton_update:disabled {
     background-color: #B0B0B0;
     border-color: #909090;
     color: #F0F0F0;
@@ -1038,7 +1005,6 @@ QPushButton#pushbutton_CANCEL:disabled {
       <property name="font">
        <font>
         <pointsize>12</pointsize>
-        <weight>50</weight>
         <italic>false</italic>
         <bold>false</bold>
        </font>
@@ -1083,7 +1049,6 @@ QPushButton#pushbutton_CANCEL:disabled {
        <font>
         <family>Segoe UI</family>
         <pointsize>-1</pointsize>
-        <weight>75</weight>
         <italic>false</italic>
         <bold>true</bold>
        </font>
@@ -1152,7 +1117,7 @@ QPushButton#pushbutton_SEARCH:disabled {
        </property>
       </item>
      </widget>
-     <widget class="QPushButton" name="pushbutton_CANCEL_2">
+     <widget class="QPushButton" name="pushbutton_delete">
       <property name="geometry">
        <rect>
         <x>1370</x>
@@ -1165,13 +1130,12 @@ QPushButton#pushbutton_SEARCH:disabled {
        <font>
         <family>Segoe UI</family>
         <pointsize>-1</pointsize>
-        <weight>75</weight>
         <italic>false</italic>
         <bold>true</bold>
        </font>
       </property>
       <property name="styleSheet">
-       <string notr="true">QPushButton#pushbutton_CANCEL_2{
+       <string notr="true">QPushButton#pushbutton_delete{
     background-color: #FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
@@ -1181,18 +1145,18 @@ QPushButton#pushbutton_SEARCH:disabled {
     outline: none;
 }
 
-QPushButton#pushbutton_CANCEL_2:hover {
+QPushButton#pushbutton_delete:hover {
     background-color: #E69A2D;
     border-color: #D68926;
 }
 
-QPushButton#pushbutton_CANCEL_2:pressed {
+QPushButton#pushbutton_delete:pressed {
     background-color: #D68926;
     border-color: #B57420;
     padding-top: 10px; /* Slight press effect */
 }
 
-QPushButton#pushbutton_CANCEL_2:disabled {
+QPushButton#pushbutton_delete:disabled {
     background-color: #B0B0B0;
     border-color: #909090;
     color: #F0F0F0;
@@ -1239,7 +1203,6 @@ QPushButton#pushbutton_CANCEL_2:disabled {
       <property name="font">
        <font>
         <pointsize>12</pointsize>
-        <weight>50</weight>
         <italic>false</italic>
         <bold>false</bold>
        </font>
@@ -1260,7 +1223,6 @@ QPushButton#pushbutton_CANCEL_2:disabled {
       <property name="font">
        <font>
         <pointsize>12</pointsize>
-        <weight>50</weight>
         <italic>false</italic>
         <bold>false</bold>
        </font>

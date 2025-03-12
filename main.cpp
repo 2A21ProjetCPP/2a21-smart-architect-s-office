@@ -1,4 +1,4 @@
-#include "mainwindow.h"
+#include "gclient.h"
 #include <QApplication>
 #include <QMessageBox>
 #include "connection.h"

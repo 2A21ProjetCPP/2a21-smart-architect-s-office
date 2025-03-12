@@ -18,16 +18,16 @@ DEFINES += QT_DEPRECATED_WARNINGS
 SOURCES += \
     clients.cpp \
     connection.cpp \
-    main.cpp \
-    mainwindow.cpp
+    gclient.cpp \
+    main.cpp
 
 HEADERS += \
     clients.h \
     connection.h \
-    mainwindow.h
+    gclient.h
 
 FORMS += \
-    mainwindow.ui
+    gclient.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
