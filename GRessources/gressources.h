@@ -2,8 +2,17 @@
 #define GRESSOURCES_H
 
 #include <QMainWindow>
-#include"ressources.h"
+#include "ressources.h"
 #include <QSqlTableModel>
+#include <QTextEdit>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QVBoxLayout>
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class GRessources;
@@ -16,28 +25,22 @@ class GRessources : public QMainWindow
 
 public:
     Ressource R;
-    int selectedRow=-1;
+    int selectedRow = -1;
     void onRowDoubleClicked(const QModelIndex &index);
     void onTableRowSelected(int row, int column);
-    GRessources(QWidget *parent = nullptr);
-    Ui::GRessources *ui;
-    QSqlTableModel *model;
+    explicit GRessources(QWidget *parent = nullptr);
     ~GRessources();
 
 private slots:
-
-
     void on_ADDButton_clicked();
-
     void on_RefreshButton_clicked();
-
     void on_UPDATEButton_clicked();
-
     void on_pushButtonSort_clicked();
-
     void on_pushButtonSearch_clicked();
 
 private:
-
+    Ui::GRessources *ui;
+    QSqlTableModel *model;
 };
+
 #endif // GRESSOURCES_H

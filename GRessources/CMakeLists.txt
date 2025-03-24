@@ -11,7 +11,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql)
-
+find_package(Qt6 REQUIRED COMPONENTS Charts Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network)
 
 set(PROJECT_SOURCES
         main.cpp
@@ -48,6 +49,8 @@ else()
 endif()
 
 target_link_libraries(Gressources PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql)
+target_link_libraries(Gressources PRIVATE Qt6::Charts Qt6::Widgets)
+target_link_libraries(Gressources PRIVATE Qt6::Core Qt6::Network Qt6::Widgets)
 
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

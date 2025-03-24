@@ -7,7 +7,7 @@
 class Ressource
 {
 public:
-    Ressource();
+    Ressource(){};
     int selectedRow=-1;
     int getID();
     int getQuantity();
@@ -22,6 +22,9 @@ public:
     void afficher(Ui::GRessources *ui);
     void tri(Ui::GRessources *ui);
     void search(Ui::GRessources *ui);
+    void generatePDF(Ui::GRessources *ui);
+    void generateStatistics(Ui::GRessources *ui);
+
     bool update(QString newPrice , QString newQuantity , QString newType , QString id);
 private:
     int ID;

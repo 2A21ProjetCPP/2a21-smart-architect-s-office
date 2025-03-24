@@ -991,7 +991,7 @@ QPushButton:disabled {
                 </size>
                </property>
               </widget>
-              <widget class="QPushButton" name="pushButton_2">
+              <widget class="QPushButton" name="generatePDF">
                <property name="geometry">
                 <rect>
                  <x>380</x>
@@ -1285,7 +1285,7 @@ color:rgb(255, 170, 0);</string>
                 <rect>
                  <x>20</x>
                  <y>540</y>
-                 <width>551</width>
+                 <width>561</width>
                  <height>441</height>
                 </rect>
                </property>
@@ -1294,7 +1294,6 @@ color:rgb(255, 170, 0);</string>
                </property>
                <property name="styleSheet">
                 <string notr="true">border-radius:8px;
-background-image: url(:/icons/51-min.jpg);
 border:1px solid #ffb43e</string>
                </property>
                <property name="frameShape">
@@ -1303,8 +1302,85 @@ border:1px solid #ffb43e</string>
                <property name="frameShadow">
                 <enum>QFrame::Shadow::Raised</enum>
                </property>
+               <widget class="QPlainTextEdit" name="chatHistory">
+                <property name="geometry">
+                 <rect>
+                  <x>12</x>
+                  <y>12</y>
+                  <width>541</width>
+                  <height>371</height>
+                 </rect>
+                </property>
+               </widget>
+               <widget class="QLineEdit" name="userInput">
+                <property name="geometry">
+                 <rect>
+                  <x>20</x>
+                  <y>390</y>
+                  <width>391</width>
+                  <height>41</height>
+                 </rect>
+                </property>
+               </widget>
+               <widget class="QPushButton" name="sendMessage">
+                <property name="geometry">
+                 <rect>
+                  <x>430</x>
+                  <y>390</y>
+                  <width>111</width>
+                  <height>41</height>
+                 </rect>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>141</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="whatsThis">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QPushButton {
+    background-color: #FFB43E;
+    color: white;
+    font: bold 14px &quot;Segoe UI&quot;;
+    border: 2px solid #E69A2D;
+    border-radius: 8px;
+    padding: 8px 16px;
+    outline: none;
+}
+
+QPushButton:hover {
+    background-color: #E69A2D;
+    border-color: #D68926;
+}
+
+QPushButton:pressed {
+    background-color: #D68926;
+    border-color: #B57420;
+    padding-top: 10px; /* Slight press effect */
+}
+
+QPushButton:disabled {
+    background-color: #B0B0B0;
+    border-color: #909090;
+    color: #F0F0F0;
+}</string>
+                </property>
+                <property name="text">
+                 <string>Send</string>
+                </property>
+                <property name="icon">
+                 <iconset resource="Ressource.qrc">
+                  <normaloff>:/icons/check.png</normaloff>:/icons/check.png</iconset>
+                </property>
+               </widget>
               </widget>
-              <widget class="QFrame" name="frame_4">
+              <widget class="QFrame" name="frameStatistics">
                <property name="geometry">
                 <rect>
                  <x>660</x>
@@ -1314,11 +1390,10 @@ border:1px solid #ffb43e</string>
                 </rect>
                </property>
                <property name="cursor">
-                <cursorShape>WaitCursor</cursorShape>
+                <cursorShape>ArrowCursor</cursorShape>
                </property>
                <property name="styleSheet">
                 <string notr="true">border-radius:8px;
-background-image: url(:/icons/OIP.jpg);
 border:1px solid #ffb43e</string>
                </property>
                <property name="frameShape">
@@ -1416,6 +1491,40 @@ min-height:50px;
                 <size>
                  <width>40</width>
                  <height>40</height>
+                </size>
+               </property>
+              </widget>
+              <widget class="QPushButton" name="btnShowStatistics">
+               <property name="geometry">
+                <rect>
+                 <x>1100</x>
+                 <y>910</y>
+                 <width>93</width>
+                 <height>50</height>
+                </rect>
+               </property>
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton{
+background-color:transparent;
+border:null;
+min-width:50px;
+min-height:50px;
+}</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="Ressource.qrc">
+                 <normaloff>:/icons/graphressources.png</normaloff>:/icons/graphressources.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>50</width>
+                 <height>50</height>
                 </size>
                </property>
               </widget>
