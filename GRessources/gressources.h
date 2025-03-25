@@ -25,10 +25,14 @@ class GRessources : public QMainWindow
 
 public:
     Ressource R;
+    QString apiKey;
     int selectedRow = -1;
     void onRowDoubleClicked(const QModelIndex &index);
     void onTableRowSelected(int row, int column);
     explicit GRessources(QWidget *parent = nullptr);
+    void checkAPIStatus();
+    void handleAPIError(int statusCode, const QByteArray &response);
+    void processAPIResponse(const QByteArray &response);
     ~GRessources();
 
 private slots:
@@ -37,10 +41,14 @@ private slots:
     void on_UPDATEButton_clicked();
     void on_pushButtonSort_clicked();
     void on_pushButtonSearch_clicked();
+    void on_sendMessage_clicked();
 
 private:
+    QPlainTextEdit *chatHistory = nullptr;
+    QNetworkAccessManager *networkManager;
     Ui::GRessources *ui;
     QSqlTableModel *model;
+    void setupChatUI();
 };
 
 #endif // GRESSOURCES_H

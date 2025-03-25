@@ -4,20 +4,22 @@
 #include <QMessageBox>
 #include <QTimer>
 #include <QDebug>
+#include<QJsonArray>
 
 GRessources::GRessources(QWidget *parent)
-    : QMainWindow(parent), ui(new Ui::GRessources), R()
+    : QMainWindow(parent), ui(new Ui::GRessources), R() , networkManager(new QNetworkAccessManager(this))
 {
     ui->setupUi(this);
 
     // Initialize chat components
-
+    setupChatUI();
     // Connect UI buttons and signals
     connect(ui->tableView, &QTableView::doubleClicked, this, &GRessources::onRowDoubleClicked);
     connect(ui->tableView, &QTableWidget::cellClicked, this, &GRessources::onTableRowSelected);
     connect(ui->UPDATEButton, &QPushButton::clicked, this, &GRessources::on_UPDATEButton_clicked);
     connect(ui->pushButtonSort, &QPushButton::clicked, this, &GRessources::on_pushButtonSort_clicked);
-
+    connect(ui->sendMessage, &QPushButton::clicked, this, &GRessources::on_sendMessage_clicked);
+    connect(ui->userInput, &QLineEdit::returnPressed, this, &GRessources::on_sendMessage_clicked);
     connect(ui->generatePDF, &QPushButton::clicked, [this]() { R.generatePDF(ui); });
     connect(ui->btnShowStatistics, &QPushButton::clicked, [this]() { R.generateStatistics(ui); });
 
@@ -31,8 +33,160 @@ GRessources::GRessources(QWidget *parent)
     QTimer::singleShot(100, [this]() { R.generateStatistics(ui); });
     QTimer::singleShot(100, [this]() { R.afficher(ui); });
 }
+void GRessources::setupChatUI()
+{
+    // If chatHistory exists in the .ui file
+    if (ui->chatHistory) {
+        ui->chatHistory->setReadOnly(true); // Set existing chatHistory to read-only
+        qDebug() << "chatHistory found in the .ui file and set to read-only.";
+        return;
+    }
 
-void GRessources::onTableRowSelected(int row, int column)
+    // If chatHistory is not defined in the .ui file, initialize it dynamically
+    qDebug() << "chatHistory widget not found in the .ui file. Initializing dynamically.";
+
+    QPlainTextEdit *chatHistory = new QPlainTextEdit(this);
+    chatHistory->setObjectName("chatHistory");
+    chatHistory->setReadOnly(true);
+
+    // Add chatHistory to frame_2's layout
+    QVBoxLayout *layout = qobject_cast<QVBoxLayout*>(ui->frame_2->layout());
+    if (!layout) {
+        layout = new QVBoxLayout(ui->frame_2);
+        ui->frame_2->setLayout(layout);
+    }
+    layout->addWidget(chatHistory);
+
+    // Assign dynamically created chatHistory to ui->chatHistory
+    ui->chatHistory = chatHistory;
+    qDebug() << "chatHistory dynamically initialized and added to frame_2.";
+}
+
+
+
+void GRessources::on_sendMessage_clicked()
+{
+    // Debugging initialization states
+    qDebug() << "Checking chatHistory: " << (ui->chatHistory != nullptr);
+    qDebug() << "Checking userInput: " << (ui->userInput != nullptr);
+    qDebug() << "Checking networkManager: " << (networkManager != nullptr);
+
+    // Ensure chatHistory is initialized
+    if (!ui->chatHistory) {
+        qDebug() << "Error: chatHistory widget not initialized.";
+        QMessageBox::critical(this, "Error", "Chat widget not initialized.");
+        return;
+    }
+
+    QString message = ui->userInput->text();
+    if (message.isEmpty()) {
+        ui->chatHistory->appendPlainText("Error: Message cannot be empty.");
+        qDebug() << "Error: Empty message input.";
+        return;
+    }
+
+    ui->chatHistory->appendPlainText("You: " + message); // Display user's message
+    ui->userInput->clear(); // Clear the input field
+
+    // Ensure networkManager is initialized
+    if (!networkManager) {
+        qDebug() << "Error: Network manager not initialized.";
+        ui->chatHistory->appendPlainText("Error: Network manager not initialized.");
+        QMessageBox::critical(this, "Error", "Network manager not initialized.");
+        return;
+    }
+
+    // Gemini API endpoint and API key
+    QString apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+    QString apiKey = "AIzaSyBR3vgOrKX0-AHb6rdZYlWTKp6zQxbVTsw"; // Replace with your actual API key
+
+    // Build URL with query parameter for API key
+    QUrl url(QString("%1?key=%2").arg(apiUrl).arg(apiKey));
+
+    // Prepare API request
+    QNetworkRequest request(url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+
+    // Construct JSON payload
+    QJsonObject textObject;
+    textObject["text"] = message;
+
+    QJsonObject contentPart;
+    contentPart["parts"] = QJsonArray{textObject};
+
+    QJsonObject requestBody;
+    requestBody["contents"] = QJsonArray{contentPart};
+
+    QJsonDocument jsonDoc(requestBody);
+    QByteArray requestData = jsonDoc.toJson();
+
+    // Debug payload
+    qDebug() << "Sending POST request to:" << apiUrl;
+    qDebug() << "Payload:" << requestData;
+
+    // Send POST request
+    QNetworkReply *reply = networkManager->post(request, requestData);
+
+    // Handle API response
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+        if (reply->error() != QNetworkReply::NoError) {
+            QString errorDetails = QString("Error: %1\nStatus Code: %2")
+            .arg(reply->errorString())
+                .arg(reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt());
+            ui->chatHistory->appendPlainText(errorDetails);
+            qDebug() << "API Error:" << errorDetails;
+            reply->deleteLater();
+            return;
+        }
+
+        QByteArray response = reply->readAll();
+        qDebug() << "Response from Gemini API:" << response;
+
+        // Parse JSON response
+        QJsonParseError parseError;
+        QJsonDocument jsonResponse = QJsonDocument::fromJson(response, &parseError);
+        if (parseError.error != QJsonParseError::NoError) {
+            ui->chatHistory->appendPlainText("Error: Failed to parse JSON response.");
+            qDebug() << "JSON Parse Error:" << parseError.errorString();
+            reply->deleteLater();
+            return;
+        }
+
+        if (!jsonResponse.isObject()) {
+            ui->chatHistory->appendPlainText("Error: Invalid JSON response format.");
+            qDebug() << "Unexpected response format:" << response;
+            reply->deleteLater();
+            return;
+        }
+
+        // Extract bot's reply from the nested JSON structure
+        QJsonObject responseObject = jsonResponse.object();
+        QString botMessage;
+        if (responseObject.contains("candidates")) {
+            QJsonArray candidatesArray = responseObject["candidates"].toArray();
+            if (!candidatesArray.isEmpty()) {
+                QJsonObject firstCandidate = candidatesArray.first().toObject();
+                if (firstCandidate.contains("content")) {
+                    QJsonObject contentObject = firstCandidate["content"].toObject();
+                    QJsonArray partsArray = contentObject["parts"].toArray();
+                    if (!partsArray.isEmpty()) {
+                        botMessage = partsArray.first().toObject()["text"].toString();
+                    }
+                }
+            }
+        }
+
+        if (!botMessage.isEmpty()) {
+            ui->chatHistory->appendPlainText("Bot: " + botMessage);
+            qDebug() << "Bot message successfully appended to chat history.";
+        } else {
+            ui->chatHistory->appendPlainText("Error: Unable to extract response text.");
+            qDebug() << "Invalid response or missing 'text' field in response.";
+        }
+
+        reply->deleteLater();
+    });
+}void GRessources::onTableRowSelected(int row, int column)
 {
     Q_UNUSED(column);
 
@@ -129,3 +283,4 @@ void GRessources::on_pushButtonSearch_clicked()
     ui->tableView->clearContents();
     R.search(ui);
 }
+
