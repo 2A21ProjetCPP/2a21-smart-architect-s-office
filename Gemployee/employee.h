@@ -5,6 +5,15 @@
 #include <QSqlTableModel>
 #include <QByteArray>
 #include <QPixmap>
+#include <QPdfWriter>
+#include <QPainter>
+#include <QSqlRecord>
+#include <QMessageBox>
+#include <QFileDialog>
+#include <QtCharts/QChartView>
+#include <QtCharts/QPieSeries>
+
+
 class Employee
 {
 
@@ -39,6 +48,9 @@ public:
     QSqlTableModel   * sort(bool ascending);
     bool supprimer(QString n);
     bool modifier(QString col, QString x);
+    void pdf();
+    QChartView* createPieChart();
+    bool login(QString email, QString password);
 
 };
 

@@ -19,5 +19,6 @@
         <file>Assets/sort.png</file>
         <file>Assets/yellow.png</file>
         <file>Assets/image.png</file>
+        <file>Assets/chart.png</file>
     </qresource>
 </RCC>

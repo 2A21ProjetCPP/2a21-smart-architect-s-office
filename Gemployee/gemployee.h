@@ -35,10 +35,22 @@ private slots:
 
     void on_sortButton_clicked();
 
+    void on_pdfButton_clicked();
+
+    void on_login_clicked();
+
+    void on_logoutButton_clicked();
+
+    void on_statButton_clicked();
+
+
+    void on_pushButton_2_clicked();
+
 private:
     Ui::Gemployee *ui;
     QByteArray imageData;
     Employee em;
+
 
 public slots:
     void onRowDoubleClicked(const QModelIndex &index);

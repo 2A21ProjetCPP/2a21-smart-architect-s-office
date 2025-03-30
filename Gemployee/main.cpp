@@ -2,7 +2,6 @@
 #include <QApplication>
 #include <QMessageBox>
 #include "connection.h"
-
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
@@ -10,6 +9,7 @@ int main(int argc, char *argv[])
 
     c.createconnect();
     Gemployee w;
+    //login w;
     w.show();
     w.showMaximized();
     w.setWindowTitle("Maquette+");

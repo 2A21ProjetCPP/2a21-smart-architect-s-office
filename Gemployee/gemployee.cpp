@@ -1,6 +1,8 @@
 #include "gemployee.h"
 #include "./ui_gemployee.h"
-
+#include <QSqlRecord>
+#include <QRegularExpression>
+#include <QtCharts/QChartView>
 
 Gemployee::Gemployee(QWidget *parent)
     : QMainWindow(parent)
@@ -8,9 +10,10 @@ Gemployee::Gemployee(QWidget *parent)
 {
 
     ui->setupUi(this);
-    QSqlTableModel *model = em.afficher();
-    ui->employeeList->setModel(model);
 
+    QSqlTableModel *model = em.afficher();
+
+    ui->employeeList->setModel(model);
     ui->employeeList->hideColumn(model->fieldIndex("mdp"));
     ui->employeeList->hideColumn(model->fieldIndex("image"));
 
@@ -19,6 +22,7 @@ Gemployee::Gemployee(QWidget *parent)
 
     ui->employeeList->horizontalHeader()->setStretchLastSection(true);
     ui->employeeList->verticalHeader()->setVisible(false);
+
     connect(ui->employeeList, &QTableView::doubleClicked, this, &Gemployee::onRowDoubleClicked);
     connect(ui->leSearch, &QLineEdit::textChanged, this, &Gemployee::search);
 
@@ -40,11 +44,45 @@ void Gemployee::on_confirmButton_3_clicked()
     QString salaire = ui->leSalaire->text();
     QString tel = ui->leTel->text();
     QString mdp = ui->leCin->text();
+    static QRegularExpression nomReg("^[A-Za-z]+$");
+    static QRegularExpression emailReg(R"(^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,4}$)");
+    static QRegularExpression numReg(R"(^\d+$)");
+
+    if (id.isEmpty() || nom.isEmpty() || prenom.isEmpty() || email.isEmpty() || poste.isEmpty() ||
+        salaire.isEmpty() || tel.isEmpty() || mdp.isEmpty()) {
+        QMessageBox::warning(this, "Erreur", "Tous les champs doivent être remplis.");
+        return;
+    }
+    if (!numReg.match(id).hasMatch() || id.length() != 8) {
+        QMessageBox::warning(this, "Erreur", "Le cin ne doit contenir que 8 chiffres.");
+        return;
+    }
+    if (!numReg.match(tel).hasMatch() || tel.length() != 8) {
+        QMessageBox::warning(this, "Erreur", "Le tel ne doit contenir que 8 chiffres.");
+        return;
+    }
+    if (!numReg.match(salaire).hasMatch()) {
+        QMessageBox::warning(this, "Erreur", "Le salaire ne doit contenir que des chiffres.");
+        return;
+    }
+    if (!nomReg.match(nom).hasMatch()) {
+        QMessageBox::warning(this, "Erreur", "Le nom ne doit contenir que des lettres.");
+        return;
+    }
+
+    if (!nomReg.match(prenom).hasMatch()) {
+        QMessageBox::warning(this, "Erreur", "Le prenom ne doit contenir que des lettres.");
+        return;
+    }
+    if (!emailReg.match(email).hasMatch()) {
+        QMessageBox::warning(this, "Erreur", "Email invalide.");
+        return;
+    }
 
     Employee e(id, nom, prenom, email, poste, salaire, mdp, tel, imageData);
 
     if (e.ajouter()) {
-        QMessageBox::information(this, "Success", "Employee added successfully!");
+        QMessageBox::information(this, "Success", "Employee ajoute");
 
         ui->leCin->clear();
         ui->leNom->clear();
@@ -54,6 +92,7 @@ void Gemployee::on_confirmButton_3_clicked()
         ui->leSalaire->clear();
         ui->leTel->clear();
         ui->img->clear();
+        imageData.clear();
 
 
         QSqlTableModel *model = em.afficher();
@@ -64,7 +103,7 @@ void Gemployee::on_confirmButton_3_clicked()
         }
 
     } else {
-        QMessageBox::warning(this, "Error", "Failed to add employee.");
+        QMessageBox::warning(this, "Erreur", "Failed to add employee.");
     }
 }
 
@@ -95,7 +134,7 @@ void Gemployee::onRowDoubleClicked(const QModelIndex &index){
 
 void Gemployee::on_pushButton_clicked()
 {
-    QString filePath = QFileDialog::getOpenFileName(this, "Select an Image", "", "Images (*.png *.jpg *.jpeg *.bmp)");
+    QString filePath = QFileDialog::getOpenFileName(this, "Selectionner une image", "", "Images (*.png *.jpg *.jpeg *.bmp)");
     if (filePath.isEmpty()) return;
 
     QPixmap pixmap(filePath);
@@ -107,6 +146,7 @@ void Gemployee::on_pushButton_clicked()
 }
 
 
+
 void Gemployee::on_sortButton_clicked()
 {
     static bool ascending = true;
@@ -114,6 +154,7 @@ void Gemployee::on_sortButton_clicked()
     ui->employeeList->setModel(model);
     ascending = !ascending;
 }
+
 
 
 void Gemployee::search(const QString &text) {
@@ -143,25 +184,45 @@ void Gemployee::search(const QString &text) {
 
 
 
+void Gemployee::on_pdfButton_clicked()
+{
+    em.pdf();
+}
+
+void Gemployee::on_login_clicked()
+{
+    QString email = ui->leEmail_2->text();
+    QString password = ui->leMdp->text();
+    if (em.login(email, password)) {
+        QMessageBox::information(this, "Login", "Login successful.");
+        ui->stackedWidget->setCurrentIndex(0);
+    } else {
+        QMessageBox::warning(this, "Login Failed", "Invalid email or password.");
+    }
+
+}
+
+
+void Gemployee::on_logoutButton_clicked()
+{
+    ui->stackedWidget->setCurrentIndex(1);
+}
+
+
+void Gemployee::on_statButton_clicked() {
+    ui->stackedWidget_2->setCurrentIndex(1);
+
+    QChartView *chartView = em.createPieChart();
+    chartView->setParent(ui->chartContainer);
+    chartView->setGeometry(0, 0, ui->chartContainer->width(), ui->chartContainer->height());
+    chartView->show();
+}
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void Gemployee::on_pushButton_2_clicked()
+{
+    ui->stackedWidget_2->setCurrentIndex(0);
+}
 

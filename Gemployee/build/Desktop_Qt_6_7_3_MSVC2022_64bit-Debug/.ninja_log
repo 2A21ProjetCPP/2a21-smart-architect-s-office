@@ -1,0 +1,21 @@
+# ninja log v6
+29	466	7649992945485141	Gemployee_autogen/timestamp	166632330ea042f9
+29	466	7649992945485141	Gemployee_autogen/mocs_compilation.cpp	166632330ea042f9
+29	466	7649992945485141	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MSVC2022_64bit-Debug/Gemployee_autogen/timestamp	166632330ea042f9
+29	466	7649992945485141	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MSVC2022_64bit-Debug/Gemployee_autogen/mocs_compilation.cpp	166632330ea042f9
+472	721	7649992948342479	Gemployee_autogen/EWIEGA46WW/qrc_resources.cpp	de2a7a246cb41377
+472	721	7649992948342479	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MSVC2022_64bit-Debug/Gemployee_autogen/EWIEGA46WW/qrc_resources.cpp	de2a7a246cb41377
+743	844	7649992949049051	CMakeFiles/Gemployee.dir/Gemployee_autogen/EWIEGA46WW/qrc_resources.cpp.obj	8a758688adbae54a
+738	1921	7649992948998913	CMakeFiles/Gemployee.dir/connection.cpp.obj	a299e46242b1d649
+734	2807	7649992948956934	CMakeFiles/Gemployee.dir/employee.cpp.obj	5e90b1053e98adee
+725	2870	7649992948869326	CMakeFiles/Gemployee.dir/main.cpp.obj	1eacd11f1a5b167c
+722	2922	7649992948833412	CMakeFiles/Gemployee.dir/Gemployee_autogen/mocs_compilation.cpp.obj	4eb024d5ffad982d
+730	3096	7649992948918538	CMakeFiles/Gemployee.dir/gemployee.cpp.obj	158aa82e2f299e1c
+3097	3448	7649992972590475	Gemployee.exe	d28e7c92c2bb02a4
+63	224	7649997030342544	Gemployee_autogen/timestamp	166632330ea042f9
+63	224	7649997030342544	Gemployee_autogen/mocs_compilation.cpp	166632330ea042f9
+63	224	7649997030342544	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MSVC2022_64bit-Debug/Gemployee_autogen/timestamp	166632330ea042f9
+63	224	7649997030342544	C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MSVC2022_64bit-Debug/Gemployee_autogen/mocs_compilation.cpp	166632330ea042f9
+230	2323	7649997032025032	CMakeFiles/Gemployee.dir/employee.cpp.obj	5e90b1053e98adee
+226	2611	7649997031974432	CMakeFiles/Gemployee.dir/gemployee.cpp.obj	158aa82e2f299e1c
+2611	2811	7649997055833053	Gemployee.exe	d28e7c92c2bb02a4

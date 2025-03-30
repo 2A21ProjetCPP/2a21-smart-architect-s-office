@@ -1,9 +1,34 @@
 C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Gemployee_autogen/EWIEGA46WW/moc_gemployee.cpp: C:/Users/rabii/Documents/C++/Gemployee/gemployee.h \
   C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/Gemployee_autogen/moc_predefs.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/QAbstractAxis \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/QAbstractSeries \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/QChart \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/QChartGlobal \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/QChartView \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/QLegend \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/QPieSeries \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/QPieSlice \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qabstractaxis.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qabstractseries.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qchart.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qchartglobal.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qchartview.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qlegend.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qpieseries.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qpieslice.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qtcharts-config.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCharts/qtchartsexports.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QBuffer \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QByteArray \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QDebug \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QList \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QMargins \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QObject \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QRect \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QSize \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QSizeF \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QSortFilterProxyModel \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QVariant \
   C:/Qt/6.7.3/mingw_64/include/QtCore/q20functional.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/q20memory.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/q20type_traits.h \
@@ -37,12 +62,18 @@ C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug
   C:/Qt/6.7.3/mingw_64/include/QtCore/qcontainerinfo.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qcontainertools_impl.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qcontiguouscache.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qcoreapplication.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qcoreapplication_platform.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qcoreevent.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qdarwinhelpers.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qdatastream.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qdatetime.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qdeadlinetimer.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qdebug.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qdir.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qelapsedtimer.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qendian.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qeventloop.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qexceptionhandling.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qfile.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qfiledevice.h \
@@ -75,6 +106,7 @@ C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug
   C:/Qt/6.7.3/mingw_64/include/QtCore/qmetatype.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qminmax.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qnamespace.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qnativeinterface.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qnumeric.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qobject.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qobject_impl.h \
@@ -137,46 +169,76 @@ C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug
   C:/Qt/6.7.3/mingw_64/include/QtCore/qversiontagging.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qxptype_traits.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qyieldcpu.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/QBrush \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/QFont \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/QPainter \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/QPdfWriter \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/QPen \
   C:/Qt/6.7.3/mingw_64/include/QtGui/QPixmap \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/QTransform \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qaction.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qbitmap.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qbrush.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qcolor.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qcursor.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qevent.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qeventpoint.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qfont.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qfontinfo.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qfontmetrics.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qguiapplication.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qguiapplication_platform.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qicon.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qimage.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qinputdevice.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qinputmethod.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qkeysequence.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpagedpaintdevice.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpagelayout.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpageranges.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpagesize.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpaintdevice.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpainter.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpainterpath.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpalette.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpdfwriter.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpen.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpixelformat.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpixmap.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpointingdevice.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpolygon.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qregion.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qrgb.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qrgba64.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qscreen.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qscreen_platform.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qtextoption.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qtgui-config.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qtguiexports.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qtguiglobal.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qtransform.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qvalidator.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qvector2d.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qvectornd.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qwindowdefs_win.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlError \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlQuery \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlQueryModel \
+  C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlRecord \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlTableModel \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qsqldatabase.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qsqlerror.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qsqlquery.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qsqlquerymodel.h \
+  C:/Qt/6.7.3/mingw_64/include/QtSql/qsqlrecord.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qsqltablemodel.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qtsql-config.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qtsqlexports.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qtsqlglobal.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QFileDialog \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/QGraphicsView \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/QGraphicsWidget \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QHeaderView \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMainWindow \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMessageBox \
@@ -189,10 +251,16 @@ C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qfiledialog.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qframe.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qgraphicsitem.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qgraphicslayoutitem.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qgraphicsscene.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qgraphicsview.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qgraphicswidget.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qheaderview.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qmainwindow.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qmessagebox.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qrubberband.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qscrollarea.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qsizepolicy.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qslider.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qstyle.h \

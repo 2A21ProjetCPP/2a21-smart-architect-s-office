@@ -26,6 +26,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         employee.h employee.cpp
         connection.h connection.cpp
         resources.qrc
+
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET Gemployee APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
@@ -45,7 +46,8 @@ else()
     endif()
 endif()
 find_package(Qt6 REQUIRED COMPONENTS Sql)
-target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt6::Sql)
+find_package(Qt6 REQUIRED COMPONENTS Charts)
+target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt6::Charts Qt6::Sql)
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
