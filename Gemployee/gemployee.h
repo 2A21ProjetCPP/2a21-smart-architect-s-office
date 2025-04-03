@@ -55,6 +55,7 @@ private:
 public slots:
     void onRowDoubleClicked(const QModelIndex &index);
     void search(const QString &text);
+    void showUi(bool show);
 
 };
 #endif // GEMPLOYEE_H

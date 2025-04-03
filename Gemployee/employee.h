@@ -51,6 +51,7 @@ public:
     void pdf();
     QChartView* createPieChart();
     bool login(QString email, QString password);
+    QString role(const QString& email);
 
 };
 

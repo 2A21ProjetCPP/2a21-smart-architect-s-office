@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1477</width>
-    <height>838</height>
+    <width>1485</width>
+    <height>835</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -449,7 +449,7 @@ QPushButton:focus{
                 </size>
                </property>
                <property name="currentIndex">
-                <number>1</number>
+                <number>0</number>
                </property>
                <widget class="QWidget" name="employeesPage">
                 <layout class="QGridLayout" name="gridLayout">
@@ -926,8 +926,29 @@ border:none;
       </widget>
       <widget class="QWidget" name="page_2">
        <layout class="QHBoxLayout" name="horizontalLayout_6">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
         <item>
          <widget class="QWidget" name="widget" native="true">
+          <property name="styleSheet">
+           <string notr="true">#widget{
+	background: #e5e5e5;
+}
+</string>
+          </property>
           <layout class="QGridLayout" name="gridLayout_4">
            <property name="leftMargin">
             <number>0</number>
@@ -954,152 +975,341 @@ border:none;
              </property>
              <property name="maximumSize">
               <size>
-               <width>700</width>
-               <height>400</height>
+               <width>800</width>
+               <height>500</height>
               </size>
              </property>
              <property name="styleSheet">
               <string notr="true">#widget_8{
-	background-color: #F5F5F5;  
-    border-radius: 15px;  
+	background-color: #ffffff;  
+    border-radius: 16px;  
     padding: 15px;
-    border: 1px solid #b0b0b0;
-}
-QLineEdit {
-    font-family: &quot;Segoe UI&quot;, &quot;Arial&quot;, sans-serif;
-    font-size: 14px;
-    border: 2px solid #d1d1d1;
-    border-radius: 6px;
-    padding: 3px;
-    background-color: #f7f7f7;
-    selection-background-color: #3498db; 
-    color: #333;
-    transition: border-color 0.3s ease-in-out;
-}
-
-
-QLineEdit:hover {
-    border: 2px solid #b0b0b0;
-}
-
-
-QLineEdit:focus {
-    border: 2px solid #FFB43E;
-    background-color: #ffffff;
 }
 </string>
              </property>
-             <layout class="QVBoxLayout" name="verticalLayout_2">
-              <item>
-               <widget class="QLabel" name="label_9">
-                <property name="maximumSize">
-                 <size>
-                  <width>16777215</width>
-                  <height>70</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>40</pointsize>
-                 </font>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">color : black;
-text-align : center;</string>
-                </property>
-                <property name="text">
-                 <string>Bienvenue</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_10">
-                <property name="maximumSize">
-                 <size>
-                  <width>16777215</width>
-                  <height>21</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>15</pointsize>
-                 </font>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">color : black;
-</string>
-                </property>
-                <property name="text">
-                 <string>Email</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="leEmail_2">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>40</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true"/>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_11">
-                <property name="maximumSize">
-                 <size>
-                  <width>16777215</width>
-                  <height>21</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>15</pointsize>
-                 </font>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">color : black;</string>
-                </property>
-                <property name="text">
-                 <string>Mot de passe</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="leMdp">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>40</height>
-                 </size>
-                </property>
-                <property name="echoMode">
-                 <enum>QLineEdit::EchoMode::Password</enum>
-                </property>
-               </widget>
-              </item>
+             <layout class="QHBoxLayout" name="horizontalLayout_5">
+              <property name="spacing">
+               <number>0</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
               <item>
                <widget class="QWidget" name="widget_9" native="true">
-                <property name="maximumSize">
+                <property name="minimumSize">
                  <size>
-                  <width>16777205</width>
-                  <height>80</height>
+                  <width>300</width>
+                  <height>0</height>
                  </size>
                 </property>
-                <layout class="QHBoxLayout" name="horizontalLayout_5">
-                 <item>
-                  <widget class="QPushButton" name="login">
-                   <property name="cursor">
-                    <cursorShape>PointingHandCursor</cursorShape>
+                <property name="styleSheet">
+                 <string notr="true">#widget_9{
+	border-image: url(:/icons/Assets/bg-yellow.png) 0 0 0 0 stretch stretch;
+
+	background-repeat: no-repeat;
+   background-position: center;
+	background-origin: content;
+   background-attachment: fixed;
+	border-top-left-radius: 16px;
+   border-top-right-radius: 0;
+   border-bottom-left-radius: 15px;
+   border-bottom-right-radius: 0px;
+}</string>
+                </property>
+                <layout class="QGridLayout" name="gridLayout_5">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_11">
+                   <property name="maximumSize">
+                    <size>
+                     <width>270</width>
+                     <height>269</height>
+                    </size>
                    </property>
-                   <property name="styleSheet">
-                    <string notr="true">QPushButton#login {
+                   <property name="text">
+                    <string/>
+                   </property>
+                   <property name="pixmap">
+                    <pixmap resource="resources.qrc">:/icons/Assets/logo.png</pixmap>
+                   </property>
+                   <property name="scaledContents">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QWidget" name="widget_10" native="true">
+                <property name="font">
+                 <font>
+                  <family>Sans Serif Collection</family>
+                 </font>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLineEdit {
+    border: none;
+    border-bottom: 2px solid black;
+    background: #f8f8f8;
+    padding: 4px;
+	padding-left: 36px;
+    font-size: 14px;
+    color: #333;
+    border-radius: 0px; 
+	 background: #fff;
+
+}
+
+QLineEdit:focus {
+    border-bottom: 2px solid #fdbb3d;
+}
+</string>
+                </property>
+                <layout class="QVBoxLayout" name="verticalLayout_2">
+                 <item>
+                  <widget class="QWidget" name="widget_14" native="true">
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_5">
+                    <item>
+                     <widget class="QLabel" name="label_9">
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>50</height>
+                       </size>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Sans Serif Collection</family>
+                        <pointsize>-1</pointsize>
+                        <fontweight>DemiBold</fontweight>
+                       </font>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+    font-size: 28px;
+    font-weight: 600;
+    color: #222;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>Bienvenue</string>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignmentFlag::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="label_10">
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>30</height>
+                       </size>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QLabel {
+   font-size: 14px;
+   color: #777;
+	text-align: center;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>Accédez à votre espace</string>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignmentFlag::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QWidget" name="widget_12" native="true">
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>60</height>
+                    </size>
+                   </property>
+                   <layout class="QHBoxLayout" name="horizontalLayout_7" stretch="0,0">
+                    <property name="spacing">
+                     <number>6</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>8</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>8</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="emailIcon">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>20</width>
+                        <height>20</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>24</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string/>
+                      </property>
+                      <property name="pixmap">
+                       <pixmap resource="resources.qrc">:/icons/Assets/user.png</pixmap>
+                      </property>
+                      <property name="scaledContents">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="leEmail_2">
+                      <property name="minimumSize">
+                       <size>
+                        <width>4400</width>
+                        <height>40</height>
+                       </size>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true"/>
+                      </property>
+                      <property name="placeholderText">
+                       <string>Email</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QWidget" name="widget_13" native="true">
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>60</height>
+                    </size>
+                   </property>
+                   <layout class="QHBoxLayout" name="horizontalLayout_8" stretch="0,0">
+                    <property name="spacing">
+                     <number>6</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>8</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>8</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="mdpIcon">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>20</width>
+                        <height>20</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>24</width>
+                        <height>24</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string/>
+                      </property>
+                      <property name="pixmap">
+                       <pixmap resource="resources.qrc">:/icons/Assets/lock.png</pixmap>
+                      </property>
+                      <property name="scaledContents">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="leMdp">
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>40</height>
+                       </size>
+                      </property>
+                      <property name="echoMode">
+                       <enum>QLineEdit::EchoMode::Password</enum>
+                      </property>
+                      <property name="placeholderText">
+                       <string>Mot de passe</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QWidget" name="widget_11" native="true">
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777205</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_4">
+                    <item>
+                     <widget class="QPushButton" name="login">
+                      <property name="maximumSize">
+                       <size>
+                        <width>200</width>
+                        <height>16777215</height>
+                       </size>
+                      </property>
+                      <property name="cursor">
+                       <cursorShape>PointingHandCursor</cursorShape>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QPushButton#login {
     background-color: #FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
@@ -1126,19 +1336,25 @@ QPushButton#login:disabled {
     color: #F0F0F0;
 }
 </string>
-                   </property>
-                   <property name="text">
-                    <string>Connecter</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QPushButton" name="forgot">
-                   <property name="cursor">
-                    <cursorShape>PointingHandCursor</cursorShape>
-                   </property>
-                   <property name="styleSheet">
-                    <string notr="true">#forgot {
+                      </property>
+                      <property name="text">
+                       <string>Connecter</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QPushButton" name="forgot">
+                      <property name="maximumSize">
+                       <size>
+                        <width>200</width>
+                        <height>16777215</height>
+                       </size>
+                      </property>
+                      <property name="cursor">
+                       <cursorShape>PointingHandCursor</cursorShape>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">#forgot {
     background: none;
     border: none;
     color: blue;
@@ -1151,10 +1367,13 @@ QPushButton#login:disabled {
     color: darkblue;
 }
 </string>
-                   </property>
-                   <property name="text">
-                    <string>mot de passe oublier</string>
-                   </property>
+                      </property>
+                      <property name="text">
+                       <string>mot de passe oublier</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
                   </widget>
                  </item>
                 </layout>
@@ -1173,6 +1392,34 @@ QPushButton#login:disabled {
    </layout>
   </widget>
  </widget>
+ <tabstops>
+  <tabstop>leSearch</tabstop>
+  <tabstop>leCin</tabstop>
+  <tabstop>leNom</tabstop>
+  <tabstop>lePrenom</tabstop>
+  <tabstop>leEmail</tabstop>
+  <tabstop>leRole</tabstop>
+  <tabstop>leSalaire</tabstop>
+  <tabstop>leTel</tabstop>
+  <tabstop>pushButton</tabstop>
+  <tabstop>confirmButton_3</tabstop>
+  <tabstop>resourcesButton</tabstop>
+  <tabstop>clientsButton</tabstop>
+  <tabstop>employeesButton</tabstop>
+  <tabstop>constructionSiteButton</tabstop>
+  <tabstop>projectButton</tabstop>
+  <tabstop>providersButton</tabstop>
+  <tabstop>logoutButton</tabstop>
+  <tabstop>sortButton</tabstop>
+  <tabstop>pdfButton</tabstop>
+  <tabstop>statButton</tabstop>
+  <tabstop>employeeList</tabstop>
+  <tabstop>pushButton_2</tabstop>
+  <tabstop>leEmail_2</tabstop>
+  <tabstop>leMdp</tabstop>
+  <tabstop>login</tabstop>
+  <tabstop>forgot</tabstop>
+ </tabstops>
  <resources>
   <include location="resources.qrc"/>
  </resources>

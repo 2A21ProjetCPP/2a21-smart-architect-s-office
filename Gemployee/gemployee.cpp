@@ -3,6 +3,8 @@
 #include <QSqlRecord>
 #include <QRegularExpression>
 #include <QtCharts/QChartView>
+#include <QGraphicsDropShadowEffect>
+
 
 Gemployee::Gemployee(QWidget *parent)
     : QMainWindow(parent)
@@ -25,6 +27,22 @@ Gemployee::Gemployee(QWidget *parent)
 
     connect(ui->employeeList, &QTableView::doubleClicked, this, &Gemployee::onRowDoubleClicked);
     connect(ui->leSearch, &QLineEdit::textChanged, this, &Gemployee::search);
+
+    QGraphicsDropShadowEffect *shadow = new QGraphicsDropShadowEffect();
+    shadow->setBlurRadius(50);
+    shadow->setOffset(0, 15);
+    shadow->setColor(QColor(0, 0, 0, 40));
+    ui->widget_8->setGraphicsEffect(shadow);
+
+    ui->emailIcon->setParent(ui->leEmail_2);
+    ui->mdpIcon->setParent(ui->leMdp);
+    int iconX = 6;
+    int iconSize = 20;
+    int iconY = (ui->leEmail_2->height() - iconSize) / 2;
+    ui->emailIcon->move(iconX, iconY);
+    ui->mdpIcon->move(iconX, iconY);
+
+
 
 
 }
@@ -194,12 +212,30 @@ void Gemployee::on_login_clicked()
     QString email = ui->leEmail_2->text();
     QString password = ui->leMdp->text();
     if (em.login(email, password)) {
-        QMessageBox::information(this, "Login", "Login successful.");
-        ui->stackedWidget->setCurrentIndex(0);
+        QString role = em.role(email);
+        if (role == "admin" || role == "hr") {
+            ui->stackedWidget->setCurrentIndex(0);
+            showUi(true);
+        } else {
+            ui->stackedWidget->setCurrentIndex(0);
+            showUi(false);
+            disconnect(ui->employeeList, &QTableView::doubleClicked, this, &Gemployee::onRowDoubleClicked);
+            ui->employeeList->setEditTriggers(QAbstractItemView::NoEditTriggers);
+
+        }
     } else {
         QMessageBox::warning(this, "Login Failed", "Invalid email or password.");
     }
 
+}
+void Gemployee::showUi(bool show)
+{
+    QList<QWidget*> children = ui->employeeFormWidget->findChildren<QWidget*>();
+
+    for (QWidget* child : children) {
+        child->setVisible(show);
+    }
+    ui->statButton->setVisible(show);
 }
 
 
@@ -225,4 +261,6 @@ void Gemployee::on_pushButton_2_clicked()
 {
     ui->stackedWidget_2->setCurrentIndex(0);
 }
+
+
 

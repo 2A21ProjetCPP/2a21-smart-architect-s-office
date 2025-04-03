@@ -21,14 +21,17 @@
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/providerlogo.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/logo.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/add.png",
+		"C:/Users/rabii/Documents/C++/Gemployee/Assets/user.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/pdf.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/logoutlogo.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/planlogo.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/profile.png",
+		"C:/Users/rabii/Documents/C++/Gemployee/Assets/lock.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/arrow-down.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/filled-profile.png",
 		"C:/Users/rabii/Documents/C++/Gemployee/Assets/image.png",
-		"C:/Users/rabii/Documents/C++/Gemployee/Assets/employeeslogo.png"
+		"C:/Users/rabii/Documents/C++/Gemployee/Assets/employeeslogo.png",
+		"C:/Users/rabii/Documents/C++/Gemployee/Assets/bg-yellow.png"
 	],
 	"LOCK_FILE" : "C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MSVC2022_64bit-Debug/CMakeFiles/Gemployee_autogen.dir/AutoRcc_resources_EWIEGA46WW_Lock.lock",
 	"MULTI_CONFIG" : false,

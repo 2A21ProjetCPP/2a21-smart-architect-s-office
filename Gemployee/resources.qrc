@@ -20,5 +20,8 @@
         <file>Assets/yellow.png</file>
         <file>Assets/image.png</file>
         <file>Assets/chart.png</file>
+        <file>Assets/lock.png</file>
+        <file>Assets/user.png</file>
+        <file>Assets/bg-yellow.png</file>
     </qresource>
 </RCC>

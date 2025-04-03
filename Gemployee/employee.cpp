@@ -197,6 +197,18 @@ QChartView* Employee::createPieChart() {
 }
 
 
+QString Employee::role(const QString& email) {
+    QSqlQuery query;
+    query.prepare("SELECT poste FROM employee WHERE email = :email");
+    query.bindValue(":email", email);
+
+    if (query.exec() && query.next()) {
+        return query.value(0).toString();
+    }
+    return QString();
+}
+
+
 
 
 
