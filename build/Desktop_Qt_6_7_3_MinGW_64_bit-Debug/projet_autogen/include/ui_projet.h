@@ -55,13 +55,10 @@ public:
     QPushButton *pushButton_3;
     QPushButton *mail;
     QPushButton *stat;
-    QFrame *frame_3;
-    QPushButton *pushButton_8;
-    QPushButton *pushButton_7;
-    QPushButton *pushButton_6;
     QFrame *frame_2;
-    QPushButton *pushButton;
-    QLineEdit *lineEdit;
+    QPushButton *recherches;
+    QLineEdit *recherche;
+    QPushButton *tri;
     QWidget *nav;
     QWidget *rightmenu;
     QStackedWidget *stackedWidget;
@@ -70,7 +67,7 @@ public:
     QWidget *page_2;
     QTableWidget *tableWidget_2;
     QFrame *frame_4;
-    QPushButton *pushButton_2;
+    QPushButton *mail_2;
     QLineEdit *lineEdit_2;
     QWidget *widget_5;
     QLabel *label_21;
@@ -92,6 +89,7 @@ public:
     QWidget *affichage;
     QTableWidget *tp;
     QPushButton *ref;
+    QPushButton *pdf;
 
     void setupUi(QMainWindow *projet)
     {
@@ -459,38 +457,24 @@ public:
         icon10.addFile(QString::fromUtf8(":/icon /stat.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
         stat->setIcon(icon10);
         stat->setIconSize(QSize(30, 30));
-        frame_3 = new QFrame(header);
-        frame_3->setObjectName("frame_3");
-        frame_3->setGeometry(QRect(800, 0, 151, 41));
-        frame_3->setFrameShape(QFrame::Shape::StyledPanel);
-        frame_3->setFrameShadow(QFrame::Shadow::Raised);
-        pushButton_8 = new QPushButton(frame_3);
-        pushButton_8->setObjectName("pushButton_8");
-        pushButton_8->setGeometry(QRect(50, 10, 41, 29));
-        pushButton_7 = new QPushButton(frame_3);
-        pushButton_7->setObjectName("pushButton_7");
-        pushButton_7->setGeometry(QRect(100, 10, 41, 29));
-        pushButton_6 = new QPushButton(frame_3);
-        pushButton_6->setObjectName("pushButton_6");
-        pushButton_6->setGeometry(QRect(0, 10, 41, 29));
         frame_2 = new QFrame(header);
         frame_2->setObjectName("frame_2");
         frame_2->setGeometry(QRect(440, 10, 221, 31));
         frame_2->setFrameShape(QFrame::Shape::StyledPanel);
         frame_2->setFrameShadow(QFrame::Shadow::Raised);
-        pushButton = new QPushButton(frame_2);
-        pushButton->setObjectName("pushButton");
-        pushButton->setGeometry(QRect(140, 0, 91, 29));
-        pushButton->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+        recherches = new QPushButton(frame_2);
+        recherches->setObjectName("recherches");
+        recherches->setGeometry(QRect(140, 0, 91, 29));
+        recherches->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
 "border:null;"));
         QIcon icon11;
         icon11.addFile(QString::fromUtf8(":/icon /searchressources.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton->setIcon(icon11);
-        pushButton->setIconSize(QSize(30, 30));
-        lineEdit = new QLineEdit(frame_2);
-        lineEdit->setObjectName("lineEdit");
-        lineEdit->setGeometry(QRect(10, 0, 113, 31));
-        lineEdit->setStyleSheet(QString::fromUtf8("/* Base QLineEdit style */\n"
+        recherches->setIcon(icon11);
+        recherches->setIconSize(QSize(30, 30));
+        recherche = new QLineEdit(frame_2);
+        recherche->setObjectName("recherche");
+        recherche->setGeometry(QRect(10, 0, 113, 31));
+        recherche->setStyleSheet(QString::fromUtf8("/* Base QLineEdit style */\n"
 "QLineEdit {\n"
 "    background-color: #E3F2FD;  /* Light blue background */\n"
 "    color: #1A237E;  /* Dark blue text for readability */\n"
@@ -522,6 +506,17 @@ public:
 "    font-style: italic;  /* Italic placeholder for distinction */\n"
 "}\n"
 ""));
+        tri = new QPushButton(header);
+        tri->setObjectName("tri");
+        tri->setGeometry(QRect(790, 10, 71, 31));
+        tri->setStyleSheet(QString::fromUtf8("	background-color: rgb(189, 211, 232);\n"
+"    border: 2px solid #0A2472; /* Bordure bleu nuit */\n"
+"    border-radius: 5px; /* Coins arrondis */\n"
+"    color: rgb(0, 0, 127); /* Texte en blanc */\n"
+"    font-size: 14px; /* Taille de police */\n"
+"    padding: 5px; /* Espacement interne */\n"
+"    font-weight: bold; /* Texte en gras */\n"
+"    transition: background-color 0.3s ease; /* Transition douce pour le hover */"));
         nav = new QWidget(widget_2);
         nav->setObjectName("nav");
         nav->setGeometry(QRect(170, 60, 981, 521));
@@ -714,15 +709,15 @@ public:
         frame_4->setGeometry(QRect(120, 50, 241, 31));
         frame_4->setFrameShape(QFrame::Shape::StyledPanel);
         frame_4->setFrameShadow(QFrame::Shadow::Raised);
-        pushButton_2 = new QPushButton(frame_4);
-        pushButton_2->setObjectName("pushButton_2");
-        pushButton_2->setGeometry(QRect(140, 0, 91, 29));
-        pushButton_2->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+        mail_2 = new QPushButton(frame_4);
+        mail_2->setObjectName("mail_2");
+        mail_2->setGeometry(QRect(140, 0, 91, 29));
+        mail_2->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
 "border:null;"));
         QIcon icon12;
         icon12.addFile(QString::fromUtf8(":/icon /envoye.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_2->setIcon(icon12);
-        pushButton_2->setIconSize(QSize(50, 50));
+        mail_2->setIcon(icon12);
+        mail_2->setIconSize(QSize(50, 50));
         lineEdit_2 = new QLineEdit(frame_4);
         lineEdit_2->setObjectName("lineEdit_2");
         lineEdit_2->setGeometry(QRect(10, 0, 113, 31));
@@ -1124,6 +1119,41 @@ public:
 "    border: 2px solid #B8865B;  /* Softer border */\n"
 "}\n"
 ""));
+        pdf = new QPushButton(affichage);
+        pdf->setObjectName("pdf");
+        pdf->setGeometry(QRect(20, 330, 101, 31));
+        pdf->setMaximumSize(QSize(141, 16777215));
+        pdf->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        pdf->setStyleSheet(QString::fromUtf8("/* Base QPushButton style */\n"
+"QPushButton {\n"
+"    background-color: #FFB43E;  /* Warm orange background */\n"
+"    color: #FFFFFF;  /* White text */\n"
+"    border: 2px solid #D98A23;  /* Slightly darker border */\n"
+"    border-radius: 8px;  /* Rounded corners */\n"
+"    padding: 8px 16px;  /* Padding for a good button size */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    font-weight: bold;  /* Bold text */\n"
+"}\n"
+"\n"
+"/* Hover effect */\n"
+"QPushButton:hover {\n"
+"    background-color: #FFA726;  /* Lighter orange */\n"
+"    border: 2px solid #E07A2C;  /* Slightly darker border */\n"
+"}\n"
+"\n"
+"/* Pressed effect */\n"
+"QPushButton:pressed {\n"
+"    background-color: #FF9800;  /* Darker orange */\n"
+"    border: 2px solid #C76A1B;  /* Even darker border */\n"
+"}\n"
+"\n"
+"/* Disabled state */\n"
+"QPushButton:disabled {\n"
+"    background-color: #D9A76B;  /* Muted orange */\n"
+"    color: #B0BEC5;  /* Muted text color */\n"
+"    border: 2px solid #B8865B;  /* Softer border */\n"
+"}\n"
+""));
         projet->setCentralWidget(centralwidget);
 
         retranslateUi(projet);
@@ -1173,11 +1203,9 @@ public:
         pushButton_3->setText(QString());
         mail->setText(QString());
         stat->setText(QString());
-        pushButton_8->setText(QString());
-        pushButton_7->setText(QString());
-        pushButton_6->setText(QString());
-        pushButton->setText(QString());
-        lineEdit->setPlaceholderText(QCoreApplication::translate("projet", "   search....", nullptr));
+        recherches->setText(QString());
+        recherche->setPlaceholderText(QCoreApplication::translate("projet", "   search....", nullptr));
+        tri->setText(QCoreApplication::translate("projet", "trier", nullptr));
         QTableWidgetItem *___qtablewidgetitem = tableWidget_2->horizontalHeaderItem(0);
         ___qtablewidgetitem->setText(QCoreApplication::translate("projet", "nom", nullptr));
         QTableWidgetItem *___qtablewidgetitem1 = tableWidget_2->horizontalHeaderItem(1);
@@ -1188,7 +1216,7 @@ public:
         ___qtablewidgetitem3->setText(QCoreApplication::translate("projet", "date_fin", nullptr));
         QTableWidgetItem *___qtablewidgetitem4 = tableWidget_2->horizontalHeaderItem(4);
         ___qtablewidgetitem4->setText(QCoreApplication::translate("projet", "satue", nullptr));
-        pushButton_2->setText(QString());
+        mail_2->setText(QString());
         lineEdit_2->setPlaceholderText(QCoreApplication::translate("projet", "   search....", nullptr));
         label_21->setText(QCoreApplication::translate("projet", "<html><head/><body><p align=\"center\"><span style=\" font-size:16pt; font-weight:700;\">Mail</span></p></body></html>", nullptr));
         label_20->setText(QCoreApplication::translate("projet", "statue", nullptr));
@@ -1221,6 +1249,10 @@ public:
         ref->setWhatsThis(QCoreApplication::translate("projet", "<html><head/><body><p>ADD</p></body></html>", nullptr));
 #endif // QT_CONFIG(whatsthis)
         ref->setText(QCoreApplication::translate("projet", "ref", nullptr));
+#if QT_CONFIG(whatsthis)
+        pdf->setWhatsThis(QCoreApplication::translate("projet", "<html><head/><body><p>ADD</p></body></html>", nullptr));
+#endif // QT_CONFIG(whatsthis)
+        pdf->setText(QCoreApplication::translate("projet", "PDF", nullptr));
     } // retranslateUi
 
 };

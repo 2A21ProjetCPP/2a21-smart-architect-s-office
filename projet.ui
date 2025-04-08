@@ -639,61 +639,6 @@ border:null;</string>
        </property>
       </widget>
      </widget>
-     <widget class="QFrame" name="frame_3">
-      <property name="geometry">
-       <rect>
-        <x>800</x>
-        <y>0</y>
-        <width>151</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="frameShape">
-       <enum>QFrame::Shape::StyledPanel</enum>
-      </property>
-      <property name="frameShadow">
-       <enum>QFrame::Shadow::Raised</enum>
-      </property>
-      <widget class="QPushButton" name="pushButton_8">
-       <property name="geometry">
-        <rect>
-         <x>50</x>
-         <y>10</y>
-         <width>41</width>
-         <height>29</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="pushButton_7">
-       <property name="geometry">
-        <rect>
-         <x>100</x>
-         <y>10</y>
-         <width>41</width>
-         <height>29</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="pushButton_6">
-       <property name="geometry">
-        <rect>
-         <x>0</x>
-         <y>10</y>
-         <width>41</width>
-         <height>29</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-     </widget>
      <widget class="QFrame" name="frame_2">
       <property name="geometry">
        <rect>
@@ -709,7 +654,7 @@ border:null;</string>
       <property name="frameShadow">
        <enum>QFrame::Shadow::Raised</enum>
       </property>
-      <widget class="QPushButton" name="pushButton">
+      <widget class="QPushButton" name="recherches">
        <property name="geometry">
         <rect>
          <x>140</x>
@@ -736,7 +681,7 @@ border:null;</string>
         </size>
        </property>
       </widget>
-      <widget class="QLineEdit" name="lineEdit">
+      <widget class="QLineEdit" name="recherche">
        <property name="geometry">
         <rect>
          <x>10</x>
@@ -782,6 +727,29 @@ QLineEdit::placeholder {
         <string>   search....</string>
        </property>
       </widget>
+     </widget>
+     <widget class="QPushButton" name="tri">
+      <property name="geometry">
+       <rect>
+        <x>790</x>
+        <y>10</y>
+        <width>71</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">	background-color: rgb(189, 211, 232);
+    border: 2px solid #0A2472; /* Bordure bleu nuit */
+    border-radius: 5px; /* Coins arrondis */
+    color: rgb(0, 0, 127); /* Texte en blanc */
+    font-size: 14px; /* Taille de police */
+    padding: 5px; /* Espacement interne */
+    font-weight: bold; /* Texte en gras */
+    transition: background-color 0.3s ease; /* Transition douce pour le hover */</string>
+      </property>
+      <property name="text">
+       <string>trier</string>
+      </property>
      </widget>
     </widget>
     <widget class="QWidget" name="nav" native="true">
@@ -1040,7 +1008,7 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
          <property name="frameShadow">
           <enum>QFrame::Shadow::Raised</enum>
          </property>
-         <widget class="QPushButton" name="pushButton_2">
+         <widget class="QPushButton" name="mail_2">
           <property name="geometry">
            <rect>
             <x>140</x>
@@ -1711,6 +1679,63 @@ QPushButton:disabled {
        </property>
        <property name="text">
         <string>ref</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pdf">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>330</y>
+         <width>101</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>141</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="whatsThis">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* Base QPushButton style */
+QPushButton {
+    background-color: #FFB43E;  /* Warm orange background */
+    color: #FFFFFF;  /* White text */
+    border: 2px solid #D98A23;  /* Slightly darker border */
+    border-radius: 8px;  /* Rounded corners */
+    padding: 8px 16px;  /* Padding for a good button size */
+    font-size: 14px;  /* Font size */
+    font-weight: bold;  /* Bold text */
+}
+
+/* Hover effect */
+QPushButton:hover {
+    background-color: #FFA726;  /* Lighter orange */
+    border: 2px solid #E07A2C;  /* Slightly darker border */
+}
+
+/* Pressed effect */
+QPushButton:pressed {
+    background-color: #FF9800;  /* Darker orange */
+    border: 2px solid #C76A1B;  /* Even darker border */
+}
+
+/* Disabled state */
+QPushButton:disabled {
+    background-color: #D9A76B;  /* Muted orange */
+    color: #B0BEC5;  /* Muted text color */
+    border: 2px solid #B8865B;  /* Softer border */
+}
+</string>
+       </property>
+       <property name="text">
+        <string>PDF</string>
        </property>
       </widget>
      </widget>

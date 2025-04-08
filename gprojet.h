@@ -25,22 +25,19 @@ public:
     Ui::projet *ui;
     QSqlTableModel *model;
     ~GProjet();
-
+public slots:
+    void generatepdf();
 private slots:
     void on_add_clicked(); // Slot for the add button
-    void showStatPage();   // Slot to show the stat page
     void showMailPage();   // Slot to show the mail page
-
     void on_ref_clicked();
-
     void on_up_clicked();
+   void trierParId();
+    void rechercherProjet();
+    void afficherStatistiques();
+    void envoyerParEmail();
 
-    //void on_pushButtonSort_clicked();
 
-    //void on_pushButtonSearch_clicked();
-private:
-    void toggleRightMenu(); // Function to toggle the right menu
-    void afficherProjet(const QString &name, const QString &description); // Function to display project in the table
 };
 
 #endif // PROJET_H

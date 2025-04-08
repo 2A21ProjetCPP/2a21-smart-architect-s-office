@@ -43,6 +43,10 @@ void Projet::ajout(Ui::projet *ui) {
         QMessageBox::warning(nullptr, "Champs vides", "Veuillez remplir tous les champs !");
         return;
     }
+    if (statut != "terminé" && statut != "en cours") {
+        QMessageBox::warning(nullptr, "Statut invalide", "Le statut doit être 'terminé' ou 'en cours' !");
+        return;
+    }
 
     bool ok;
     double budgetValue = budget.toDouble(&ok);
@@ -53,6 +57,10 @@ void Projet::ajout(Ui::projet *ui) {
 
     if (dateDebut > dateFin) {
         QMessageBox::warning(nullptr, "Date invalide", "La date de début doit être avant la date de fin !");
+        return;
+    }
+    if (dateDebut == dateFin) {
+        QMessageBox::warning(nullptr, "Date invalide", "La date de début et la date de fin ne peuvent pas être identiques !");
         return;
     }
 

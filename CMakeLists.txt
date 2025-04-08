@@ -9,29 +9,26 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Trouver Qt et ses modules nécessaires (Widgets + Sql)
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql)
+# Find Qt and required modules (Widgets + Sql + Charts)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql Charts)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql Charts)
 
 set(PROJECT_SOURCES
         main.cpp
         projet.cpp
         projet.h
         projet.ui
+        gprojet.h
+        gprojet.cpp
+        connection.h
+        connection.cpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(projet
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
-
         resource.qrc
-
-        resource.qrc
-        gprojet.h
-        connection.h
-        gprojet.cpp
-        connection.cpp
     )
 else()
     if(ANDROID)
@@ -45,8 +42,12 @@ else()
     endif()
 endif()
 
-# Lier le projet avec QtWidgets ET QtSql
-target_link_libraries(projet PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql)
+# Link project with QtWidgets, QtSql AND QtCharts
+target_link_libraries(projet PRIVATE
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::Sql
+    Qt${QT_VERSION_MAJOR}::Charts
+)
 
 if(${QT_VERSION} VERSION_LESS 6.1.0)
   set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.projet)

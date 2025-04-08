@@ -1,9 +1,77 @@
 #include "projet.h"
 #include "gprojet.h"
-//#include "connection.h"
 #include "ui_projet.h"
-
 #include <QMessageBox>
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QSqlQueryModel>
+#include <QTableWidgetItem>
+#include <QRegularExpression>
+#include <QtCharts/QChartView>
+#include <QtCharts/QPieSeries>
+#include <QtCharts/QPieSlice>
+#include <QDebug>
+#include <QVBoxLayout>
+#include <QDialog>
+#include <QPdfWriter>
+#include <QPainter>
+#include <QFile>
+
+
+#include <QDesktopServices>
+#include <QUrlQuery>
+
+void GProjet::envoyerParEmail()
+{
+    // Verify a project is selected
+    if (selectedRow == -1) {
+        QMessageBox::warning(this, "Erreur", "Veuillez sélectionner un projet d'abord !");
+        return;
+    }
+
+    // Get project data from the selected row
+    QString projectId = ui->tp->item(selectedRow, 0)->text();
+    QString projectName = ui->tp->item(selectedRow, 1)->text();
+    QString budget = ui->tp->item(selectedRow, 2)->text();
+    QString status = ui->tp->item(selectedRow, 3)->text();
+    QString startDate = ui->tp->item(selectedRow, 4)->text();
+    QString endDate = ui->tp->item(selectedRow, 5)->text();
+
+    // Prepare email content
+    QString subject = QString("Information du Projet: %1 (ID: %2)").arg(projectName).arg(projectId);
+
+    QString body = QString(
+                       "Bonjour,\n\n"
+                       "Voici les détails du projet :\n\n"
+                       "Nom du Projet: %1\n"
+                       "ID: %2\n"
+                       "Budget: %3\n"
+                       "Statut: %4\n"
+                       "Date de Début: %5\n"
+                       "Date de Fin: %6\n\n"
+                       "Cordialement,\n"
+                       "Votre Application de Gestion de Projets"
+                       ).arg(projectName, projectId, budget, status, startDate, endDate);
+
+    // Create mailto URL
+    QUrl mailUrl("mailto:");
+    QUrlQuery query;
+    query.addQueryItem("subject", subject);
+    query.addQueryItem("body", body);
+    mailUrl.setQuery(query);
+
+    // Open default email client
+    if (!QDesktopServices::openUrl(mailUrl)) {
+        QMessageBox::critical(this, "Erreur",
+                              "Impossible d'ouvrir le client email. "
+                              "Veuillez configurer un client email par défaut.");
+    }
+}
+
+
+
+
+
 
 GProjet::GProjet(QWidget *parent)
     : QMainWindow(parent)
@@ -14,13 +82,16 @@ GProjet::GProjet(QWidget *parent)
     connect(ui->tp, &QTableWidget::cellClicked, this, &GProjet::onTableRowSelected);
     connect(ui->tp, &QTableWidget::doubleClicked, this, &GProjet::onRowDoubleClicked);
     connect(ui->up, &QPushButton::clicked, this, &GProjet::on_up_clicked);
-    //connect(ui->pushButtonSort, &QPushButton::clicked, this, &GProjet::on_pushButtonSort_clicked);
-    ui->rightmenu->setParent(ui->affichage); // Set parent to affichage
-    ui->rightmenu->setGeometry(200,-20, ui->affichage->width(), ui->affichage->height()); // Match size and position
 
-    // Connect buttons to show the corresponding pages
-    connect(ui->stat, &QPushButton::clicked, this, &GProjet::showStatPage);
+    ui->rightmenu->setParent(ui->affichage);
+    ui->rightmenu->setGeometry(200, -20, ui->affichage->width(), ui->affichage->height());
+
     connect(ui->mail, &QPushButton::clicked, this, &GProjet::showMailPage);
+    connect(ui->pdf, &QPushButton::clicked, this, &GProjet::generatepdf);
+    connect(ui->tri, &QPushButton::clicked, this, &GProjet::trierParId);
+    connect(ui->recherches, &QPushButton::clicked, this, &GProjet::rechercherProjet);
+    connect(ui->stat, &QPushButton::clicked, this, &GProjet::afficherStatistiques);
+    connect(ui->mail_2, &QPushButton::clicked, this, &GProjet::envoyerParEmail);
 }
 
 GProjet::~GProjet()
@@ -31,6 +102,7 @@ GProjet::~GProjet()
 void GProjet::on_add_clicked()
 {
     P.ajout(ui);
+    P.afficher(ui);  // Auto-refresh after adding
 }
 
 void GProjet::on_ref_clicked()
@@ -38,30 +110,26 @@ void GProjet::on_ref_clicked()
     P.afficher(ui);
 }
 
-void GProjet::onRowDoubleClicked(const QModelIndex &index) {
-    // Get the selected row from the index
+void GProjet::onRowDoubleClicked(const QModelIndex &index)
+{
     int row = index.row();
-
-    // Ensure the row is valid
     if (row < 0 || row >= ui->tp->rowCount()) {
         QMessageBox::warning(this, "Erreur de sélection", "Veuillez sélectionner une ligne valide !");
         return;
     }
 
-    // Get the ID from the selected row (assuming 'ID' is in column 0)
     QString id = ui->tp->item(row, 0)->text();
-
-    // Ask for confirmation before deleting
-    QMessageBox::StandardButton reply;
-    reply = QMessageBox::question(this, tr("Supprimer Projet"),
-                                  tr("Êtes-vous sûr de vouloir supprimer ce projet ?"),
-                                  QMessageBox::Yes | QMessageBox::No);
+    QMessageBox::StandardButton reply = QMessageBox::question(
+        this,
+        tr("Supprimer Projet"),
+        tr("Êtes-vous sûr de vouloir supprimer ce projet ?"),
+        QMessageBox::Yes | QMessageBox::No
+        );
 
     if (reply == QMessageBox::Yes) {
-        // Attempt to delete the project
         if (P.supprimer(id)) {
             QMessageBox::information(this, tr("Succès"), tr("Projet supprimé avec succès."));
-            on_ref_clicked();  // Refresh the table after deletion
+            P.afficher(ui);  // Refresh after deletion
         } else {
             QMessageBox::critical(this, tr("Erreur"), tr("Échec de la suppression du projet."));
         }
@@ -71,41 +139,32 @@ void GProjet::onRowDoubleClicked(const QModelIndex &index) {
 void GProjet::onTableRowSelected(int row, int column)
 {
     Q_UNUSED(column);
-
     selectedRow = row;
 
-    // Accessing the data from the table's cells
-    QString budget = ui->tp->item(row, 2)->text();  // Column 2 for budget
-    QString statut = ui->tp->item(row, 3)->text();  // Column 3 for statut
-    QString nom = ui->tp->item(row, 1)->text();  // Column 1 for name
-
-    // Setting the values into the line edits
-    ui->budget->setText(budget);
-    ui->statue->setText(statut);
-    ui->nom->setText(nom);
+    ui->budget->setText(ui->tp->item(row, 2)->text());
+    ui->statue->setText(ui->tp->item(row, 3)->text());
+    ui->nom->setText(ui->tp->item(row, 1)->text());
 }
 
-void GProjet::on_up_clicked() {
-    // Check if a row is selected
+void GProjet::on_up_clicked()
+{
     if (selectedRow == -1 || selectedRow >= ui->tp->rowCount()) {
         QMessageBox::warning(this, "Erreur de sélection", "Veuillez sélectionner une ligne valide !");
         return;
     }
 
-    // Get input values from the UI
-    QString newBudget = ui->budget->text();  // Get the new budget from line edit
-    QString newDateDebut = ui->date_deb->text();  // Get the start date from line edit (dd/MM/yyyy)
-    QString newDateFin = ui->date_fin->text();  // Get the end date from line edit (dd/MM/yyyy)
-    QString newNom = ui->nom->text();  // Get the project name from line edit
-    QString newStatut = ui->statue->text();  // Get the statut from line edit
+    QString newBudget = ui->budget->text();
+    QString newDateDebut = ui->date_deb->text();
+    QString newDateFin = ui->date_fin->text();
+    QString newNom = ui->nom->text();
+    QString newStatut = ui->statue->text();
 
-    // Validate inputs
-    if (newBudget.isEmpty() || newDateDebut.isEmpty() || newDateFin.isEmpty() || newNom.isEmpty() || newStatut.isEmpty()) {
+    if (newBudget.isEmpty() || newDateDebut.isEmpty() || newDateFin.isEmpty() ||
+        newNom.isEmpty() || newStatut.isEmpty()) {
         QMessageBox::warning(this, "Champs vides", "Veuillez remplir tous les champs !");
         return;
     }
 
-    // Validate budget
     bool budgetOk;
     double budgetValue = newBudget.toDouble(&budgetOk);
     if (!budgetOk || budgetValue <= 0) {
@@ -113,7 +172,6 @@ void GProjet::on_up_clicked() {
         return;
     }
 
-    // Validate and convert dates from dd/MM/yyyy to yyyy-MM-dd
     QDate dateDebut = QDate::fromString(newDateDebut, "dd/MM/yyyy");
     QDate dateFin = QDate::fromString(newDateFin, "dd/MM/yyyy");
 
@@ -122,79 +180,209 @@ void GProjet::on_up_clicked() {
         return;
     }
 
-    // Ensure the start date is before the end date
     if (dateDebut > dateFin) {
         QMessageBox::warning(this, "Date invalide", "La date de début doit être avant la date de fin !");
         return;
     }
 
-    // Convert dates to yyyy-MM-dd format for the database
     QString dbDateDebut = dateDebut.toString("yyyy-MM-dd");
     QString dbDateFin = dateFin.toString("yyyy-MM-dd");
-
-    // Get the project ID from the selected row
     QString id = ui->tp->item(selectedRow, 0)->text();
 
-    // Call the update method to update the database
-    bool success = P.update(newBudget, dbDateFin, newNom, dbDateDebut, newStatut, id);
-
-    if (success) {
-        // Refresh the table to reflect the updated data
+    if (P.update(newBudget, dbDateFin, newNom, dbDateDebut, newStatut, id)) {
         P.afficher(ui);
-
-        // Clear input fields
         ui->budget->clear();
         ui->date_deb->clear();
         ui->date_fin->clear();
         ui->nom->clear();
         ui->statue->clear();
-
         QMessageBox::information(this, "Succès", "Données mises à jour avec succès !");
     } else {
         QMessageBox::critical(this, "Erreur", "Échec de la mise à jour des données !");
     }
 }
 
-void GProjet::toggleRightMenu()
-{
-    // Toggle the visibility of the right menu
-    if (ui->rightmenu->isVisible()) {
-        ui->rightmenu->hide(); // Hide the right menu
-    } else {
-        // Move the right menu to a specific position
-        int x = 200; // X coordinate (right side of the window)
-        int y = -20; // Y coordinate (top of the window)
-        int width = ui->rightmenu->width(); // Keep the current width
-        int height = this->height(); // Full height of the window
-
-        // Set the new geometry (position and size) of the right menu
-        ui->rightmenu->setGeometry(x, y, width, height);
-
-        // Ensure the right menu is visible
-        ui->rightmenu->show();
-    }
-}
-
-void GProjet::showStatPage()
-{
-    // Show the stat page in the right menu
-    QStackedWidget *stackedWidget = ui->rightmenu->findChild<QStackedWidget*>();
-    if (stackedWidget) {
-        stackedWidget->setCurrentIndex(0); // Index 0 is the stat page
-        toggleRightMenu(); // Toggle the visibility of the right menu
-    } else {
-        qDebug() << "Stacked widget not found in right menu!";
-    }
-}
-
 void GProjet::showMailPage()
 {
-    // Show the mail page in the right menu
-    QStackedWidget *stackedWidget = ui->rightmenu->findChild<QStackedWidget*>();
-    if (stackedWidget) {
-        stackedWidget->setCurrentIndex(1); // Index 1 is the mail page
-        toggleRightMenu(); // Toggle the visibility of the right menu
+    if (QStackedWidget *stackedWidget = ui->rightmenu->findChild<QStackedWidget*>()) {
+        stackedWidget->setCurrentIndex(1);
+        if (ui->rightmenu->isVisible()) {
+            ui->rightmenu->hide();
+        } else {
+            ui->rightmenu->setGeometry(200, -20, ui->rightmenu->width(), this->height());
+            ui->rightmenu->show();
+        }
     } else {
         qDebug() << "Stacked widget not found in right menu!";
     }
+
 }
+
+void GProjet::generatepdf()
+{
+    QString filePath = "projet.pdf";
+    QPdfWriter writer(filePath);
+    writer.setPageSize(QPageSize::A4);
+    writer.setResolution(300);
+
+    QPainter painter(&writer);
+    if (!painter.isActive()) {
+        QMessageBox::critical(this, "Erreur", "Impossible de dessiner dans le fichier PDF !");
+        return;
+    }
+
+    int leftMargin = 50;
+    int topMargin = 50;
+    int rowHeight = 80;
+    int colWidth = 210;
+    int y = topMargin;
+
+    painter.setFont(QFont("Arial", 16, QFont::Bold));
+    painter.drawText(QRect(leftMargin, y, colWidth * 5, rowHeight), Qt::AlignCenter, "Liste des projets");
+    y += rowHeight * 2;
+
+    painter.setFont(QFont("Arial", 10, QFont::Bold));
+    QStringList headers = {"ID", "Nom", "Budget", "Statut", "Date Début", "Date Fin"};
+    for (int i = 0; i < headers.size(); ++i) {
+        painter.drawText(QRect(leftMargin + i * colWidth, y, colWidth, rowHeight), Qt::AlignCenter, headers[i]);
+    }
+    y += rowHeight;
+
+    painter.setFont(QFont("Arial", 10));
+    QSqlQuery query("SELECT ID, NOM, BUDGET, STATUE, DATE_DEBUT, DATE_FIN FROM PROJET");
+    while (query.next()) {
+        for (int i = 0; i < 6; ++i) {
+            painter.drawText(QRect(leftMargin + i * colWidth, y, colWidth, rowHeight), Qt::AlignCenter, query.value(i).toString());
+        }
+        y += rowHeight;
+
+        if (y > writer.height() - 100) {
+            writer.newPage();
+            y = topMargin;
+        }
+    }
+
+    painter.end();
+    QMessageBox::information(this, "Succès", "Le fichier PDF a été généré avec succès !");
+}
+
+void GProjet::rechercherProjet()
+{
+    QString critere = ui->recherche->text().trimmed();
+    if (critere.isEmpty()) {
+        QMessageBox::warning(this, "Erreur", "Veuillez entrer un critère de recherche !");
+        return;
+    }
+
+    // Clear the projects table (tp) instead of tableWidget
+    ui->tp->clearContents();
+    ui->tp->setRowCount(0);
+
+    QSqlQuery query;
+    // Search in projects table (PROJET) instead of locataire
+    query.prepare("SELECT ID, NOM, BUDGET, STATUE, TO_CHAR(DATE_DEBUT, 'YYYY-MM-DD'), TO_CHAR(DATE_FIN, 'YYYY-MM-DD') FROM PROJET "
+                  "WHERE NOM LIKE :critere OR STATUE LIKE :critere");
+    query.bindValue(":critere", "%" + critere + "%");
+
+    if (!query.exec()) {
+        QMessageBox::critical(this, "Erreur", "Erreur lors de l'exécution de la requête : " + query.lastError().text());
+        return;
+    }
+
+    int row = 0;
+    while (query.next()) {
+        ui->tp->insertRow(row);
+        // Only 6 columns for projects (ID, NOM, BUDGET, STATUE, DATE_DEBUT, DATE_FIN)
+        for (int col = 0; col < 6; col++) {
+            ui->tp->setItem(row, col, new QTableWidgetItem(query.value(col).toString()));
+        }
+        row++;
+    }
+
+    if (row == 0) {
+        QMessageBox::information(this, "Résultat", "Aucun projet trouvé !");
+    }
+}
+
+void GProjet::afficherStatistiques()
+{
+    QSqlQuery query("SELECT STATUE FROM PROJET");
+
+    QMap<QString, int> statusCount;
+    int total = 0;
+
+    while (query.next()) {
+        QString status = query.value(0).toString().trimmed();
+        qDebug() << "Statut trouvé :" << status;
+
+        // Normalize spelling if needed (optional)
+        if (status.compare("Terminé", Qt::CaseInsensitive) == 0)
+            status = "Terminé";
+        else if (status.compare("En cours", Qt::CaseInsensitive) == 0)
+            status = "En cours";
+
+        statusCount[status]++;
+        total++;
+    }
+
+    qDebug() << "Total projets lus :" << total;
+
+    if (total == 0) {
+        QMessageBox::information(this, "Statistiques", "Aucun projet à afficher.");
+        return;
+    }
+
+    // 3. Créer le camembert
+    QPieSeries *series = new QPieSeries();
+
+    for (auto it = statusCount.begin(); it != statusCount.end(); ++it) {
+        // Calcul du pourcentage
+        qreal pourcentage = static_cast<qreal>(it.value()) / total * 100.0;
+
+        // Label affiché dans la légende
+        QString label = QString("%1 (%.1f%%)").arg(it.key()).arg(pourcentage);
+
+        // Ajouter la tranche
+        QPieSlice *slice = series->append(label, it.value());
+
+        // Couleurs personnalisées
+        if (it.key() == "Terminé")
+            slice->setColor(QColor("#4CAF50")); // Vert
+        else if (it.key() == "En cours")
+            slice->setColor(QColor("#2196F3")); // Bleu
+
+        slice->setLabelVisible(false); // Pas de label sur la part
+    }
+
+    // 4. Création du graphique
+    QChart *chart = new QChart();
+    chart->addSeries(series);
+    chart->setTitle("Répartition des projets par statut");
+    chart->legend()->setAlignment(Qt::AlignRight);
+    chart->legend()->setFont(QFont("Segoe UI", 10));
+    chart->setAnimationOptions(QChart::AllAnimations);
+
+    // 5. Vue du graphique
+    QChartView *chartView = new QChartView(chart);
+    chartView->setRenderHint(QPainter::Antialiasing);
+
+    // 6. Dialog contenant le graphique
+    QDialog *dialog = new QDialog(this);
+    dialog->setWindowTitle("Statistiques des projets");
+    QVBoxLayout *layout = new QVBoxLayout(dialog);
+    layout->addWidget(chartView);
+    dialog->resize(600, 500);
+    dialog->exec();
+
+    delete dialog;
+}
+
+
+void GProjet::trierParId()
+{
+    static bool ascendant = true;
+    ui->tp->sortItems(0, ascendant ? Qt::AscendingOrder : Qt::DescendingOrder);
+    ui->tri->setText(ascendant ? "Tri ↓" : "Tri ↑");
+    ascendant = !ascendant;
+}
+
