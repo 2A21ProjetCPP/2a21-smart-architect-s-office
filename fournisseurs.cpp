@@ -7,7 +7,6 @@ Fournisseurs::Fournisseurs()
     email = "";
     tel = 0;
 }
-
 Fournisseurs::Fournisseurs(QString nom, QString adresse, QString email, int tel)
 {
     this->nom = nom;
@@ -74,13 +73,35 @@ QSqlQueryModel *Fournisseurs::afficher()
 QSqlQueryModel *Fournisseurs::trierParId()
 {
     QSqlQueryModel *model = new QSqlQueryModel();
-    model->setQuery("SELECT * FROM FOURNISSEURS ORDER BY ID");
+    model->setQuery("SELECT * FROM FOURNISSEURS order by id");
+    model->setHeaderData(0, Qt::Horizontal, QObject::tr("ID"));
+    model->setHeaderData(1, Qt::Horizontal, QObject::tr("Nom"));
+    model->setHeaderData(2, Qt::Horizontal, QObject::tr("Adresse"));
+    model->setHeaderData(3, Qt::Horizontal, QObject::tr("Email"));
+    model->setHeaderData(4, Qt::Horizontal, QObject::tr("Téléphone"));
     return model;
 }
 
 QSqlQueryModel *Fournisseurs::trierParNom()
 {
     QSqlQueryModel *model = new QSqlQueryModel();
-    model->setQuery("SELECT * FROM FOURNISSEURS ORDER BY NOM");
+    model->setQuery("SELECT * FROM FOURNISSEURS order by NOM");
+    model->setHeaderData(0, Qt::Horizontal, QObject::tr("ID"));
+    model->setHeaderData(1, Qt::Horizontal, QObject::tr("Nom"));
+    model->setHeaderData(2, Qt::Horizontal, QObject::tr("Adresse"));
+    model->setHeaderData(3, Qt::Horizontal, QObject::tr("Email"));
+    model->setHeaderData(4, Qt::Horizontal, QObject::tr("Téléphone"));
+    return model;
+}
+
+QSqlQueryModel *Fournisseurs::trierParPhone()
+{
+    QSqlQueryModel *model = new QSqlQueryModel();
+    model->setQuery("SELECT * FROM FOURNISSEURS order by TEL");
+    model->setHeaderData(0, Qt::Horizontal, QObject::tr("ID"));
+    model->setHeaderData(1, Qt::Horizontal, QObject::tr("Nom"));
+    model->setHeaderData(2, Qt::Horizontal, QObject::tr("Adresse"));
+    model->setHeaderData(3, Qt::Horizontal, QObject::tr("Email"));
+    model->setHeaderData(4, Qt::Horizontal, QObject::tr("Téléphone"));
     return model;
 }

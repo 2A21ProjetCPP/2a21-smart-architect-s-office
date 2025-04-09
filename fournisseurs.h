@@ -30,6 +30,7 @@ public:
     // Tri
     QSqlQueryModel *trierParId();
     QSqlQueryModel *trierParNom();
+    QSqlQueryModel *trierParPhone();
 
 private:
     int id;

@@ -19,12 +19,14 @@ SOURCES += \
     connection.cpp \
     fournisseurs.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    qrcode.cpp
 
 HEADERS += \
     connection.h \
     fournisseurs.h \
-    mainwindow.h
+    mainwindow.h \
+    qrcode.h
 
 FORMS += \
     mainwindow.ui

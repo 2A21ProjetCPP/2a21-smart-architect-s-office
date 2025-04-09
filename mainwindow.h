@@ -29,6 +29,14 @@ private slots:
 
     void on_pushButton_17_clicked();
 
+    void on_lineEdit_8_textChanged(const QString &arg1);
+
+    void on_comboBox_currentIndexChanged(int index);
+
+    void on_push_Button_add_2_clicked();
+
+    void on_push_Button_add_3_clicked();
+
 private:
     Fournisseurs f;
     Ui::MainWindow *ui;
