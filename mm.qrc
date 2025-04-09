@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>clientslogo (1).png</file>
+        <file>planlogo.png</file>
+        <file>ressourceslogo.png</file>
+        <file>providerlogo.png</file>
+        <file>clientslogo.png</file>
+        <file>projectlogo.png</file>
+        <file>476397219_1562549600942132_8251235515073435456_n.png</file>
+        <file>475929277_2284833118583698_1408526722633566348_n.png</file>
+    </qresource>
+</RCC>

@@ -30,8 +30,8 @@ public:
 
     // Sorting Methods
     QSqlQueryModel* trieId();
-    QSqlQueryModel* trieNom();
-    QSqlQueryModel* trieDateContrat();
+    QSqlQueryModel* trieFirst();
+    QSqlQueryModel* trieLast();
 
 private:
     int id;

@@ -83,9 +83,9 @@ QSqlQueryModel* Clients::trieId() {
     return model;
 }
 
-QSqlQueryModel* Clients::trieNom() {
+QSqlQueryModel* Clients::trieFirst() {
     QSqlQueryModel* model = new QSqlQueryModel();
-    model->setQuery("SELECT * FROM CLIENTS order by nom");
+    model->setQuery("SELECT * FROM CLIENTS order by prenom");
     model->setHeaderData(0, Qt::Horizontal, QObject::tr("ID"));
     model->setHeaderData(1, Qt::Horizontal, QObject::tr("Nom"));
     model->setHeaderData(2, Qt::Horizontal, QObject::tr("Prénom"));
@@ -95,9 +95,9 @@ QSqlQueryModel* Clients::trieNom() {
     return model;
 }
 
-QSqlQueryModel* Clients::trieDateContrat() {
+QSqlQueryModel* Clients::trieLast() {
     QSqlQueryModel* model = new QSqlQueryModel();
-    model->setQuery("SELECT * FROM CLIENTS order by DATE_CONTRAT");
+    model->setQuery("SELECT * FROM CLIENTS order by nom");
     model->setHeaderData(0, Qt::Horizontal, QObject::tr("ID"));
     model->setHeaderData(1, Qt::Horizontal, QObject::tr("Nom"));
     model->setHeaderData(2, Qt::Horizontal, QObject::tr("Prénom"));

@@ -3,6 +3,38 @@
 #include <QMessageBox>
 #include <QIntValidator>
 #include <QRegularExpressionValidator>
+#include <QFileDialog>
+#include <QPainter>
+#include <QDate>
+#include <QPdfWriter>
+#include <QDesktopServices>
+#include <QUrl>
+#include <QPixmap>
+#include <QSqlQueryModel>
+#include <QSqlRecord>
+#include <QBarSeries>
+#include <QBarSet>
+#include <QBarCategoryAxis>
+#include <QChart>
+#include <QChartView>
+#include <QPainter>
+#include <QPen>
+#include <QDebug>
+#include <QSqlError>
+#include <QSqlQueryModel>
+#include <QSqlQuery>
+#include <QSqlRecord>
+#include <QSqlError>
+#include <QDate>
+#include <QMap>
+#include <QStringList>
+#include <QDebug>
+#include <QtCharts/QChart>
+#include <QtCharts/QChartView>
+#include <QtCharts/QBarSet>
+#include <QtCharts/QBarSeries>
+#include <QtCharts/QBarCategoryAxis>
+#include <QtCharts/QValueAxis>
 
 int id;
 
@@ -151,4 +183,162 @@ void MainWindow::on_tabc_activated(const QModelIndex &index)
             ui->numeroc->setText(qry.value(5).toString());
         }
     }
+}
+// trie first
+void MainWindow::on_pushButton_TRI1_clicked()
+{
+    ui->tabc->setModel(c.trieFirst());
+}
+// trie last
+void MainWindow::on_pushButton_TRI1_3_clicked()
+{
+    ui->tabc->setModel(c.trieLast());
+}
+// trie id
+void MainWindow::on_pushButton_TRI1_4_clicked()
+{
+    ui->tabc->setModel(c.trieId());
+}
+// chercher
+void MainWindow::on_lineEdit_6_textChanged(const QString &arg1)
+{
+    QSqlQueryModel *model= new QSqlQueryModel();
+    QSqlQuery   *query= new QSqlQuery();
+    query->prepare("SELECT * FROM CLIENTS WHERE ID  LIKE'"+arg1+"%' or NOM  LIKE'"+arg1+"%' or PRENOM  LIKE'"+arg1+"%' or TEL LIKE'"+arg1+"%'");
+    query->exec();
+    if (query->next()) {
+        model->setQuery(*query);
+        ui->tabc->setModel(model);
+    }
+    else {
+        QMessageBox::critical(nullptr, QObject::tr("SEARCH"),
+                              QObject::tr("NO MATCH FOUND !!\n"
+                                          "Click Cancel to exit."), QMessageBox::Cancel);
+        ui->lineEdit_6->clear();}
+}
+// PDF
+void MainWindow::on_pushButton_10_clicked()
+{
+    QString dir = QFileDialog::getExistingDirectory(this, tr("Open Directory"),
+                                                    "/home",
+                                                    QFileDialog::ShowDirsOnly
+                                                        | QFileDialog::DontResolveSymlinks);
+    qDebug()<<dir;
+    QPdfWriter pdf(dir+"/PdfList.pdf");
+    QPainter painter(&pdf);
+    int i = 4000;
+
+    painter.drawPixmap(QRect(100,100,2500,2500),QPixmap("C:/475929277_2284833118583698_1408526722633566348_n.png"));
+    painter.drawText(900,650,"MAQUETTE PLUS");
+    painter.setPen(Qt::red);
+    painter.setFont(QFont("Time New Roman", 25));
+    painter.drawText(3000,1400,"Clients list");
+    painter.setPen(Qt::black);
+    painter.setFont(QFont("Time New Roman", 15));
+    painter.drawRect(100,100,9400,2500); // dimension taa rectangle li fih liste
+    painter.drawRect(100,3000,9400,500);
+    painter.setFont(QFont("Time New Roman", 9));
+    painter.drawText(300,3300,"ID");
+    painter.drawText(2000,3300,"Nom");
+    painter.drawText(4000,3300,"Prenom");
+    painter.drawText(5600,3300,"Email");
+    painter.drawText(7000,3300,"DATE_CONTRAT");
+    painter.drawText(8000,3300,"Tel");
+    painter.drawRect(100,3000,9400,10700);
+    QTextDocument previewDoc;
+    QString pdflist = QDate::currentDate().toString("'data_'MM_dd_yyyy'.txt'");
+    QTextCursor cursor(&previewDoc);
+    QSqlQuery query;
+    query.prepare("select * from clients");
+    query.exec();
+    while (query.next())
+    {
+        painter.drawText(300,i,query.value(0).toString());
+        painter.drawText(2000,i,query.value(1).toString());
+        painter.drawText(4000,i,query.value(2).toString());
+        painter.drawText(5600,i,query.value(3).toString());
+        painter.drawText(7000,i,query.value(4).toString());
+        painter.drawText(8000,i,query.value(5).toString());
+        i = i +500;
+    }
+    int reponse = QMessageBox::question(this, "Générer PDF", "<PDF Enregistré>...Vous Voulez Affichez Le PDF ?",
+                                        QMessageBox::Yes|QMessageBox::No);
+    if (reponse == QMessageBox::Yes)
+    {
+        QDesktopServices::openUrl(QUrl::fromLocalFile(dir+"/PdfList.pdf"));
+
+        painter.end();
+    }
+    else
+    {
+        painter.end();
+    }
+
+}
+// stats
+void MainWindow::on_pushButton_TRI1_5_clicked()
+{
+    // Étape 1 : Récupérer les données de DATE_CONTRAT depuis la base
+    QSqlQueryModel *model = new QSqlQueryModel();
+    model->setQuery("SELECT DATE_CONTRAT FROM CLIENTS");
+
+    QMap<int, int> rendezvousByMonth;
+
+    while (model->canFetchMore()) {
+        model->fetchMore();
+    }
+
+    for (int i = 0; i < model->rowCount(); ++i) {
+        QString dateStr = model->data(model->index(i, 0)).toString();
+        QDate date = QDate::fromString(dateStr, "dd/MM/yyyy");  // ✅ Format corrigé
+
+        if (date.isValid()) {
+            int month = date.month();
+            rendezvousByMonth[month]++;
+        } else {
+            qDebug() << "Invalid date format:" << dateStr;
+        }
+    }
+
+    // Étape 2 : Préparer les données pour le graphique
+    QStringList months = {"January", "February", "March", "April", "May", "June",
+                          "July", "August", "September", "October", "November", "December"};
+
+    QList<int> rendezvousCounts(12, 0);
+
+    for (int month = 1; month <= 12; ++month) {
+        rendezvousCounts[month - 1] = rendezvousByMonth.value(month, 0);
+    }
+
+    // Étape 3 : Créer le graphique
+    QBarSet *set = new QBarSet("DATE_CONTRAT");
+    for (int count : rendezvousCounts) {
+        *set << count;
+    }
+
+    QBarSeries *series = new QBarSeries();
+    series->append(set);
+
+    QChart *chart = new QChart();
+    chart->addSeries(series);
+    chart->setTitle("Nombre de contrats par mois");
+    chart->setAnimationOptions(QChart::SeriesAnimations);
+
+    // Étape 4 : Définir les axes
+    QBarCategoryAxis *axisX = new QBarCategoryAxis();
+    axisX->append(months);
+    chart->addAxis(axisX, Qt::AlignBottom);
+    series->attachAxis(axisX);
+
+    QValueAxis *axisY = new QValueAxis();
+    axisY->setTitleText("Nombre de contrats");
+    axisY->setLabelFormat("%i");
+    chart->addAxis(axisY, Qt::AlignLeft);
+    series->attachAxis(axisY);
+
+    // Étape 5 : Affichage
+    QChartView *chartView = new QChartView(chart);
+    chartView->setRenderHint(QPainter::Antialiasing);
+    chartView->resize(1000, 500);
+    chartView->show();
 }

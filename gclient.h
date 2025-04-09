@@ -25,6 +25,18 @@ private slots:
 
     void on_tabc_activated(const QModelIndex &index);
 
+    void on_pushButton_TRI1_clicked();
+
+    void on_pushButton_TRI1_3_clicked();
+
+    void on_pushButton_TRI1_4_clicked();
+
+    void on_lineEdit_6_textChanged(const QString &arg1);
+
+    void on_pushButton_10_clicked();
+
+    void on_pushButton_TRI1_5_clicked();
+
 private:
     Ui::MainWindow *ui;
     Clients c;
