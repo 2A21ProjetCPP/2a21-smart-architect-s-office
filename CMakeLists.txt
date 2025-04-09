@@ -9,21 +9,23 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find Qt and required modules (Widgets + Sql + Charts)
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql Charts)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql Charts)
+# Trouver Qt et les modules requis : Widgets, Sql, Charts, Multimedia (pour audio)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql Charts Multimedia)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql Charts Multimedia)
 
+# Fichiers source du projet
 set(PROJECT_SOURCES
-        main.cpp
-        projet.cpp
-        projet.h
-        projet.ui
-        gprojet.h
-        gprojet.cpp
-        connection.h
-        connection.cpp
+    main.cpp
+    projet.cpp
+    projet.h
+    projet.ui
+    gprojet.h
+    gprojet.cpp
+    connection.h
+    connection.cpp
 )
 
+# Création de l'exécutable
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(projet
         MANUAL_FINALIZATION
@@ -42,16 +44,19 @@ else()
     endif()
 endif()
 
-# Link project with QtWidgets, QtSql AND QtCharts
+# Lier le projet avec les bibliothèques Qt nécessaires
 target_link_libraries(projet PRIVATE
     Qt${QT_VERSION_MAJOR}::Widgets
     Qt${QT_VERSION_MAJOR}::Sql
     Qt${QT_VERSION_MAJOR}::Charts
+    Qt${QT_VERSION_MAJOR}::Multimedia # Pour QAudioInput, QMediaPlayer, etc.
 )
 
+# Propriétés pour bundle macOS
 if(${QT_VERSION} VERSION_LESS 6.1.0)
-  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.projet)
+    set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.projet)
 endif()
+
 set_target_properties(projet PROPERTIES
     ${BUNDLE_ID_OPTION}
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
@@ -60,6 +65,7 @@ set_target_properties(projet PROPERTIES
     WIN32_EXECUTABLE TRUE
 )
 
+# Installation
 include(GNUInstallDirs)
 install(TARGETS projet
     BUNDLE DESTINATION .
@@ -67,6 +73,7 @@ install(TARGETS projet
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
+# Finalisation pour Qt6
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(projet)
 endif()

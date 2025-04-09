@@ -68,7 +68,6 @@ public:
     QTableWidget *tableWidget_2;
     QFrame *frame_4;
     QPushButton *mail_2;
-    QLineEdit *lineEdit_2;
     QWidget *widget_5;
     QLabel *label_21;
     QWidget *leftmenu;
@@ -711,48 +710,13 @@ public:
         frame_4->setFrameShadow(QFrame::Shadow::Raised);
         mail_2 = new QPushButton(frame_4);
         mail_2->setObjectName("mail_2");
-        mail_2->setGeometry(QRect(140, 0, 91, 29));
+        mail_2->setGeometry(QRect(80, 0, 91, 29));
         mail_2->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
 "border:null;"));
         QIcon icon12;
         icon12.addFile(QString::fromUtf8(":/icon /envoye.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
         mail_2->setIcon(icon12);
         mail_2->setIconSize(QSize(50, 50));
-        lineEdit_2 = new QLineEdit(frame_4);
-        lineEdit_2->setObjectName("lineEdit_2");
-        lineEdit_2->setGeometry(QRect(10, 0, 113, 31));
-        lineEdit_2->setStyleSheet(QString::fromUtf8("/* Base QLineEdit style */\n"
-"QLineEdit {\n"
-"    background-color: #E3F2FD;  /* Light blue background */\n"
-"    color: #1A237E;  /* Dark blue text for readability */\n"
-"    border: 2px solid #1976D2;  /* Primary blue border */\n"
-"    border-radius: 6px;  /* Rounded corners */\n"
-"    padding: 6px;  /* Inner padding for spacing */\n"
-"    font-size: 14px;  /* Font size */\n"
-"    selection-background-color: #1565C0;  /* Darker blue when selecting text */\n"
-"    selection-color: #FFFFFF;  /* White text when selected */\n"
-"}\n"
-"\n"
-"/* When QLineEdit is focused */\n"
-"QLineEdit:focus {\n"
-"    border: 2px solid #0D47A1;  /* Darker blue border when focused */\n"
-"    background-color: #BBDEFB;  /* Slightly lighter blue background */\n"
-"}\n"
-"\n"
-"/* When QLineEdit is disabled */\n"
-"QLineEdit:disabled {\n"
-"    background-color: #B0BEC5;  /* Grayish-blue background */\n"
-"    color: #546E7A;  /* Muted grayish text */\n"
-"    border: 2px solid #90A4AE;  /* Soft gray border */\n"
-"}\n"
-"\n"
-"/* Placeholder "
-                        "text style */\n"
-"QLineEdit::placeholder {\n"
-"    color: #5C6BC0;  /* Soft purple-blue placeholder */\n"
-"    font-style: italic;  /* Italic placeholder for distinction */\n"
-"}\n"
-""));
         widget_5 = new QWidget(page_2);
         widget_5->setObjectName("widget_5");
         widget_5->setGeometry(QRect(110, 10, 281, 41));
@@ -1121,39 +1085,15 @@ public:
 ""));
         pdf = new QPushButton(affichage);
         pdf->setObjectName("pdf");
-        pdf->setGeometry(QRect(20, 330, 101, 31));
+        pdf->setGeometry(QRect(10, 0, 61, 61));
         pdf->setMaximumSize(QSize(141, 16777215));
         pdf->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
-        pdf->setStyleSheet(QString::fromUtf8("/* Base QPushButton style */\n"
-"QPushButton {\n"
-"    background-color: #FFB43E;  /* Warm orange background */\n"
-"    color: #FFFFFF;  /* White text */\n"
-"    border: 2px solid #D98A23;  /* Slightly darker border */\n"
-"    border-radius: 8px;  /* Rounded corners */\n"
-"    padding: 8px 16px;  /* Padding for a good button size */\n"
-"    font-size: 14px;  /* Font size */\n"
-"    font-weight: bold;  /* Bold text */\n"
-"}\n"
-"\n"
-"/* Hover effect */\n"
-"QPushButton:hover {\n"
-"    background-color: #FFA726;  /* Lighter orange */\n"
-"    border: 2px solid #E07A2C;  /* Slightly darker border */\n"
-"}\n"
-"\n"
-"/* Pressed effect */\n"
-"QPushButton:pressed {\n"
-"    background-color: #FF9800;  /* Darker orange */\n"
-"    border: 2px solid #C76A1B;  /* Even darker border */\n"
-"}\n"
-"\n"
-"/* Disabled state */\n"
-"QPushButton:disabled {\n"
-"    background-color: #D9A76B;  /* Muted orange */\n"
-"    color: #B0BEC5;  /* Muted text color */\n"
-"    border: 2px solid #B8865B;  /* Softer border */\n"
-"}\n"
-""));
+        pdf->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+"border:null;"));
+        QIcon icon13;
+        icon13.addFile(QString::fromUtf8(":/icon /pdf.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pdf->setIcon(icon13);
+        pdf->setIconSize(QSize(36, 36));
         projet->setCentralWidget(centralwidget);
 
         retranslateUi(projet);
@@ -1217,7 +1157,6 @@ public:
         QTableWidgetItem *___qtablewidgetitem4 = tableWidget_2->horizontalHeaderItem(4);
         ___qtablewidgetitem4->setText(QCoreApplication::translate("projet", "satue", nullptr));
         mail_2->setText(QString());
-        lineEdit_2->setPlaceholderText(QCoreApplication::translate("projet", "   search....", nullptr));
         label_21->setText(QCoreApplication::translate("projet", "<html><head/><body><p align=\"center\"><span style=\" font-size:16pt; font-weight:700;\">Mail</span></p></body></html>", nullptr));
         label_20->setText(QCoreApplication::translate("projet", "statue", nullptr));
         label_5->setText(QCoreApplication::translate("projet", "date_deb", nullptr));
@@ -1252,7 +1191,7 @@ public:
 #if QT_CONFIG(whatsthis)
         pdf->setWhatsThis(QCoreApplication::translate("projet", "<html><head/><body><p>ADD</p></body></html>", nullptr));
 #endif // QT_CONFIG(whatsthis)
-        pdf->setText(QCoreApplication::translate("projet", "PDF", nullptr));
+        pdf->setText(QString());
     } // retranslateUi
 
 };

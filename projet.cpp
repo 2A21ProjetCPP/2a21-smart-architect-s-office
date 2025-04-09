@@ -145,6 +145,7 @@ bool Projet::update(QString newBudget, QString newDateFin, QString newNom, QStri
         return false;
     }
 
+
     // Prepare the UPDATE query
     QSqlQuery query(c.dbase);
     query.prepare("UPDATE PROJET SET NOM = :NOM, BUDGET = :BUDGET, STATUE = :STATUE, "

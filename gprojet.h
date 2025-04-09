@@ -5,6 +5,9 @@
 #include <QDate>
 #include <QTableWidgetItem>
 #include <QSqlTableModel>
+#include <QPushButton>
+#include <QAudioInput>
+#include <QBuffer>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -37,7 +40,16 @@ private slots:
     void afficherStatistiques();
     void envoyerParEmail();
 
+  //  void onVoiceButtonClicked();
+  //  void processAudioBuffer();
 
+/*private:
+    QPushButton *voiceButton;
+    QAudioInput *audioInput;
+    QBuffer *audioBuffer;
+    void fillProjectFields(const QString &text);
+
+*/
 };
 
 #endif // PROJET_H

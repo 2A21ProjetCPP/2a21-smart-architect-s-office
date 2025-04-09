@@ -1,5 +1,6 @@
 C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_autogen/EWIEGA46WW/moc_gprojet.cpp: C:/Users/brahim/Music/projet/gprojet.h \
   C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_autogen/moc_predefs.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QBuffer \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QDate \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QDebug \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QString \
@@ -18,6 +19,7 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtCore/qatomic_cxx11.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qbasicatomic.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qbindingstorage.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qbuffer.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qbytearray.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qbytearrayalgorithms.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qbytearraylist.h \
@@ -50,6 +52,7 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtCore/qglobalstatic.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qhash.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qhashfunctions.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qiodevice.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qiodevicebase.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qitemselectionmodel.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qiterable.h \
@@ -152,6 +155,13 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtGui/qvalidator.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qwindowdefs_win.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QAudioInput \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudio.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudioinput.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtaudio.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimediaglobal.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSql \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlError \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlQuery \
@@ -166,7 +176,9 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtSql/qtsqlglobal.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMainWindow \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMessageBox \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/QPushButton \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QTableWidgetItem \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractbutton.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractitemview.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
@@ -177,6 +189,7 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qframe.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qmainwindow.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qmessagebox.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qpushbutton.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qrubberband.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qsizepolicy.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qslider.h \

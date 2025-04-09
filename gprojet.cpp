@@ -16,62 +16,13 @@
 #include <QPdfWriter>
 #include <QPainter>
 #include <QFile>
-
+#include <QAudioInput>
+#include <QMediaDevices>
+#include <QAudioDevice>
+#include <QAudioSource>
 
 #include <QDesktopServices>
 #include <QUrlQuery>
-
-void GProjet::envoyerParEmail()
-{
-    // Verify a project is selected
-    if (selectedRow == -1) {
-        QMessageBox::warning(this, "Erreur", "Veuillez sélectionner un projet d'abord !");
-        return;
-    }
-
-    // Get project data from the selected row
-    QString projectId = ui->tp->item(selectedRow, 0)->text();
-    QString projectName = ui->tp->item(selectedRow, 1)->text();
-    QString budget = ui->tp->item(selectedRow, 2)->text();
-    QString status = ui->tp->item(selectedRow, 3)->text();
-    QString startDate = ui->tp->item(selectedRow, 4)->text();
-    QString endDate = ui->tp->item(selectedRow, 5)->text();
-
-    // Prepare email content
-    QString subject = QString("Information du Projet: %1 (ID: %2)").arg(projectName).arg(projectId);
-
-    QString body = QString(
-                       "Bonjour,\n\n"
-                       "Voici les détails du projet :\n\n"
-                       "Nom du Projet: %1\n"
-                       "ID: %2\n"
-                       "Budget: %3\n"
-                       "Statut: %4\n"
-                       "Date de Début: %5\n"
-                       "Date de Fin: %6\n\n"
-                       "Cordialement,\n"
-                       "Votre Application de Gestion de Projets"
-                       ).arg(projectName, projectId, budget, status, startDate, endDate);
-
-    // Create mailto URL
-    QUrl mailUrl("mailto:");
-    QUrlQuery query;
-    query.addQueryItem("subject", subject);
-    query.addQueryItem("body", body);
-    mailUrl.setQuery(query);
-
-    // Open default email client
-    if (!QDesktopServices::openUrl(mailUrl)) {
-        QMessageBox::critical(this, "Erreur",
-                              "Impossible d'ouvrir le client email. "
-                              "Veuillez configurer un client email par défaut.");
-    }
-}
-
-
-
-
-
 
 GProjet::GProjet(QWidget *parent)
     : QMainWindow(parent)
@@ -98,6 +49,81 @@ GProjet::~GProjet()
 {
     delete ui;
 }
+void GProjet::envoyerParEmail()
+{
+    if (selectedRow == -1) {
+        QMessageBox::warning(this, "Erreur", "Veuillez sélectionner un projet d'abord !");
+        return;
+    }
+
+    // Get project data
+    QString projectId = ui->tp->item(selectedRow, 0)->text();
+    QString projectName = ui->tp->item(selectedRow, 1)->text();
+
+    // First verify if project exists and get its name
+    QSqlQuery projectQuery;
+    projectQuery.prepare("SELECT NOM FROM PROJET WHERE ID = :id");
+    projectQuery.bindValue(":id", projectId);
+
+    if (!projectQuery.exec() || !projectQuery.next()) {
+        QMessageBox::warning(this, "Erreur", "Projet non trouvé !");
+        return;
+    }
+
+    QString clientName = projectQuery.value(0).toString();
+
+    // Now search in CLIENTS table (assuming it exists with same structure)
+    QString clientEmail = "";
+    QSqlQuery clientQuery;
+    clientQuery.prepare("SELECT EMAIL FROM CLIENTS WHERE NOM = :nom");
+    clientQuery.bindValue(":nom", clientName);
+
+    if (!clientQuery.exec()) {
+        QMessageBox::warning(this, "Erreur SQL",
+                             "Erreur de recherche client:\n" + clientQuery.lastError().text());
+        return;
+    }
+
+    if (clientQuery.next()) {
+        clientEmail = clientQuery.value(0).toString();
+    } else {
+        QMessageBox::warning(this, "Client non trouvé",
+                             QString("Aucun client trouvé avec le nom: '%1'").arg(clientName));
+        return;
+    }
+
+    // Rest of your email sending code...
+    QString subject = QString("Information du Projet: %1 (ID: %2)").arg(projectName).arg(projectId);
+
+    QString body = QString(
+                       "Bonjour,\n\n"
+                       "Voici les détails du projet :\n\n"
+                       "Nom du Projet: %1\n"
+                       "ID: %2\n"
+                       "Budget: %3\n"
+                       "Statut: %4\n"
+                       "Date de Début: %5\n"
+                       "Date de Fin: %6\n\n"
+                       "Cordialement,\n"
+                       "Votre Application de Gestion de Projets"
+                       ).arg(projectName, projectId,
+                            ui->tp->item(selectedRow, 2)->text(), // budget
+                            ui->tp->item(selectedRow, 3)->text(), // status
+                            ui->tp->item(selectedRow, 4)->text(), // start date
+                            ui->tp->item(selectedRow, 5)->text()); // end date
+
+    QUrl mailUrl("mailto:" + clientEmail);
+    QUrlQuery urlQuery;
+    urlQuery.addQueryItem("subject", subject);
+    urlQuery.addQueryItem("body", body);
+    mailUrl.setQuery(urlQuery);
+
+    if (!QDesktopServices::openUrl(mailUrl)) {
+        QMessageBox::critical(this, "Erreur",
+                              "Impossible d'ouvrir le client email.");
+    }
+}
+
 
 void GProjet::on_add_clicked()
 {
@@ -231,8 +257,8 @@ void GProjet::generatepdf()
         return;
     }
 
-    int leftMargin = 50;
-    int topMargin = 50;
+    int leftMargin = 80;
+    int topMargin = 80;
     int rowHeight = 80;
     int colWidth = 210;
     int y = topMargin;
