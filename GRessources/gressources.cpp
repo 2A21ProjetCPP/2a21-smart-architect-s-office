@@ -5,6 +5,54 @@
 #include <QTimer>
 #include <QDebug>
 #include<QJsonArray>
+#include <QPropertyAnimation>
+#include <QTableWidgetItem>
+#include <QTableWidget>
+#include <QGraphicsOpacityEffect>
+#include <QCompleter>
+#include <QStringList>
+
+QStringList extractDataFromTable(QTableWidget *table) {
+    QStringList data;
+
+    for (int i = 0; i < table->rowCount(); ++i) {
+        for (int j = 0; j < table->columnCount(); ++j) {
+            QTableWidgetItem *item = table->item(i, j);
+            if (item && !data.contains(item->text())) { // Check for null and duplicates
+                data.append(item->text());
+            }
+        }
+    }
+
+    return data;
+}
+void GRessources::setupAutoComplete() {
+    // Extract table data for suggestions
+    QStringList tableData = extractDataFromTable(ui->tableView);
+
+    // Set up QCompleter
+    QCompleter *completer = new QCompleter(tableData, this);
+    completer->setCaseSensitivity(Qt::CaseInsensitive); // Case-insensitive matching
+    completer->setCompletionMode(QCompleter::PopupCompletion); // Show suggestions in a popup list
+
+    // Attach completer to the search line edit
+    ui->lineEditSearch->setCompleter(completer);
+}
+void GRessources::onTableDataChanged() {
+    QStringList updatedData = extractDataFromTable(ui->tableView);
+
+    // Delete the previous completer if it exists
+    if (ui->lineEditSearch->completer()) {
+        delete ui->lineEditSearch->completer();
+    }
+
+    // Create a new completer
+    QCompleter *newCompleter = new QCompleter(updatedData, this);
+    newCompleter->setCaseSensitivity(Qt::CaseInsensitive);
+    newCompleter->setCompletionMode(QCompleter::PopupCompletion);
+
+    ui->lineEditSearch->setCompleter(newCompleter);
+}
 
 GRessources::GRessources(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::GRessources), R() , networkManager(new QNetworkAccessManager(this))
@@ -14,6 +62,7 @@ GRessources::GRessources(QWidget *parent)
     // Initialize chat components
     setupChatUI();
     // Connect UI buttons and signals
+    connect(ui->tableView, &QTableWidget::itemChanged, this, &GRessources::onTableDataChanged);
     connect(ui->tableView, &QTableView::doubleClicked, this, &GRessources::onRowDoubleClicked);
     connect(ui->tableView, &QTableWidget::cellClicked, this, &GRessources::onTableRowSelected);
     connect(ui->UPDATEButton, &QPushButton::clicked, this, &GRessources::on_UPDATEButton_clicked);
@@ -206,18 +255,88 @@ GRessources::~GRessources()
 }
 
 // Adding Resources
+#include <QPropertyAnimation>
+#include <QTimer>
+#include <QTableWidgetItem>
+
 void GRessources::on_ADDButton_clicked()
 {
-    R.ajout(ui);
-    R.afficher(ui);
-    R.generateStatistics(ui);
-}
+    // Step 1: Add the resource
+    R.ajout(ui);  // Add the resource
+    R.afficher(ui); // Refresh the table to include the new resource
+    R.generateStatistics(ui); // Update statistics if necessary
 
+    // Step 2: Get the new row (assuming it is the last row)
+    int newRow = ui->tableView->rowCount() - 1; // Last row after adding
+
+    if (newRow >= 0) { // Ensure the table has rows
+        // Add sample animation: Fade-in effect for the new row
+        QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect();
+        ui->tableView->setGraphicsEffect(effect);
+
+        QPropertyAnimation *animation = new QPropertyAnimation(effect, "opacity");
+        animation->setDuration(1000); // 1 second duration
+        animation->setStartValue(0.0); // Start invisible
+        animation->setEndValue(1.0);   // Fade to fully visible
+        animation->start(QAbstractAnimation::DeleteWhenStopped);
+
+        // Optional: Highlight the new row for better visibility
+        for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+            QTableWidgetItem *item = ui->tableView->item(newRow, col);
+            if (item) {
+                item->setBackground(Qt::yellow); // Highlight color
+            }
+        }
+
+        // Reset the highlight after a delay
+        QTimer::singleShot(2000, this, [this, newRow]() {
+            for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+                QTableWidgetItem *item = ui->tableView->item(newRow, col);
+                if (item) {
+                    item->setBackground(Qt::white); // Reset to default
+                }
+            }
+        });
+    }
+
+    // Optional: Show confirmation message
+}
 // Refreshing Resources
 void GRessources::on_RefreshButton_clicked()
 {
     R.afficher(ui);
-    R.generateStatistics(ui);
+    // Step 2: Get the new row (assuming it is the last row)
+    int newRow = ui->tableView->rowCount() - 1; // Last row after adding
+
+    if (newRow >= 0) { // Ensure the table has rows
+        // Add sample animation: Fade-in effect for the new row
+        QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect();
+        ui->tableView->setGraphicsEffect(effect);
+
+        QPropertyAnimation *animation = new QPropertyAnimation(effect, "opacity");
+        animation->setDuration(1000); // 1 second duration
+        animation->setStartValue(0.0); // Start invisible
+        animation->setEndValue(1.0);   // Fade to fully visible
+        animation->start(QAbstractAnimation::DeleteWhenStopped);
+
+        // Optional: Highlight the new row for better visibility
+        for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+            QTableWidgetItem *item = ui->tableView->item(newRow, col);
+            if (item) {
+                item->setBackground(Qt::yellow); // Highlight color
+            }
+        }
+
+        // Reset the highlight after a delay
+        QTimer::singleShot(2000, this, [this, newRow]() {
+            for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+                QTableWidgetItem *item = ui->tableView->item(newRow, col);
+                if (item) {
+                    item->setBackground(Qt::white); // Reset to default
+                }
+            }
+        });
+    }
 }
 
 // Handling Row Double-Click
@@ -234,6 +353,35 @@ void GRessources::onRowDoubleClicked(const QModelIndex &index)
         on_RefreshButton_clicked();
     } else {
         QMessageBox::warning(this, "Error", "Failed to delete Ressource.");
+    }
+    // Step 2: Get the new row (assuming it is the last row)
+    int newRow = ui->tableView->rowCount() - 1; // Last row after adding
+
+    if (newRow >= 0) { // Ensure the table has rows
+        // Add sample animation: Fade-in effect for the new row
+        QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect();
+        ui->tableView->setGraphicsEffect(effect);
+
+        QPropertyAnimation *animation = new QPropertyAnimation(effect, "opacity");
+        animation->setDuration(1000); // 1 second duration
+        animation->setStartValue(0.0); // Start invisible
+        animation->setEndValue(1.0);   // Fade to fully visible
+        animation->start(QAbstractAnimation::DeleteWhenStopped);
+
+        // Optional: Highlight the new row for better visibility
+        for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+            QTableWidgetItem *item = ui->tableView->item(newRow, col);
+        }
+
+        // Reset the highlight after a delay
+        QTimer::singleShot(2000, this, [this, newRow]() {
+            for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+                QTableWidgetItem *item = ui->tableView->item(newRow, col);
+                if (item) {
+                    item->setBackground(Qt::white); // Reset to default
+                }
+            }
+        });
     }
 }
 
@@ -264,9 +412,40 @@ void GRessources::on_UPDATEButton_clicked()
     ui->tableView->setItem(selectedRow, 3, new QTableWidgetItem(newQuantity));
     bool success = R.update(newPrice, newQuantity, newType, id);
     if (success) {
-        QMessageBox::information(this, "Succès", "Données mises à jour avec succès !");
     } else {
         QMessageBox::critical(this, "Erreur", "Échec de la mise à jour des données !");
+    }
+    // Step 2: Get the new row (assuming it is the last row)
+    int newRow = ui->tableView->rowCount() - 1; // Last row after adding
+
+    if (newRow >= 0) { // Ensure the table has rows
+        // Add sample animation: Fade-in effect for the new row
+        QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect();
+        ui->tableView->setGraphicsEffect(effect);
+
+        QPropertyAnimation *animation = new QPropertyAnimation(effect, "opacity");
+        animation->setDuration(1000); // 1 second duration
+        animation->setStartValue(0.0); // Start invisible
+        animation->setEndValue(1.0);   // Fade to fully visible
+        animation->start(QAbstractAnimation::DeleteWhenStopped);
+
+        // Optional: Highlight the new row for better visibility
+        for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+            QTableWidgetItem *item = ui->tableView->item(newRow, col);
+            if (item) {
+                item->setBackground(Qt::yellow); // Highlight color
+            }
+        }
+
+        // Reset the highlight after a delay
+        QTimer::singleShot(2000, this, [this, newRow]() {
+            for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+                QTableWidgetItem *item = ui->tableView->item(newRow, col);
+                if (item) {
+                    item->setBackground(Qt::white); // Reset to default
+                }
+            }
+        });
     }
 }
 
@@ -275,6 +454,35 @@ void GRessources::on_pushButtonSort_clicked()
 {
     ui->tableView->clearContents();
     R.tri(ui);
+    // Step 2: Get the new row (assuming it is the last row)
+    int newRow = ui->tableView->rowCount() - 1; // Last row after adding
+
+    if (newRow >= 0) { // Ensure the table has rows
+        // Add sample animation: Fade-in effect for the new row
+        QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect();
+        ui->tableView->setGraphicsEffect(effect);
+
+        QPropertyAnimation *animation = new QPropertyAnimation(effect, "opacity");
+        animation->setDuration(1000); // 1 second duration
+        animation->setStartValue(0.0); // Start invisible
+        animation->setEndValue(1.0);   // Fade to fully visible
+        animation->start(QAbstractAnimation::DeleteWhenStopped);
+
+        // Optional: Highlight the new row for better visibility
+        for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+            QTableWidgetItem *item = ui->tableView->item(newRow, col);
+        }
+
+        // Reset the highlight after a delay
+        QTimer::singleShot(2000, this, [this, newRow]() {
+            for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+                QTableWidgetItem *item = ui->tableView->item(newRow, col);
+                if (item) {
+                    item->setBackground(Qt::white); // Reset to default
+                }
+            }
+        });
+    }
 }
 
 // Searching Resources
@@ -282,5 +490,36 @@ void GRessources::on_pushButtonSearch_clicked()
 {
     ui->tableView->clearContents();
     R.search(ui);
-}
+    // Step 2: Get the new row (assuming it is the last row)
+    int newRow = ui->tableView->rowCount() - 1; // Last row after adding
 
+    if (newRow >= 0) { // Ensure the table has rows
+        // Add sample animation: Fade-in effect for the new row
+        QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect();
+        ui->tableView->setGraphicsEffect(effect);
+
+        QPropertyAnimation *animation = new QPropertyAnimation(effect, "opacity");
+        animation->setDuration(1000); // 1 second duration
+        animation->setStartValue(0.0); // Start invisible
+        animation->setEndValue(1.0);   // Fade to fully visible
+        animation->start(QAbstractAnimation::DeleteWhenStopped);
+
+        // Optional: Highlight the new row for better visibility
+        for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+            QTableWidgetItem *item = ui->tableView->item(newRow, col);
+            if (item) {
+                item->setBackground(Qt::yellow); // Highlight color
+            }
+        }
+
+        // Reset the highlight after a delay
+        QTimer::singleShot(2000, this, [this, newRow]() {
+            for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+                QTableWidgetItem *item = ui->tableView->item(newRow, col);
+                if (item) {
+                    item->setBackground(Qt::white); // Reset to default
+                }
+            }
+        });
+    }
+}

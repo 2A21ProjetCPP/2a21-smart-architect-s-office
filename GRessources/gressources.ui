@@ -742,8 +742,8 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
                 <rect>
                  <x>320</x>
                  <y>60</y>
-                 <width>50</width>
-                 <height>50</height>
+                 <width>60</width>
+                 <height>60</height>
                 </rect>
                </property>
                <property name="maximumSize">
@@ -856,8 +856,8 @@ border:1px solid #ffb43e</string>
                 <rect>
                  <x>270</x>
                  <y>60</y>
-                 <width>50</width>
-                 <height>50</height>
+                 <width>60</width>
+                 <height>60</height>
                 </rect>
                </property>
                <property name="maximumSize">
@@ -996,8 +996,8 @@ QPushButton:disabled {
                 <rect>
                  <x>380</x>
                  <y>60</y>
-                 <width>50</width>
-                 <height>50</height>
+                 <width>60</width>
+                 <height>60</height>
                 </rect>
                </property>
                <property name="cursor">
@@ -1465,8 +1465,8 @@ QPushButton:disabled {
                 <rect>
                  <x>1150</x>
                  <y>0</y>
-                 <width>50</width>
-                 <height>50</height>
+                 <width>60</width>
+                 <height>60</height>
                 </rect>
                </property>
                <property name="cursor">
@@ -1500,7 +1500,7 @@ min-height:50px;
                  <x>1100</x>
                  <y>910</y>
                  <width>93</width>
-                 <height>50</height>
+                 <height>60</height>
                 </rect>
                </property>
                <property name="cursor">

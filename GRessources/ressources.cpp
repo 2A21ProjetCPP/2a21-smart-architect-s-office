@@ -17,6 +17,12 @@
 #include <QDebug>
 #include <QCryptographicHash>
 #include <QByteArray>
+#include <QPdfWriter>
+#include <QPainter>
+#include <QFileDialog>
+#include <QTableWidget>
+#include <QTableWidgetItem>
+
 
 void Ressource::setPrix(int x)
 {
@@ -143,15 +149,14 @@ void Ressource::ajout(Ui::GRessources *ui)
     ui->lineEditType->clear();
 
     c.dbase.close();
-    QMessageBox::information(nullptr, "Success", "Resource added successfully!");
 }
 void Ressource::afficher(Ui::GRessources *ui)
 {
     // Reverse transformation dictionary for QUANTITE and PRIX
     QMap<QString, QChar> reverseDict = {
-                                        {"9", '1'}, {"7", '2'}, {"4", '3'}, {"1", '4'},
-                                        {"3", '5'}, {"0", '6'}, {"5", '7'}, {"2", '8'},
-                                        {"8", '9'} , {"1", '0'}
+        {"9", '1'}, {"7", '2'}, {"4", '3'}, {"1", '4'},
+        {"3", '5'}, {"0", '6'}, {"5", '7'}, {"2", '8'},
+        {"8", '9'}, {"6", '0'} // Corrected to ensure unique reverse mapping
     };
 
     Connection c;
@@ -217,66 +222,96 @@ void Ressource::tri(Ui::GRessources *ui)
     QMap<QString, QChar> reverseDict = {
         {"9", '1'}, {"7", '2'}, {"4", '3'}, {"1", '4'},
         {"3", '5'}, {"0", '6'}, {"5", '7'}, {"2", '8'},
-        {"8", '9'} ,  {"1", '0'}
+        {"8", '9'}, {"6", '0'} // Corrected to ensure unique reverse mapping
     };
 
-    Connection c;
+    Connection c; // Database connection instance
 
     QSqlQuery query(c.dbase);
-    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX FROM RESSOURCES ORDER BY PRIX ASC");
 
-    if (query.exec()) {
-        ui->tableView->setRowCount(0);
-        int row = 0;
+    // Query to fetch all data without sorting
+    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX FROM RESSOURCES");
 
-        while (query.next()) {
-            QString id = QString::number(query.value("ID").toInt());
-            QString encryptedType = query.value("TYPE").toString();
-            QString transformedQuantite = query.value("QUANTITE").toString();
-            QString transformedPrix = query.value("PRIX").toString();
-
-            // Decrypt TYPE
-            QString decryptedType = QByteArray::fromBase64(encryptedType.toUtf8());
-
-            // Reverse transformation for QUANTITE
-            QString originalQuantite;
-            QString buffer;
-            for (QChar ch : transformedQuantite) {
-                buffer += ch;
-                if (reverseDict.contains(buffer)) {
-                    originalQuantite += reverseDict[buffer];
-                    buffer.clear();
-                }
-            }
-
-            // Reverse transformation for PRIX
-            QString originalPrix;
-            buffer.clear();
-            for (QChar ch : transformedPrix) {
-                buffer += ch;
-                if (reverseDict.contains(buffer)) {
-                    originalPrix += reverseDict[buffer];
-                    buffer.clear();
-                }
-            }
-
-            // Display values in the table
-            ui->tableView->insertRow(row);
-            ui->tableView->setItem(row, 0, new QTableWidgetItem(id));
-            ui->tableView->setItem(row, 1, new QTableWidgetItem(decryptedType));     // Decrypted type
-            ui->tableView->setItem(row, 2, new QTableWidgetItem(originalPrix));     // Original price
-            ui->tableView->setItem(row, 3, new QTableWidgetItem(originalQuantite)); // Original quantity
-
-            row++;
-        }
-    } else {
-        qDebug() << "Query execution failed:" << query.lastError().text();
+    if (!query.exec()) {
+        qDebug() << "SQL Query Failed:" << query.lastError().text();
+        return;
     }
 
-    c.dbase.close();
-}
+    qDebug() << "SQL Query Executed Successfully.";
 
-bool Ressource::update(QString newPrice, QString newQuantity, QString newType, QString id)
+    // Store decrypted rows temporarily for sorting
+    struct DecryptedRow {
+        QString id;
+        QString decryptedType;
+        double originalPrice; // For numeric sorting
+        QString originalQuantity;
+    };
+
+    QVector<DecryptedRow> decryptedRows;
+
+    while (query.next()) {
+        // Fetch encrypted values from the query results
+        QString id = QString::number(query.value("ID").toInt());
+        QString encryptedType = query.value("TYPE").toString();
+        QString transformedQuantity = query.value("QUANTITE").toString();
+        QString transformedPrice = query.value("PRIX").toString();
+
+        // Step 1: Decrypt TYPE (Base64 decoding)
+        QString decryptedType = QByteArray::fromBase64(encryptedType.toUtf8());
+        qDebug() << "Decrypted Type:" << decryptedType;
+
+        // Step 2: Reverse transformation for QUANTITE
+        QString originalQuantity;
+        QString buffer;
+        for (QChar ch : transformedQuantity) {
+            buffer += ch;
+            if (reverseDict.contains(buffer)) {
+                originalQuantity += reverseDict[buffer];
+                buffer.clear();
+            }
+        }
+        qDebug() << "Original Quantity:" << originalQuantity;
+
+        // Step 3: Reverse transformation for PRIX
+        QString originalPriceString;
+        buffer.clear(); // Reset buffer for PRIX transformation
+        for (QChar ch : transformedPrice) {
+            buffer += ch;
+            if (reverseDict.contains(buffer)) {
+                originalPriceString += reverseDict[buffer];
+                buffer.clear();
+            }
+        }
+
+        // Convert originalPriceString to double for sorting
+        double originalPrice = originalPriceString.toDouble();
+        qDebug() << "Original Price:" << originalPrice;
+
+        // Add decrypted row to the vector
+        decryptedRows.append({id, decryptedType, originalPrice, originalQuantity});
+    }
+
+    // Step 4: Sort decrypted rows by originalPrice in ascending order
+    std::sort(decryptedRows.begin(), decryptedRows.end(), [](const DecryptedRow &a, const DecryptedRow &b) {
+        return a.originalPrice < b.originalPrice; // Numeric sorting
+    });
+
+    // Step 5: Populate the table with sorted, decrypted values
+    ui->tableView->setRowCount(0); // Clear the table
+    int row = 0;
+
+    for (const DecryptedRow &decryptedRow : decryptedRows) {
+        ui->tableView->insertRow(row);
+        ui->tableView->setItem(row, 0, new QTableWidgetItem(decryptedRow.id));               // ID
+        ui->tableView->setItem(row, 1, new QTableWidgetItem(decryptedRow.decryptedType));    // Decrypted Type
+        ui->tableView->setItem(row, 2, new QTableWidgetItem(QString::number(decryptedRow.originalPrice, 'f', 2))); // Original Price
+        ui->tableView->setItem(row, 3, new QTableWidgetItem(decryptedRow.originalQuantity)); // Original Quantity
+
+        row++;
+    }
+
+    c.dbase.close(); // Close the database connection
+}bool Ressource::update(QString newPrice, QString newQuantity, QString newType, QString id)
 {
     // Validate inputs: Ensure they are not empty
     if (newPrice.isEmpty() || newQuantity.isEmpty() || newType.isEmpty() || id.isEmpty()) {
@@ -357,9 +392,9 @@ void Ressource::search(Ui::GRessources *ui)
 {
     // Transformation dictionary for reversing transformations
     QMap<QString, QChar> reverseDict = {
-                                        {"9", '1'}, {"7", '2'}, {"4", '3'}, {"1", '4'},
-                                        {"3", '5'}, {"0", '6'}, {"5", '7'}, {"2", '8'},
-                                        {"8", '9'} , {"1", '0'}
+        {"9", '1'}, {"7", '2'}, {"4", '3'}, {"1", '4'},
+        {"3", '5'}, {"0", '6'}, {"5", '7'}, {"2", '8'},
+        {"8", '9'}, {"6", '0'} // Corrected to ensure unique reverse mapping
     };
 
     // Get the search term from the UI
@@ -430,73 +465,80 @@ void Ressource::search(Ui::GRessources *ui)
 
     c.dbase.close();
 }
+
 void Ressource::generatePDF(Ui::GRessources *ui)
 {
-    QString fileName = QFileDialog::getSaveFileName(nullptr, "Save PDF", "", "*.pdf");
-    if (fileName.isEmpty()) {
-        return; // User canceled the save dialog.
+    // Step 1: Prompt user to choose save location
+    QString filePath = QFileDialog::getSaveFileName(nullptr, "Save PDF", "resources", "PDF Files (*.pdf)");
+    if (filePath.isEmpty()) return;
+
+    // Set up PDF writer with A4 page size and high resolution
+    QPdfWriter pdfWriter(filePath);
+    pdfWriter.setPageSize(QPageSize::A4);
+    pdfWriter.setResolution(300);
+
+    QPainter painter(&pdfWriter);
+    painter.setFont(QFont("Arial", 12));
+
+    // **Define layout parameters**
+    int margin = 50;
+    int titleHeight = 100;
+    int extraSpacing = 80;
+    int startX = margin;
+    int startY = margin + titleHeight + extraSpacing;
+    int tableWidth = pdfWriter.width() - 2 * margin;
+    int rowHeight = 70;
+    int colWidth = tableWidth / 4; // 4 columns (ID, Type, Quantity, Price)
+
+    // **Draw Title**
+    painter.setFont(QFont("Arial", 20, QFont::Bold));
+    painter.drawText(QRect(margin, margin, tableWidth, titleHeight), Qt::AlignCenter, "RESOURCE LIST");
+
+    // Step 2: Check if tableWidget has data
+    if (ui->tableView->rowCount() == 0 || ui->tableView->columnCount() == 0) {
+        QMessageBox::warning(nullptr, "Export Failed", "No data available in the table.");
+        return;
     }
 
-    // Initialize the QPdfWriter
-    QPdfWriter pdfWriter(fileName);
-    pdfWriter.setPageSize(QPageSize(QPageSize::A4));
-    pdfWriter.setResolution(300);
-    QPainter painter(&pdfWriter);
+    // **Draw Table Headers**
+    painter.setPen(Qt::black);
+    painter.setBrush(QColor(255, 180, 62)); // Header background color
+    painter.setFont(QFont("Arial", 14, QFont::Medium));
 
-    int x = 100; // Initial X position
-    int y = 100; // Initial Y position
-    int rowHeight = 50; // Height of each row in the PDF
-    int columnGap = 40; // Gap between columns
-    int columnWidth = 150 + columnGap; // Width of each column
+    for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+        QRect rect(startX + col * colWidth, startY, colWidth, rowHeight);
+        painter.drawRect(rect);
+        painter.setPen(Qt::white); // White text on colored header
+        painter.drawText(rect.adjusted(5, 5, -5, -5), Qt::AlignCenter, ui->tableView->horizontalHeaderItem(col)->text().toUpper());
+        painter.setPen(Qt::black); // Reset pen for data
+    }
 
-    // Add title to the PDF
-    painter.setFont(QFont("Arial", 16, QFont::Bold));
-    painter.drawText(x, y, "List of Resources");
-    y += rowHeight;
+    // Step 3: Draw Table Rows
+    startY += rowHeight; // Move below the headers
+    painter.setFont(QFont("Arial", 12)); // Font for table content
 
-    // Add column headers
-    painter.setFont(QFont("Arial", 12));
-    painter.drawText(x, y, "ID");
-    painter.drawText(x + columnWidth, y, "Type");
-    painter.drawText(x + columnWidth * 2, y, "Quantity");
-    painter.drawText(x + columnWidth * 3, y, "Price");
-    y += rowHeight;
+    for (int row = 0; row < ui->tableView->rowCount(); ++row) {
+        painter.setBrush(row % 2 == 0 ? QColor(220, 220, 220) : QColor(255, 255, 255)); // Alternating row colors
 
-    // Read data directly from the table and print it
-    for (int i = 0; i < ui->tableView->rowCount(); ++i) {
-        // Get data from each column in the current row
-        QString id = ui->tableView->item(i, 0)->text();             // ID
-        QString type = ui->tableView->item(i, 1)->text();           // Type
-        QString quantity = ui->tableView->item(i, 2)->text();       // Quantity
-        QString price = ui->tableView->item(i, 3)->text();          // Price
-
-        // Add the table data to the PDF
-        painter.drawText(x, y, id);
-        painter.drawText(x + columnWidth, y, type);
-        painter.drawText(x + columnWidth * 2, y, quantity);
-        painter.drawText(x + columnWidth * 3, y, price);
-        y += rowHeight;
-
-        // Ensure we don't write outside the page boundary
-        if (y > pdfWriter.height() - 100) {
-            pdfWriter.newPage();
-            y = 100;
+        for (int col = 0; col < ui->tableView->columnCount(); ++col) {
+            QRect rect(startX + col * colWidth, startY + row * rowHeight, colWidth, rowHeight);
+            painter.drawRect(rect);
+            QString cellText = ui->tableView->item(row, col) ? ui->tableView->item(row, col)->text() : "";
+            painter.drawText(rect.adjusted(5, 5, -5, -5), Qt::AlignCenter | Qt::TextWordWrap, cellText);
         }
     }
 
-    // End the painter
+    // End the painting process and notify the user
     painter.end();
-
-    QMessageBox::information(nullptr, "PDF Created", "The PDF file has been successfully created!");
+    QMessageBox::information(nullptr, "Success", "PDF Exported Successfully!");
 }
-
 void Ressource::generateStatistics(Ui::GRessources *ui)
 {
     // Reverse transformation dictionary for PRIX
     QMap<QString, QChar> reverseDict = {
-                                        {"9", '1'}, {"7", '2'}, {"4", '3'}, {"1", '4'},
-                                        {"3", '5'}, {"0", '6'}, {"5", '7'}, {"2", '8'},
-                                        {"8", '9'} , {"1", '0'}
+        {"9", '1'}, {"7", '2'}, {"4", '3'}, {"1", '4'},
+        {"3", '5'}, {"0", '6'}, {"5", '7'}, {"2", '8'},
+        {"8", '9'}, {"6", '0'} // Corrected to ensure unique reverse mapping
     };
 
     // Counters for price ranges

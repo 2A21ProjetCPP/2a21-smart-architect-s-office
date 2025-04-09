@@ -13,6 +13,7 @@
 #include <QJsonObject>
 #include <QVBoxLayout>
 
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class GRessources;
@@ -24,6 +25,8 @@ class GRessources : public QMainWindow
     Q_OBJECT
 
 public:
+    void setupAutoComplete();
+    void onTableDataChanged();
     Ressource R;
     QString apiKey;
     int selectedRow = -1;
@@ -34,7 +37,7 @@ public:
     void handleAPIError(int statusCode, const QByteArray &response);
     void processAPIResponse(const QByteArray &response);
     ~GRessources();
-
+    void expandRow(int row);
 private slots:
     void on_ADDButton_clicked();
     void on_RefreshButton_clicked();
