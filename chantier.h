@@ -13,6 +13,8 @@
 #include <QtCharts/QPieSeries>
 #include <QtCharts/QChart>
 #include <qboxlayout.h>
+#include <QGraphicsLayout>
+#include <QMessageBox>
 
 class Chantier : public QObject
 {

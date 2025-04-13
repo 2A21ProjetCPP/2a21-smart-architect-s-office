@@ -388,6 +388,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlglobal.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlversion.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QFileDialog \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsLayout \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsView \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsWidget \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QMainWindow \
@@ -405,6 +406,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qfiledialog.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qframe.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsitem.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicslayout.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicslayoutitem.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsscene.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsview.h \

@@ -97,7 +97,6 @@ public:
     QHBoxLayout *horizontalLayout_8;
     QPushButton *pushButton_12;
     QPushButton *pushButton_11;
-    QLabel *label_14;
     QWidget *chartContainer;
     QWidget *page_2;
     QGridLayout *gridLayout_3;
@@ -717,15 +716,9 @@ public:
 
         horizontalLayout_8->addWidget(pushButton_11);
 
-        label_14 = new QLabel(widget_3);
-        label_14->setObjectName("label_14");
-        label_14->setGeometry(QRect(60, 530, 81, 21));
-        label_14->setStyleSheet(QString::fromUtf8("color : rgb(0, 0, 0);\n"
-"color: #FFB43E;\n"
-"font-weight: bold;"));
         chartContainer = new QWidget(widget_3);
         chartContainer->setObjectName("chartContainer");
-        chartContainer->setGeometry(QRect(10, 570, 1041, 341));
+        chartContainer->setGeometry(QRect(10, 520, 1041, 391));
 
         horizontalLayout_2->addWidget(widget_3);
 
@@ -1130,7 +1123,6 @@ public:
         sortButton->setText(QString());
         pushButton_12->setText(QString());
         pushButton_11->setText(QString());
-        label_14->setText(QCoreApplication::translate("Gchantier", "STATICS", nullptr));
         label_12->setText(QCoreApplication::translate("Gchantier", "3D Model", nullptr));
         pushButton_10->setText(QString());
         pushButton_9->setText(QString());

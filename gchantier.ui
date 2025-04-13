@@ -984,31 +984,13 @@ border:none;
                </item>
               </layout>
              </widget>
-             <widget class="QLabel" name="label_14">
-              <property name="geometry">
-               <rect>
-                <x>60</x>
-                <y>530</y>
-                <width>81</width>
-                <height>21</height>
-               </rect>
-              </property>
-              <property name="styleSheet">
-               <string notr="true">color : rgb(0, 0, 0);
-color: #FFB43E;
-font-weight: bold;</string>
-              </property>
-              <property name="text">
-               <string>STATICS</string>
-              </property>
-             </widget>
              <widget class="QWidget" name="chartContainer" native="true">
               <property name="geometry">
                <rect>
                 <x>10</x>
-                <y>570</y>
+                <y>520</y>
                 <width>1041</width>
-                <height>341</height>
+                <height>391</height>
                </rect>
               </property>
              </widget>

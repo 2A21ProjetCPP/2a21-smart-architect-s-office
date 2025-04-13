@@ -25,11 +25,15 @@ void Chantier::create(const QString &name, const QString &localisation, const QS
     query.bindValue(":description", description.trimmed());
     query.bindValue(":priority", priority);
     query.bindValue(":blueprint", blueprintData, QSql::In | QSql::Binary);
-    //controle de saisie
     query.bindValue(":idprojet", idprojet);
 
     if (!query.exec()) {
-        qDebug() << "failed to insert data: " << query.lastError().text();
+        QString errorText = query.lastError().text();
+        qDebug() << "failed to insert data: " << errorText;
+        if (errorText.contains("ORA-02291")) {
+            QMessageBox::warning(nullptr, "insertion error",
+                                 "the project with this is ID doesn't exist");
+        }
     } else {
         model->select();
         displayTable();
@@ -167,16 +171,21 @@ void Chantier::updateTask(int &employeeId, int chantierId, const QString &taskNa
         displayTasks();
     }
 }
+
 void Chantier::initPieChart(QWidget *chartContainer)
 {
-    // Initialize the chart view
     chartView = new QChartView(chartContainer);
     chartView->setRenderHint(QPainter::Antialiasing);
+
     QVBoxLayout *layout = new QVBoxLayout(chartContainer);
     layout->addWidget(chartView);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
     chartContainer->setLayout(layout);
 
-    // Initial update of the pie chart
+    chartView->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    chartView->setMinimumSize(chartContainer->size());
+
     updatePieChart();
 }
 
@@ -188,11 +197,18 @@ void Chantier::updatePieChart()
     series->setLabelsVisible(true);
     series->setLabelsPosition(QPieSlice::LabelOutside);
 
-    // Use displayModel to reflect filtered/sorted data
+    QSqlQuery query(model->database());
+    query.prepare("SELECT PRIORITY, COUNT(*) as count FROM PROJETARCHI.CHANTIERS GROUP BY PRIORITY");
+    if (!query.exec()) {
+        qDebug() << "failed to load priorities" << query.lastError().text();
+        return;
+    }
+
     QMap<QString, int> priorityCounts;
-    for (int row = 0; row < displayModel->rowCount(); ++row) {
-        QString priority = displayModel->data(displayModel->index(row, 4)).toString().toUpper(); // Column 4 is PRIORITY
-        priorityCounts[priority]++;
+    while (query.next()) {
+        QString priority = query.value("PRIORITY").toString().toUpper();
+        int count = query.value("count").toInt();
+        priorityCounts[priority] = count;
     }
 
     QMap<QString, QColor> priorityColors = {
@@ -218,6 +234,7 @@ void Chantier::updatePieChart()
     QChart *chart = new QChart();
     chart->addSeries(series);
     chart->setTitle("Construction Sites by Priority");
+    chart->setTitleBrush(QBrush(QColor("#FFB43E")));
     chart->setTitleFont(QFont("Arial", 14, QFont::Bold));
     chart->setBackgroundBrush(QBrush(QColor("#f5f5f5")));
     chart->legend()->setVisible(true);
@@ -229,6 +246,9 @@ void Chantier::updatePieChart()
         slice->setColor(QColor("#d3d3d3"));
         slice->setLabelVisible(false);
     }
+
+    chart->setMargins(QMargins(5, 5, 5, 5));
+    chart->layout()->setContentsMargins(0, 0, 0, 0);
 
     chartView->setChart(chart);
     chartView->setRenderHint(QPainter::Antialiasing);

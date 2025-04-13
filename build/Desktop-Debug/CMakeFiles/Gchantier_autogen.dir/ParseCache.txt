@@ -360,8 +360,10 @@
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlexports.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlglobal.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlversion.h
+ mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsLayout
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsView
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsWidget
+ mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QMessageBox
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QStyledItemDelegate
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qabstractitemdelegate.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qabstractitemview.h
@@ -370,8 +372,11 @@
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qabstractspinbox.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qboxlayout.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qcombobox.h
+ mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qdialog.h
+ mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qdialogbuttonbox.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qframe.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsitem.h
+ mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicslayout.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicslayoutitem.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsscene.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsview.h
@@ -380,6 +385,7 @@
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qlayout.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qlayoutitem.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qlistview.h
+ mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qmessagebox.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qrubberband.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qscrollarea.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qsizepolicy.h
@@ -1160,6 +1166,7 @@
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlglobal.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlversion.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QFileDialog
+ mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsLayout
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsView
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsWidget
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QMainWindow
@@ -1177,6 +1184,7 @@
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qfiledialog.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qframe.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsitem.h
+ mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicslayout.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicslayoutitem.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsscene.h
  mdp:/home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsview.h
