@@ -1,12 +1,18 @@
 #include "chantier.h"
 
-Chantier::Chantier(QSqlTableModel *model, QSqlQueryModel *displayModel, QObject *parent)
-    : QObject(parent), model(model), displayModel(displayModel)
+Chantier::Chantier(QSqlTableModel *model, QSqlQueryModel *displayModel,
+                   QSqlTableModel *taskModel, QSqlQueryModel *taskDisplayModel, QObject *parent)
+    : QObject(parent), model(model), displayModel(displayModel),
+    taskModel(taskModel), taskDisplayModel(taskDisplayModel)
 {
 }
 
 Chantier::~Chantier()
 {
+    if (chartView) {
+        delete chartView;
+        chartView = nullptr;
+    }
 }
 
 void Chantier::create(const QString &name, const QString &localisation, const QString &description, const QString &priority, const QByteArray &blueprintData, const int &idprojet)
@@ -14,7 +20,6 @@ void Chantier::create(const QString &name, const QString &localisation, const QS
     QSqlQuery query(model->database());
     query.prepare("INSERT INTO PROJETARCHI.CHANTIERS (ID, NAME, LOCALISATION, DESCRIPTION, PRIORITY, BLUEPRINT, IDPROJET) "
                   "VALUES (chantier_seq.NEXTVAL, :name, :localisation, :description, :priority, :blueprint, :idprojet)");
-    query.bindValue(":id", id);
     query.bindValue(":name", name.trimmed());
     query.bindValue(":localisation", localisation.trimmed());
     query.bindValue(":description", description.trimmed());
@@ -103,4 +108,128 @@ void Chantier::sortByPriority(Qt::SortOrder order)
     if (!query.exec()) {
         qDebug() << "failed to sort by priority:" << query.lastError().text();
     }
+}
+
+void Chantier::createTask(int employeeId, int chantierId, const QString &taskName, const QString &status)
+{
+    QSqlQuery query(taskModel->database());
+    query.prepare("INSERT INTO PROJETARCHI.INTERVENIR (IDEMP, IDCHANTIER, TACHE, STATUS) "
+                  "VALUES (:employeeId, :chantierId, :taskName, :status)");
+    query.bindValue(":employeeId", employeeId);
+    query.bindValue(":chantierId", chantierId);
+    query.bindValue(":taskName", taskName.trimmed());
+    query.bindValue(":status", status);
+
+    if (!query.exec()) {
+        qDebug() << "failed to insert task:" << query.lastError().text();
+        qDebug() << "Executed Query:" << query.lastQuery();
+        qDebug() << "Bound values:" << query.boundValues();
+    } else {
+        taskModel->select();
+        displayTasks();
+    }
+}
+
+void Chantier::displayTasks()
+{
+    taskDisplayModel->setQuery("SELECT IDEMP, IDCHANTIER, TACHE, STATUS FROM PROJETARCHI.INTERVENIR");
+}
+
+void Chantier::deleteTask(int employeeId, int chantierId)
+{
+    QSqlQuery query(taskModel->database());
+    query.prepare("DELETE FROM PROJETARCHI.INTERVENIR WHERE IDEMP = :employeeId AND IDCHANTIER = :chantierId");
+    query.bindValue(":employeeId", employeeId);
+    query.bindValue(":chantierId", chantierId);
+
+    if (!query.exec()) {
+        qDebug() << "Failed to delete task:" << query.lastError().text();
+    } else {
+        taskModel->select();
+        displayTasks();
+    }
+}
+
+
+void Chantier::updateTask(int &employeeId, int chantierId, const QString &taskName, const QString &status)
+{
+    QSqlQuery query(taskModel->database());
+    query.prepare("UPDATE PROJETARCHI.INTERVENIR SET TACHE = :taskName, STATUS = :status WHERE IDEMP = :employeeId AND IDCHANTIER = :chantierId");
+    query.bindValue(":employeeId", employeeId);
+    query.bindValue(":chantierId", chantierId);
+    query.bindValue(":taskName", taskName.trimmed());
+    query.bindValue(":status", status);
+
+    if (!query.exec()) {
+        qDebug() << "failed to update task:" << query.lastError().text();
+    } else {
+        taskModel->select();
+        displayTasks();
+    }
+}
+void Chantier::initPieChart(QWidget *chartContainer)
+{
+    // Initialize the chart view
+    chartView = new QChartView(chartContainer);
+    chartView->setRenderHint(QPainter::Antialiasing);
+    QVBoxLayout *layout = new QVBoxLayout(chartContainer);
+    layout->addWidget(chartView);
+    chartContainer->setLayout(layout);
+
+    // Initial update of the pie chart
+    updatePieChart();
+}
+
+void Chantier::updatePieChart()
+{
+    if (!chartView) return;
+
+    QPieSeries *series = new QPieSeries();
+    series->setLabelsVisible(true);
+    series->setLabelsPosition(QPieSlice::LabelOutside);
+
+    // Use displayModel to reflect filtered/sorted data
+    QMap<QString, int> priorityCounts;
+    for (int row = 0; row < displayModel->rowCount(); ++row) {
+        QString priority = displayModel->data(displayModel->index(row, 4)).toString().toUpper(); // Column 4 is PRIORITY
+        priorityCounts[priority]++;
+    }
+
+    QMap<QString, QColor> priorityColors = {
+        {"LOW", QColor("#4CAF50")},
+        {"MEDIUM", QColor("#FFC107")},
+        {"HIGH", QColor("#F44336")}
+    };
+
+    for (auto it = priorityCounts.constBegin(); it != priorityCounts.constEnd(); ++it) {
+        QString priority = it.key();
+        int count = it.value();
+        if (count > 0) {
+            QPieSlice *slice = series->append(priority + QString(" (%1)").arg(count), count);
+            slice->setLabelVisible(true);
+            slice->setLabelColor(QColor("#333333"));
+            slice->setLabelFont(QFont("Arial", 10));
+            if (priorityColors.contains(priority)) {
+                slice->setColor(priorityColors[priority]);
+            }
+        }
+    }
+
+    QChart *chart = new QChart();
+    chart->addSeries(series);
+    chart->setTitle("Construction Sites by Priority");
+    chart->setTitleFont(QFont("Arial", 14, QFont::Bold));
+    chart->setBackgroundBrush(QBrush(QColor("#f5f5f5")));
+    chart->legend()->setVisible(true);
+    chart->legend()->setAlignment(Qt::AlignBottom);
+    chart->legend()->setFont(QFont("Arial", 10));
+
+    if (series->count() == 0) {
+        QPieSlice *slice = series->append("No Data", 1);
+        slice->setColor(QColor("#d3d3d3"));
+        slice->setLabelVisible(false);
+    }
+
+    chartView->setChart(chart);
+    chartView->setRenderHint(QPainter::Antialiasing);
 }

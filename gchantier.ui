@@ -917,6 +917,101 @@ QTableView::item:selected {
                </item>
               </layout>
              </widget>
+             <widget class="QWidget" name="widget_17" native="true">
+              <property name="geometry">
+               <rect>
+                <x>970</x>
+                <y>10</y>
+                <width>71</width>
+                <height>44</height>
+               </rect>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QPushButton{
+background-color:none;
+border:none;
+}</string>
+              </property>
+              <layout class="QHBoxLayout" name="horizontalLayout_8">
+               <property name="spacing">
+                <number>0</number>
+               </property>
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QPushButton" name="pushButton_12">
+                 <property name="text">
+                  <string/>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="icons.qrc">
+                   <normaloff>:/new/prefix1/Assets/1-active.svg</normaloff>:/new/prefix1/Assets/1-active.svg</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>24</width>
+                   <height>24</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="pushButton_11">
+                 <property name="text">
+                  <string/>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="icons.qrc">
+                   <normaloff>:/new/prefix1/Assets/2-inactive.svg</normaloff>:/new/prefix1/Assets/2-inactive.svg</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>24</width>
+                   <height>24</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QLabel" name="label_14">
+              <property name="geometry">
+               <rect>
+                <x>60</x>
+                <y>530</y>
+                <width>81</width>
+                <height>21</height>
+               </rect>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">color : rgb(0, 0, 0);
+color: #FFB43E;
+font-weight: bold;</string>
+              </property>
+              <property name="text">
+               <string>STATICS</string>
+              </property>
+             </widget>
+             <widget class="QWidget" name="chartContainer" native="true">
+              <property name="geometry">
+               <rect>
+                <x>10</x>
+                <y>570</y>
+                <width>1041</width>
+                <height>341</height>
+               </rect>
+              </property>
+             </widget>
             </widget>
            </item>
           </layout>
@@ -961,20 +1056,183 @@ QTableView::item:selected {
            </property>
            <item>
             <widget class="QWidget" name="top" native="true">
-             <widget class="QWidget" name="widget_9" native="true">
-              <property name="geometry">
-               <rect>
-                <x>10</x>
-                <y>19</y>
-                <width>1401</width>
-                <height>451</height>
-               </rect>
+             <layout class="QGridLayout" name="gridLayout_5">
+              <property name="leftMargin">
+               <number>0</number>
               </property>
-              <layout class="QVBoxLayout" name="verticalLayout_5">
-               <item>
-                <widget class="QTableView" name="todoTable">
-                 <property name="styleSheet">
-                  <string notr="true">QTableView {
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>0</number>
+              </property>
+              <item row="0" column="0">
+               <widget class="QWidget" name="widget_9" native="true">
+                <layout class="QVBoxLayout" name="verticalLayout_5">
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QWidget" name="widget_11" native="true">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>473</height>
+                    </size>
+                   </property>
+                   <widget class="QLabel" name="label_12">
+                    <property name="geometry">
+                     <rect>
+                      <x>580</x>
+                      <y>180</y>
+                      <width>151</width>
+                      <height>41</height>
+                     </rect>
+                    </property>
+                    <property name="text">
+                     <string>3D Model</string>
+                    </property>
+                   </widget>
+                   <widget class="QWidget" name="widget_16" native="true">
+                    <property name="geometry">
+                     <rect>
+                      <x>1390</x>
+                      <y>30</y>
+                      <width>71</width>
+                      <height>44</height>
+                     </rect>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QPushButton{
+background-color:none;
+border:none;
+}</string>
+                    </property>
+                    <layout class="QHBoxLayout" name="horizontalLayout_7">
+                     <property name="spacing">
+                      <number>0</number>
+                     </property>
+                     <property name="leftMargin">
+                      <number>0</number>
+                     </property>
+                     <property name="topMargin">
+                      <number>0</number>
+                     </property>
+                     <property name="rightMargin">
+                      <number>0</number>
+                     </property>
+                     <property name="bottomMargin">
+                      <number>0</number>
+                     </property>
+                     <item>
+                      <widget class="QPushButton" name="pushButton_10">
+                       <property name="text">
+                        <string/>
+                       </property>
+                       <property name="icon">
+                        <iconset resource="icons.qrc">
+                         <normaloff>:/new/prefix1/Assets/1-inactive.svg</normaloff>:/new/prefix1/Assets/1-inactive.svg</iconset>
+                       </property>
+                       <property name="iconSize">
+                        <size>
+                         <width>24</width>
+                         <height>24</height>
+                        </size>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QPushButton" name="pushButton_9">
+                       <property name="text">
+                        <string/>
+                       </property>
+                       <property name="icon">
+                        <iconset resource="icons.qrc">
+                         <normaloff>:/new/prefix1/Assets/2-ative.svg</normaloff>:/new/prefix1/Assets/2-ative.svg</iconset>
+                       </property>
+                       <property name="iconSize">
+                        <size>
+                         <width>24</width>
+                         <height>24</height>
+                        </size>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QWidget" name="widget_10" native="true">
+                   <layout class="QGridLayout" name="gridLayout_6">
+                    <property name="leftMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="spacing">
+                     <number>0</number>
+                    </property>
+                    <item row="0" column="0">
+                     <widget class="QStackedWidget" name="stackedWidget_2">
+                      <property name="currentIndex">
+                       <number>0</number>
+                      </property>
+                      <widget class="QWidget" name="page_3">
+                       <widget class="QWidget" name="widget_12" native="true">
+                        <property name="geometry">
+                         <rect>
+                          <x>10</x>
+                          <y>10</y>
+                          <width>1461</width>
+                          <height>451</height>
+                         </rect>
+                        </property>
+                        <layout class="QVBoxLayout" name="verticalLayout_6">
+                         <property name="spacing">
+                          <number>0</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <widget class="QTableView" name="todoTable">
+                           <property name="styleSheet">
+                            <string notr="true">QTableView {
     gridline-color: #d1d1d1;
     font-size: 14px;
     color: #6D6D6D;
@@ -991,107 +1249,354 @@ QTableView::item:selected {
     background-color: #FFB43E;
     color: white;
 }</string>
-                 </property>
-                 <attribute name="horizontalHeaderDefaultSectionSize">
-                  <number>300</number>
-                 </attribute>
-                </widget>
-               </item>
-               <item>
-                <widget class="QWidget" name="widget_10" native="true">
-                 <layout class="QHBoxLayout" name="horizontalLayout_6">
-                  <item>
-                   <widget class="QPushButton" name="clearButton">
-                    <property name="styleSheet">
-                     <string notr="true">QPushButton#clearButton {
-    background-color: #FF4D4D; /* Red instead of #FFB43E */
+                           </property>
+                           <attribute name="horizontalHeaderDefaultSectionSize">
+                            <number>300</number>
+                           </attribute>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QWidget" name="widget_13" native="true">
+                           <layout class="QGridLayout" name="gridLayout_7">
+                            <item row="0" column="0">
+                             <widget class="QPushButton" name="AddTask">
+                              <property name="minimumSize">
+                               <size>
+                                <width>121</width>
+                                <height>0</height>
+                               </size>
+                              </property>
+                              <property name="styleSheet">
+                               <string notr="true">QPushButton#AddTask{
+    background-color: #FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
-    border: 2px solid #E60000; /* Darker red instead of #E69A2D */
+    border: 2px solid #E69A2D;
     border-radius: 8px;
     padding: 8px 16px;
     outline: none;
 }
 
-QPushButton#clearButton:hover {
-    background-color: #E60000; /* Darker red instead of #E69A2D */
-    border-color: #CC0000; /* Deeper red instead of #D68926 */
+QPushButton#AddTask:hover {
+    background-color: #E69A2D;
+    border-color: #D68926;
 }
 
-QPushButton#clearButton:pressed {
-    background-color: #CC0000; /* Deeper red instead of #D68926 */
-    border-color: #990000; /* Dark red instead of #B57420 */
+QPushButton#AddTask:pressed {
+    background-color: #D68926;
+    border-color: #B57420;
     padding-top: 10px; 
 }
 
-QPushButton#clearButton:disabled {
+QPushButton#AddTask:disabled {
     background-color: #B0B0B0;
     border-color: #909090;
     color: #F0F0F0;
 }</string>
-                    </property>
-                    <property name="text">
-                     <string>clear</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <spacer name="horizontalSpacer_4">
-                    <property name="orientation">
-                     <enum>Qt::Orientation::Horizontal</enum>
-                    </property>
-                    <property name="sizeHint" stdset="0">
-                     <size>
-                      <width>40</width>
-                      <height>20</height>
-                     </size>
-                    </property>
-                   </spacer>
-                  </item>
-                  <item>
-                   <widget class="QPushButton" name="addButton">
-                    <property name="styleSheet">
-                     <string notr="true">QPushButton#addButton {
-    background-color: #34C759; /* Green instead of #FF4D4D */
+                              </property>
+                              <property name="text">
+                               <string>Add</string>
+                              </property>
+                             </widget>
+                            </item>
+                            <item row="0" column="1">
+                             <spacer name="horizontalSpacer_4">
+                              <property name="orientation">
+                               <enum>Qt::Orientation::Horizontal</enum>
+                              </property>
+                              <property name="sizeHint" stdset="0">
+                               <size>
+                                <width>1313</width>
+                                <height>20</height>
+                               </size>
+                              </property>
+                             </spacer>
+                            </item>
+                           </layout>
+                          </widget>
+                         </item>
+                        </layout>
+                       </widget>
+                      </widget>
+                      <widget class="QWidget" name="page_4">
+                       <widget class="QWidget" name="widget_14" native="true">
+                        <property name="geometry">
+                         <rect>
+                          <x>50</x>
+                          <y>40</y>
+                          <width>1331</width>
+                          <height>411</height>
+                         </rect>
+                        </property>
+                        <layout class="QVBoxLayout" name="verticalLayout_8">
+                         <property name="spacing">
+                          <number>0</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <widget class="QGroupBox" name="groupBox_2">
+                           <property name="styleSheet">
+                            <string notr="true">QGroupBox {
+    font-size: 25px;
+    font-weight: bold;
+	color:black;
+    padding: 10px;
+    margin-top: 10px;
+	background-color: none;
+	border: 1px solid grey;
+	border-radius: 20px;
+}
+
+QGroupBox::title {
+    subcontrol-position: top left; 
+    color: #FFB43E;
+    font-weight: bold;
+}
+
+QLabel {
+    font-family: sans-serif;
+    font-size: 16px;
+    color: #333;  
+	background-color: none;
+}
+
+QLineEdit {
+    font-family: &quot;Segoe UI&quot;, &quot;Arial&quot;, sans-serif;
+    font-size: 14px;
+    border: 2px solid #d1d1d1;
+    border-radius: 6px;
+    padding: 3px;
+    background-color: #f7f7f7;
+    selection-background-color: #3498db; 
+    color: #333;
+    transition: border-color 0.3s ease-in-out;
+	width: 250px
+}
+
+
+QLineEdit:hover {
+    border: 2px solid #b0b0b0;
+}
+
+
+QLineEdit:focus {
+    border: 2px solid #FFB43E;
+    background-color: #ffffff;
+}
+
+QComboBox {
+    font-family: &quot;Segoe UI&quot;, &quot;Arial&quot;, sans-serif;
+    font-size: 14px;
+    border: 2px solid #d1d1d1;
+    border-radius: 6px;
+    padding: 3px;
+    background-color: #f7f7f7;
+    color: #333;
+    selection-background-color: #3498db;
+    width: 250px;
+}
+
+QComboBox:hover {
+    border: 2px solid #b0b0b0;
+}
+
+QComboBox:focus {
+    border: 2px solid #FFB43E;
+    background-color: #ffffff;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 20px;
+    border-left: 1px solid #d1d1d1;
+}
+
+QComboBox::down-arrow {
+	image: url(/home/khalil/projects/study/Gchantier/Assets/down-arrow.png);
+    width: 10px;
+    height: 10px;
+}
+</string>
+                           </property>
+                           <property name="title">
+                            <string>Add Task</string>
+                           </property>
+                           <layout class="QVBoxLayout" name="verticalLayout_7">
+                            <item>
+                             <spacer name="verticalSpacer_5">
+                              <property name="orientation">
+                               <enum>Qt::Orientation::Vertical</enum>
+                              </property>
+                              <property name="sizeType">
+                               <enum>QSizePolicy::Policy::Fixed</enum>
+                              </property>
+                              <property name="sizeHint" stdset="0">
+                               <size>
+                                <width>20</width>
+                                <height>10</height>
+                               </size>
+                              </property>
+                             </spacer>
+                            </item>
+                            <item>
+                             <widget class="QLabel" name="label_11">
+                              <property name="text">
+                               <string>Employee ID</string>
+                              </property>
+                             </widget>
+                            </item>
+                            <item>
+                             <widget class="QLineEdit" name="leEmployeeID"/>
+                            </item>
+                            <item>
+                             <widget class="QLabel" name="label_13">
+                              <property name="text">
+                               <string>Constuction Site ID</string>
+                              </property>
+                             </widget>
+                            </item>
+                            <item>
+                             <widget class="QLineEdit" name="leChantierID"/>
+                            </item>
+                            <item>
+                             <widget class="QLabel" name="label_9">
+                              <property name="text">
+                               <string>Task</string>
+                              </property>
+                             </widget>
+                            </item>
+                            <item>
+                             <widget class="QLineEdit" name="leTask"/>
+                            </item>
+                            <item>
+                             <widget class="QLabel" name="label_10">
+                              <property name="text">
+                               <string>status</string>
+                              </property>
+                             </widget>
+                            </item>
+                            <item>
+                             <widget class="QComboBox" name="comboBox">
+                              <item>
+                               <property name="text">
+                                <string>Planned</string>
+                               </property>
+                              </item>
+                              <item>
+                               <property name="text">
+                                <string>In Progress</string>
+                               </property>
+                              </item>
+                              <item>
+                               <property name="text">
+                                <string>Done</string>
+                               </property>
+                              </item>
+                             </widget>
+                            </item>
+                           </layout>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QWidget" name="widget_15" native="true">
+                           <layout class="QHBoxLayout" name="horizontalLayout_6">
+                            <property name="spacing">
+                             <number>0</number>
+                            </property>
+                            <property name="leftMargin">
+                             <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                             <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                             <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                             <number>0</number>
+                            </property>
+                            <item>
+                             <widget class="QPushButton" name="ConfirmTask">
+                              <property name="minimumSize">
+                               <size>
+                                <width>111</width>
+                                <height>0</height>
+                               </size>
+                              </property>
+                              <property name="styleSheet">
+                               <string notr="true">QPushButton#ConfirmTask{
+    background-color: #FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
-    border: 2px solid #2DB44A; /* Darker green instead of #E60000 */
+    border: 2px solid #E69A2D;
     border-radius: 8px;
     padding: 8px 16px;
     outline: none;
 }
 
-QPushButton#addButton:hover {
-    background-color: #2DB44A; /* Darker green instead of #E60000 */
-    border-color: #259C3B; /* Deeper green instead of #CC0000 */
+QPushButton#ConfirmTask:hover {
+    background-color: #E69A2D;
+    border-color: #D68926;
 }
 
-QPushButton#addButton:pressed {
-    background-color: #259C3B; /* Deeper green instead of #CC0000 */
-    border-color: #1C7A2E; /* Dark green instead of #990000 */
+QPushButton#ConfirmTask:pressed {
+    background-color: #D68926;
+    border-color: #B57420;
     padding-top: 10px; 
 }
 
-QPushButton#addButton:disabled {
+QPushButton#ConfirmTask:disabled {
     background-color: #B0B0B0;
     border-color: #909090;
     color: #F0F0F0;
 }</string>
-                    </property>
-                    <property name="text">
-                     <string>add</string>
-                    </property>
-                   </widget>
-                  </item>
-                 </layout>
-                </widget>
-               </item>
-              </layout>
-             </widget>
+                              </property>
+                              <property name="text">
+                               <string>confirm</string>
+                              </property>
+                             </widget>
+                            </item>
+                            <item>
+                             <spacer name="horizontalSpacer_5">
+                              <property name="orientation">
+                               <enum>Qt::Orientation::Horizontal</enum>
+                              </property>
+                              <property name="sizeHint" stdset="0">
+                               <size>
+                                <width>40</width>
+                                <height>20</height>
+                               </size>
+                              </property>
+                             </spacer>
+                            </item>
+                           </layout>
+                          </widget>
+                         </item>
+                        </layout>
+                       </widget>
+                      </widget>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
             </widget>
-           </item>
-           <item>
-            <widget class="QWidget" name="bottom" native="true"/>
            </item>
           </layout>
          </widget>

@@ -1,7 +1,7 @@
 /****************************************************************************
 ** Meta object code from reading C++ file 'chantier.h'
 **
-** Created by: The Qt Meta Object Compiler version 68 (Qt 6.8.2)
+** Created by: The Qt Meta Object Compiler version 68 (Qt 6.7.3)
 **
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
@@ -18,7 +18,7 @@
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'chantier.h' doesn't include <QObject>."
 #elif Q_MOC_OUTPUT_REVISION != 68
-#error "This file was generated using the moc from 6.8.2. It"
+#error "This file was generated using the moc from 6.7.3. It"
 #error "cannot be used with the include files from this version of Qt."
 #error "(The moc has changed too much.)"
 #endif
@@ -31,12 +31,10 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 QT_WARNING_DISABLE_GCC("-Wuseless-cast")
 namespace {
-struct qt_meta_tag_ZN8ChantierE_t {};
-} // unnamed namespace
-
 
 #ifdef QT_MOC_HAS_STRINGDATA
-static constexpr auto qt_meta_stringdata_ZN8ChantierE = QtMocHelpers::stringData(
+struct qt_meta_stringdata_CLASSChantierENDCLASS_t {};
+constexpr auto qt_meta_stringdata_CLASSChantierENDCLASS = QtMocHelpers::stringData(
     "Chantier",
     "create",
     "",
@@ -54,19 +52,29 @@ static constexpr auto qt_meta_stringdata_ZN8ChantierE = QtMocHelpers::stringData
     "update",
     "sortByPriority",
     "Qt::SortOrder",
-    "order"
+    "order",
+    "createTask",
+    "employeeId",
+    "chantierId",
+    "taskName",
+    "status",
+    "displayTasks",
+    "deleteTask",
+    "updateTask",
+    "int&"
 );
 #else  // !QT_MOC_HAS_STRINGDATA
 #error "qtmochelpers.h not found or too old."
 #endif // !QT_MOC_HAS_STRINGDATA
+} // unnamed namespace
 
-Q_CONSTINIT static const uint qt_meta_data_ZN8ChantierE[] = {
+Q_CONSTINIT static const uint qt_meta_data_CLASSChantierENDCLASS[] = {
 
  // content:
       12,       // revision
        0,       // classname
        0,    0, // classinfo
-       6,   14, // methods
+      10,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -74,12 +82,16 @@ Q_CONSTINIT static const uint qt_meta_data_ZN8ChantierE[] = {
        0,       // signalCount
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    6,   50,    2, 0x0a,    1 /* Public */,
-       9,    0,   63,    2, 0x0a,    8 /* Public */,
-      10,    1,   64,    2, 0x0a,    9 /* Public */,
-      12,    1,   67,    2, 0x0a,   11 /* Public */,
-      14,    6,   70,    2, 0x0a,   13 /* Public */,
-      15,    1,   83,    2, 0x0a,   20 /* Public */,
+       1,    6,   74,    2, 0x0a,    1 /* Public */,
+       9,    0,   87,    2, 0x0a,    8 /* Public */,
+      10,    1,   88,    2, 0x0a,    9 /* Public */,
+      12,    1,   91,    2, 0x0a,   11 /* Public */,
+      14,    6,   94,    2, 0x0a,   13 /* Public */,
+      15,    1,  107,    2, 0x0a,   20 /* Public */,
+      18,    4,  110,    2, 0x0a,   22 /* Public */,
+      23,    0,  119,    2, 0x0a,   27 /* Public */,
+      24,    2,  120,    2, 0x0a,   28 /* Public */,
+      25,    4,  125,    2, 0x0a,   31 /* Public */,
 
  // slots: parameters
     QMetaType::Void, QMetaType::QString, QMetaType::QString, QMetaType::QString, QMetaType::QString, QMetaType::QByteArray, QMetaType::Int,    3,    4,    5,    6,    7,    8,
@@ -88,17 +100,21 @@ Q_CONSTINIT static const uint qt_meta_data_ZN8ChantierE[] = {
     QMetaType::Void, QMetaType::Int,   13,
     QMetaType::Void, QMetaType::Int, QMetaType::QString, QMetaType::QString, QMetaType::QString, QMetaType::QString, QMetaType::QByteArray,   13,    3,    4,    5,    6,    7,
     QMetaType::Void, 0x80000000 | 16,   17,
+    QMetaType::Void, QMetaType::Int, QMetaType::Int, QMetaType::QString, QMetaType::QString,   19,   20,   21,   22,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::Int, QMetaType::Int,   19,   20,
+    QMetaType::Void, 0x80000000 | 26, QMetaType::Int, QMetaType::QString, QMetaType::QString,   19,   20,   21,   22,
 
        0        // eod
 };
 
 Q_CONSTINIT const QMetaObject Chantier::staticMetaObject = { {
     QMetaObject::SuperData::link<QObject::staticMetaObject>(),
-    qt_meta_stringdata_ZN8ChantierE.offsetsAndSizes,
-    qt_meta_data_ZN8ChantierE,
+    qt_meta_stringdata_CLASSChantierENDCLASS.offsetsAndSizes,
+    qt_meta_data_CLASSChantierENDCLASS,
     qt_static_metacall,
     nullptr,
-    qt_incomplete_metaTypeArray<qt_meta_tag_ZN8ChantierE_t,
+    qt_incomplete_metaTypeArray<qt_meta_stringdata_CLASSChantierENDCLASS_t,
         // Q_OBJECT / Q_GADGET
         QtPrivate::TypeAndForceComplete<Chantier, std::true_type>,
         // method 'create'
@@ -127,15 +143,34 @@ Q_CONSTINIT const QMetaObject Chantier::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<const QByteArray &, std::false_type>,
         // method 'sortByPriority'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<Qt::SortOrder, std::false_type>
+        QtPrivate::TypeAndForceComplete<Qt::SortOrder, std::false_type>,
+        // method 'createTask'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        // method 'displayTasks'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'deleteTask'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'updateTask'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>
     >,
     nullptr
 } };
 
 void Chantier::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
-    auto *_t = static_cast<Chantier *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
+        auto *_t = static_cast<Chantier *>(_o);
+        (void)_t;
         switch (_id) {
         case 0: _t->create((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<QByteArray>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[6]))); break;
         case 1: _t->displayTable(); break;
@@ -143,6 +178,10 @@ void Chantier::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, vo
         case 3: _t->deleteRow((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 4: _t->update((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<QByteArray>>(_a[6]))); break;
         case 5: _t->sortByPriority((*reinterpret_cast< std::add_pointer_t<Qt::SortOrder>>(_a[1]))); break;
+        case 6: _t->createTask((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4]))); break;
+        case 7: _t->displayTasks(); break;
+        case 8: _t->deleteTask((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
+        case 9: _t->updateTask((*reinterpret_cast< std::add_pointer_t<int&>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4]))); break;
         default: ;
         }
     }
@@ -156,7 +195,7 @@ const QMetaObject *Chantier::metaObject() const
 void *Chantier::qt_metacast(const char *_clname)
 {
     if (!_clname) return nullptr;
-    if (!strcmp(_clname, qt_meta_stringdata_ZN8ChantierE.stringdata0))
+    if (!strcmp(_clname, qt_meta_stringdata_CLASSChantierENDCLASS.stringdata0))
         return static_cast<void*>(this);
     return QObject::qt_metacast(_clname);
 }
@@ -167,14 +206,13 @@ int Chantier::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 6)
+        if (_id < 10)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 6;
-    }
-    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 6)
+        _id -= 10;
+    } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 10)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 6;
+        _id -= 10;
     }
     return _id;
 }

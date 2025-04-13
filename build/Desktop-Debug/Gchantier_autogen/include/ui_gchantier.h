@@ -1,7 +1,7 @@
 /********************************************************************************
 ** Form generated from reading UI file 'gchantier.ui'
 **
-** Created by: Qt User Interface Compiler version 6.8.2
+** Created by: Qt User Interface Compiler version 6.7.3
 **
 ** WARNING! All changes made in this file will be lost when recompiling UI file!
 ********************************************************************************/
@@ -12,6 +12,7 @@
 #include <QtCore/QVariant>
 #include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QComboBox>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QGroupBox>
 #include <QtWidgets/QHBoxLayout>
@@ -92,20 +93,55 @@ public:
     QSpacerItem *horizontalSpacer_3;
     QPushButton *sortButton;
     QTableView *chantierTable;
+    QWidget *widget_17;
+    QHBoxLayout *horizontalLayout_8;
+    QPushButton *pushButton_12;
+    QPushButton *pushButton_11;
+    QLabel *label_14;
+    QWidget *chartContainer;
     QWidget *page_2;
     QGridLayout *gridLayout_3;
     QWidget *widget_8;
     QVBoxLayout *verticalLayout_4;
     QWidget *top;
+    QGridLayout *gridLayout_5;
     QWidget *widget_9;
     QVBoxLayout *verticalLayout_5;
-    QTableView *todoTable;
+    QWidget *widget_11;
+    QLabel *label_12;
+    QWidget *widget_16;
+    QHBoxLayout *horizontalLayout_7;
+    QPushButton *pushButton_10;
+    QPushButton *pushButton_9;
     QWidget *widget_10;
-    QHBoxLayout *horizontalLayout_6;
-    QPushButton *clearButton;
+    QGridLayout *gridLayout_6;
+    QStackedWidget *stackedWidget_2;
+    QWidget *page_3;
+    QWidget *widget_12;
+    QVBoxLayout *verticalLayout_6;
+    QTableView *todoTable;
+    QWidget *widget_13;
+    QGridLayout *gridLayout_7;
+    QPushButton *AddTask;
     QSpacerItem *horizontalSpacer_4;
-    QPushButton *addButton;
-    QWidget *bottom;
+    QWidget *page_4;
+    QWidget *widget_14;
+    QVBoxLayout *verticalLayout_8;
+    QGroupBox *groupBox_2;
+    QVBoxLayout *verticalLayout_7;
+    QSpacerItem *verticalSpacer_5;
+    QLabel *label_11;
+    QLineEdit *leEmployeeID;
+    QLabel *label_13;
+    QLineEdit *leChantierID;
+    QLabel *label_9;
+    QLineEdit *leTask;
+    QLabel *label_10;
+    QComboBox *comboBox;
+    QWidget *widget_15;
+    QHBoxLayout *horizontalLayout_6;
+    QPushButton *ConfirmTask;
+    QSpacerItem *horizontalSpacer_5;
 
     void setupUi(QMainWindow *Gchantier)
     {
@@ -652,6 +688,44 @@ public:
 
         verticalLayout_3->addWidget(chantierTable);
 
+        widget_17 = new QWidget(widget_3);
+        widget_17->setObjectName("widget_17");
+        widget_17->setGeometry(QRect(970, 10, 71, 44));
+        widget_17->setStyleSheet(QString::fromUtf8("QPushButton{\n"
+"background-color:none;\n"
+"border:none;\n"
+"}"));
+        horizontalLayout_8 = new QHBoxLayout(widget_17);
+        horizontalLayout_8->setSpacing(0);
+        horizontalLayout_8->setObjectName("horizontalLayout_8");
+        horizontalLayout_8->setContentsMargins(0, 0, 0, 0);
+        pushButton_12 = new QPushButton(widget_17);
+        pushButton_12->setObjectName("pushButton_12");
+        QIcon icon11;
+        icon11.addFile(QString::fromUtf8(":/new/prefix1/Assets/1-active.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_12->setIcon(icon11);
+        pushButton_12->setIconSize(QSize(24, 24));
+
+        horizontalLayout_8->addWidget(pushButton_12);
+
+        pushButton_11 = new QPushButton(widget_17);
+        pushButton_11->setObjectName("pushButton_11");
+        QIcon icon12;
+        icon12.addFile(QString::fromUtf8(":/new/prefix1/Assets/2-inactive.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_11->setIcon(icon12);
+        pushButton_11->setIconSize(QSize(24, 24));
+
+        horizontalLayout_8->addWidget(pushButton_11);
+
+        label_14 = new QLabel(widget_3);
+        label_14->setObjectName("label_14");
+        label_14->setGeometry(QRect(60, 530, 81, 21));
+        label_14->setStyleSheet(QString::fromUtf8("color : rgb(0, 0, 0);\n"
+"color: #FFB43E;\n"
+"font-weight: bold;"));
+        chartContainer = new QWidget(widget_3);
+        chartContainer->setObjectName("chartContainer");
+        chartContainer->setGeometry(QRect(10, 570, 1041, 341));
 
         horizontalLayout_2->addWidget(widget_3);
 
@@ -673,12 +747,72 @@ public:
         verticalLayout_4->setContentsMargins(0, 0, 0, 0);
         top = new QWidget(widget_8);
         top->setObjectName("top");
+        gridLayout_5 = new QGridLayout(top);
+        gridLayout_5->setSpacing(0);
+        gridLayout_5->setObjectName("gridLayout_5");
+        gridLayout_5->setContentsMargins(0, 0, 0, 0);
         widget_9 = new QWidget(top);
         widget_9->setObjectName("widget_9");
-        widget_9->setGeometry(QRect(10, 19, 1401, 451));
         verticalLayout_5 = new QVBoxLayout(widget_9);
+        verticalLayout_5->setSpacing(0);
         verticalLayout_5->setObjectName("verticalLayout_5");
-        todoTable = new QTableView(widget_9);
+        verticalLayout_5->setContentsMargins(0, 0, 0, 0);
+        widget_11 = new QWidget(widget_9);
+        widget_11->setObjectName("widget_11");
+        widget_11->setMinimumSize(QSize(0, 473));
+        label_12 = new QLabel(widget_11);
+        label_12->setObjectName("label_12");
+        label_12->setGeometry(QRect(580, 180, 151, 41));
+        widget_16 = new QWidget(widget_11);
+        widget_16->setObjectName("widget_16");
+        widget_16->setGeometry(QRect(1390, 30, 71, 44));
+        widget_16->setStyleSheet(QString::fromUtf8("QPushButton{\n"
+"background-color:none;\n"
+"border:none;\n"
+"}"));
+        horizontalLayout_7 = new QHBoxLayout(widget_16);
+        horizontalLayout_7->setSpacing(0);
+        horizontalLayout_7->setObjectName("horizontalLayout_7");
+        horizontalLayout_7->setContentsMargins(0, 0, 0, 0);
+        pushButton_10 = new QPushButton(widget_16);
+        pushButton_10->setObjectName("pushButton_10");
+        QIcon icon13;
+        icon13.addFile(QString::fromUtf8(":/new/prefix1/Assets/1-inactive.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_10->setIcon(icon13);
+        pushButton_10->setIconSize(QSize(24, 24));
+
+        horizontalLayout_7->addWidget(pushButton_10);
+
+        pushButton_9 = new QPushButton(widget_16);
+        pushButton_9->setObjectName("pushButton_9");
+        QIcon icon14;
+        icon14.addFile(QString::fromUtf8(":/new/prefix1/Assets/2-ative.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_9->setIcon(icon14);
+        pushButton_9->setIconSize(QSize(24, 24));
+
+        horizontalLayout_7->addWidget(pushButton_9);
+
+
+        verticalLayout_5->addWidget(widget_11);
+
+        widget_10 = new QWidget(widget_9);
+        widget_10->setObjectName("widget_10");
+        gridLayout_6 = new QGridLayout(widget_10);
+        gridLayout_6->setSpacing(0);
+        gridLayout_6->setObjectName("gridLayout_6");
+        gridLayout_6->setContentsMargins(0, 0, 0, 0);
+        stackedWidget_2 = new QStackedWidget(widget_10);
+        stackedWidget_2->setObjectName("stackedWidget_2");
+        page_3 = new QWidget();
+        page_3->setObjectName("page_3");
+        widget_12 = new QWidget(page_3);
+        widget_12->setObjectName("widget_12");
+        widget_12->setGeometry(QRect(10, 10, 1461, 451));
+        verticalLayout_6 = new QVBoxLayout(widget_12);
+        verticalLayout_6->setSpacing(0);
+        verticalLayout_6->setObjectName("verticalLayout_6");
+        verticalLayout_6->setContentsMargins(0, 0, 0, 0);
+        todoTable = new QTableView(widget_12);
         todoTable->setObjectName("todoTable");
         todoTable->setStyleSheet(QString::fromUtf8("QTableView {\n"
 "    gridline-color: #d1d1d1;\n"
@@ -699,88 +833,255 @@ public:
 "}"));
         todoTable->horizontalHeader()->setDefaultSectionSize(300);
 
-        verticalLayout_5->addWidget(todoTable);
+        verticalLayout_6->addWidget(todoTable);
 
-        widget_10 = new QWidget(widget_9);
-        widget_10->setObjectName("widget_10");
-        horizontalLayout_6 = new QHBoxLayout(widget_10);
+        widget_13 = new QWidget(widget_12);
+        widget_13->setObjectName("widget_13");
+        gridLayout_7 = new QGridLayout(widget_13);
+        gridLayout_7->setObjectName("gridLayout_7");
+        AddTask = new QPushButton(widget_13);
+        AddTask->setObjectName("AddTask");
+        AddTask->setMinimumSize(QSize(121, 0));
+        AddTask->setStyleSheet(QString::fromUtf8("QPushButton#AddTask{\n"
+"    background-color: #FFB43E;\n"
+"    color: white;\n"
+"    font: bold 14px \"Segoe UI\";\n"
+"    border: 2px solid #E69A2D;\n"
+"    border-radius: 8px;\n"
+"    padding: 8px 16px;\n"
+"    outline: none;\n"
+"}\n"
+"\n"
+"QPushButton#AddTask:hover {\n"
+"    background-color: #E69A2D;\n"
+"    border-color: #D68926;\n"
+"}\n"
+"\n"
+"QPushButton#AddTask:pressed {\n"
+"    background-color: #D68926;\n"
+"    border-color: #B57420;\n"
+"    padding-top: 10px; \n"
+"}\n"
+"\n"
+"QPushButton#AddTask:disabled {\n"
+"    background-color: #B0B0B0;\n"
+"    border-color: #909090;\n"
+"    color: #F0F0F0;\n"
+"}"));
+
+        gridLayout_7->addWidget(AddTask, 0, 0, 1, 1);
+
+        horizontalSpacer_4 = new QSpacerItem(1313, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        gridLayout_7->addItem(horizontalSpacer_4, 0, 1, 1, 1);
+
+
+        verticalLayout_6->addWidget(widget_13);
+
+        stackedWidget_2->addWidget(page_3);
+        page_4 = new QWidget();
+        page_4->setObjectName("page_4");
+        widget_14 = new QWidget(page_4);
+        widget_14->setObjectName("widget_14");
+        widget_14->setGeometry(QRect(50, 40, 1331, 411));
+        verticalLayout_8 = new QVBoxLayout(widget_14);
+        verticalLayout_8->setSpacing(0);
+        verticalLayout_8->setObjectName("verticalLayout_8");
+        verticalLayout_8->setContentsMargins(0, 0, 0, 0);
+        groupBox_2 = new QGroupBox(widget_14);
+        groupBox_2->setObjectName("groupBox_2");
+        groupBox_2->setStyleSheet(QString::fromUtf8("QGroupBox {\n"
+"    font-size: 25px;\n"
+"    font-weight: bold;\n"
+"	color:black;\n"
+"    padding: 10px;\n"
+"    margin-top: 10px;\n"
+"	background-color: none;\n"
+"	border: 1px solid grey;\n"
+"	border-radius: 20px;\n"
+"}\n"
+"\n"
+"QGroupBox::title {\n"
+"    subcontrol-position: top left; \n"
+"    color: #FFB43E;\n"
+"    font-weight: bold;\n"
+"}\n"
+"\n"
+"QLabel {\n"
+"    font-family: sans-serif;\n"
+"    font-size: 16px;\n"
+"    color: #333;  \n"
+"	background-color: none;\n"
+"}\n"
+"\n"
+"QLineEdit {\n"
+"    font-family: \"Segoe UI\", \"Arial\", sans-serif;\n"
+"    font-size: 14px;\n"
+"    border: 2px solid #d1d1d1;\n"
+"    border-radius: 6px;\n"
+"    padding: 3px;\n"
+"    background-color: #f7f7f7;\n"
+"    selection-background-color: #3498db; \n"
+"    color: #333;\n"
+"    transition: border-color 0.3s ease-in-out;\n"
+"	width: 250px\n"
+"}\n"
+"\n"
+"\n"
+"QLineEdit:hover {\n"
+"    border: 2px solid #b0b0b0;\n"
+"}\n"
+"\n"
+"\n"
+"QLineEdit:focus {\n"
+"    border: 2px solid #FFB43E;\n"
+"    background-color: #ffffff;\n"
+""
+                        "}\n"
+"\n"
+"QComboBox {\n"
+"    font-family: \"Segoe UI\", \"Arial\", sans-serif;\n"
+"    font-size: 14px;\n"
+"    border: 2px solid #d1d1d1;\n"
+"    border-radius: 6px;\n"
+"    padding: 3px;\n"
+"    background-color: #f7f7f7;\n"
+"    color: #333;\n"
+"    selection-background-color: #3498db;\n"
+"    width: 250px;\n"
+"}\n"
+"\n"
+"QComboBox:hover {\n"
+"    border: 2px solid #b0b0b0;\n"
+"}\n"
+"\n"
+"QComboBox:focus {\n"
+"    border: 2px solid #FFB43E;\n"
+"    background-color: #ffffff;\n"
+"}\n"
+"\n"
+"QComboBox::drop-down {\n"
+"    subcontrol-origin: padding;\n"
+"    subcontrol-position: top right;\n"
+"    width: 20px;\n"
+"    border-left: 1px solid #d1d1d1;\n"
+"}\n"
+"\n"
+"QComboBox::down-arrow {\n"
+"	image: url(/home/khalil/projects/study/Gchantier/Assets/down-arrow.png);\n"
+"    width: 10px;\n"
+"    height: 10px;\n"
+"}\n"
+""));
+        verticalLayout_7 = new QVBoxLayout(groupBox_2);
+        verticalLayout_7->setObjectName("verticalLayout_7");
+        verticalSpacer_5 = new QSpacerItem(20, 10, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Fixed);
+
+        verticalLayout_7->addItem(verticalSpacer_5);
+
+        label_11 = new QLabel(groupBox_2);
+        label_11->setObjectName("label_11");
+
+        verticalLayout_7->addWidget(label_11);
+
+        leEmployeeID = new QLineEdit(groupBox_2);
+        leEmployeeID->setObjectName("leEmployeeID");
+
+        verticalLayout_7->addWidget(leEmployeeID);
+
+        label_13 = new QLabel(groupBox_2);
+        label_13->setObjectName("label_13");
+
+        verticalLayout_7->addWidget(label_13);
+
+        leChantierID = new QLineEdit(groupBox_2);
+        leChantierID->setObjectName("leChantierID");
+
+        verticalLayout_7->addWidget(leChantierID);
+
+        label_9 = new QLabel(groupBox_2);
+        label_9->setObjectName("label_9");
+
+        verticalLayout_7->addWidget(label_9);
+
+        leTask = new QLineEdit(groupBox_2);
+        leTask->setObjectName("leTask");
+
+        verticalLayout_7->addWidget(leTask);
+
+        label_10 = new QLabel(groupBox_2);
+        label_10->setObjectName("label_10");
+
+        verticalLayout_7->addWidget(label_10);
+
+        comboBox = new QComboBox(groupBox_2);
+        comboBox->addItem(QString());
+        comboBox->addItem(QString());
+        comboBox->addItem(QString());
+        comboBox->setObjectName("comboBox");
+
+        verticalLayout_7->addWidget(comboBox);
+
+
+        verticalLayout_8->addWidget(groupBox_2);
+
+        widget_15 = new QWidget(widget_14);
+        widget_15->setObjectName("widget_15");
+        horizontalLayout_6 = new QHBoxLayout(widget_15);
+        horizontalLayout_6->setSpacing(0);
         horizontalLayout_6->setObjectName("horizontalLayout_6");
-        clearButton = new QPushButton(widget_10);
-        clearButton->setObjectName("clearButton");
-        clearButton->setStyleSheet(QString::fromUtf8("QPushButton#clearButton {\n"
-"    background-color: #FF4D4D; /* Red instead of #FFB43E */\n"
+        horizontalLayout_6->setContentsMargins(0, 0, 0, 0);
+        ConfirmTask = new QPushButton(widget_15);
+        ConfirmTask->setObjectName("ConfirmTask");
+        ConfirmTask->setMinimumSize(QSize(111, 0));
+        ConfirmTask->setStyleSheet(QString::fromUtf8("QPushButton#ConfirmTask{\n"
+"    background-color: #FFB43E;\n"
 "    color: white;\n"
 "    font: bold 14px \"Segoe UI\";\n"
-"    border: 2px solid #E60000; /* Darker red instead of #E69A2D */\n"
+"    border: 2px solid #E69A2D;\n"
 "    border-radius: 8px;\n"
 "    padding: 8px 16px;\n"
 "    outline: none;\n"
 "}\n"
 "\n"
-"QPushButton#clearButton:hover {\n"
-"    background-color: #E60000; /* Darker red instead of #E69A2D */\n"
-"    border-color: #CC0000; /* Deeper red instead of #D68926 */\n"
+"QPushButton#ConfirmTask:hover {\n"
+"    background-color: #E69A2D;\n"
+"    border-color: #D68926;\n"
 "}\n"
 "\n"
-"QPushButton#clearButton:pressed {\n"
-"    background-color: #CC0000; /* Deeper red instead of #D68926 */\n"
-"    border-color: #990000; /* Dark red instead of #B57420 */\n"
+"QPushButton#ConfirmTask:pressed {\n"
+"    background-color: #D68926;\n"
+"    border-color: #B57420;\n"
 "    padding-top: 10px; \n"
 "}\n"
 "\n"
-"QPushButton#clearButton:disabled {\n"
+"QPushButton#ConfirmTask:disabled {\n"
 "    background-color: #B0B0B0;\n"
 "    border-color: #909090;\n"
 "    color: #F0F0F0;\n"
 "}"));
 
-        horizontalLayout_6->addWidget(clearButton);
+        horizontalLayout_6->addWidget(ConfirmTask);
 
-        horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+        horizontalSpacer_5 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
 
-        horizontalLayout_6->addItem(horizontalSpacer_4);
+        horizontalLayout_6->addItem(horizontalSpacer_5);
 
-        addButton = new QPushButton(widget_10);
-        addButton->setObjectName("addButton");
-        addButton->setStyleSheet(QString::fromUtf8("QPushButton#addButton {\n"
-"    background-color: #34C759; /* Green instead of #FF4D4D */\n"
-"    color: white;\n"
-"    font: bold 14px \"Segoe UI\";\n"
-"    border: 2px solid #2DB44A; /* Darker green instead of #E60000 */\n"
-"    border-radius: 8px;\n"
-"    padding: 8px 16px;\n"
-"    outline: none;\n"
-"}\n"
-"\n"
-"QPushButton#addButton:hover {\n"
-"    background-color: #2DB44A; /* Darker green instead of #E60000 */\n"
-"    border-color: #259C3B; /* Deeper green instead of #CC0000 */\n"
-"}\n"
-"\n"
-"QPushButton#addButton:pressed {\n"
-"    background-color: #259C3B; /* Deeper green instead of #CC0000 */\n"
-"    border-color: #1C7A2E; /* Dark green instead of #990000 */\n"
-"    padding-top: 10px; \n"
-"}\n"
-"\n"
-"QPushButton#addButton:disabled {\n"
-"    background-color: #B0B0B0;\n"
-"    border-color: #909090;\n"
-"    color: #F0F0F0;\n"
-"}"));
 
-        horizontalLayout_6->addWidget(addButton);
+        verticalLayout_8->addWidget(widget_15);
+
+        stackedWidget_2->addWidget(page_4);
+
+        gridLayout_6->addWidget(stackedWidget_2, 0, 0, 1, 1);
 
 
         verticalLayout_5->addWidget(widget_10);
 
 
+        gridLayout_5->addWidget(widget_9, 0, 0, 1, 1);
+
+
         verticalLayout_4->addWidget(top);
-
-        bottom = new QWidget(widget_8);
-        bottom->setObjectName("bottom");
-
-        verticalLayout_4->addWidget(bottom);
 
 
         gridLayout_3->addWidget(widget_8, 0, 0, 1, 1);
@@ -794,6 +1095,7 @@ public:
         retranslateUi(Gchantier);
 
         stackedWidget->setCurrentIndex(0);
+        stackedWidget_2->setCurrentIndex(0);
 
 
         QMetaObject::connectSlotsByName(Gchantier);
@@ -826,8 +1128,23 @@ public:
         pushButton_8->setText(QString());
         pdfButton->setText(QString());
         sortButton->setText(QString());
-        clearButton->setText(QCoreApplication::translate("Gchantier", "clear", nullptr));
-        addButton->setText(QCoreApplication::translate("Gchantier", "add", nullptr));
+        pushButton_12->setText(QString());
+        pushButton_11->setText(QString());
+        label_14->setText(QCoreApplication::translate("Gchantier", "STATICS", nullptr));
+        label_12->setText(QCoreApplication::translate("Gchantier", "3D Model", nullptr));
+        pushButton_10->setText(QString());
+        pushButton_9->setText(QString());
+        AddTask->setText(QCoreApplication::translate("Gchantier", "Add", nullptr));
+        groupBox_2->setTitle(QCoreApplication::translate("Gchantier", "Add Task", nullptr));
+        label_11->setText(QCoreApplication::translate("Gchantier", "Employee ID", nullptr));
+        label_13->setText(QCoreApplication::translate("Gchantier", "Constuction Site ID", nullptr));
+        label_9->setText(QCoreApplication::translate("Gchantier", "Task", nullptr));
+        label_10->setText(QCoreApplication::translate("Gchantier", "status", nullptr));
+        comboBox->setItemText(0, QCoreApplication::translate("Gchantier", "Planned", nullptr));
+        comboBox->setItemText(1, QCoreApplication::translate("Gchantier", "In Progress", nullptr));
+        comboBox->setItemText(2, QCoreApplication::translate("Gchantier", "Done", nullptr));
+
+        ConfirmTask->setText(QCoreApplication::translate("Gchantier", "confirm", nullptr));
     } // retranslateUi
 
 };

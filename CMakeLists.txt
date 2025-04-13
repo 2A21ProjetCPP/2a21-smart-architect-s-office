@@ -6,10 +6,12 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_PREFIX_PATH "/home/khalil/Qt/6.7.3/gcc_64" ${CMAKE_PREFIX_PATH})
 
-# Add PrintSupport to the required components
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql PrintSupport)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql PrintSupport)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql PrintSupport Charts)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql PrintSupport Charts)
 
 set(PROJECT_SOURCES
     main.cpp
@@ -29,8 +31,7 @@ else()
     add_executable(Gchantier ${PROJECT_SOURCES})
 endif()
 
-# Link PrintSupport along with Widgets and Sql
-target_link_libraries(Gchantier PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::PrintSupport)
+target_link_libraries(Gchantier PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::Charts)
 
 set_target_properties(Gchantier PROPERTIES
     MACOSX_BUNDLE TRUE

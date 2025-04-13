@@ -9,6 +9,10 @@
 #include <QtSql>
 #include <QStyledItemDelegate>
 #include <QPainter>
+#include <QtCharts/QChartView>
+#include <QtCharts/QPieSeries>
+#include <QtCharts/QChart>
+#include <qboxlayout.h>
 
 class Chantier : public QObject
 {
@@ -19,25 +23,31 @@ private:
     QString name, localisation, description, blueprint, priority;
     QSqlTableModel *model;
     QSqlQueryModel *displayModel;
+    QSqlTableModel *taskModel;
+    QSqlQueryModel *taskDisplayModel;
+    QChartView *chartView;
 
 public:
-    explicit Chantier(QSqlTableModel *model, QSqlQueryModel *displayModel, QObject *parent = nullptr);
+    explicit Chantier(QSqlTableModel *model, QSqlQueryModel *displayModel,
+                      QSqlTableModel *taskModel, QSqlQueryModel *taskDisplayModel, QObject *parent = nullptr);
     ~Chantier();
     int getId() { return id; }
-    int getProjectID(){return ProjectID;}
+    int getProjectID() { return ProjectID; }
     QString getName() { return name; }
     QString getLocalisation() { return localisation; }
     QString getDescription() { return description; }
     QString getBlueprint() { return blueprint; }
     QString getPriority() { return priority; }
     void setId(int newId) { id = newId; }
-    void setProjectID(int newProjectID) {ProjectID = newProjectID;}
+    void setProjectID(int newProjectID) { ProjectID = newProjectID; }
     void setName(QString newName) { name = newName; }
     void setLocalisation(QString newLocalisation) { localisation = newLocalisation; }
     void setDescription(QString newDescription) { description = newDescription; }
     void setBlueprint(QString newBlueprint) { blueprint = newBlueprint; }
     void setPriority(QString newPriority) { priority = newPriority; }
     QPixmap getBlueprintPixmap(const QModelIndex &index) const;
+    void initPieChart(QWidget *chartContainer);
+    void updatePieChart();
 
     class ImageDelegate : public QStyledItemDelegate {
     public:
@@ -78,6 +88,11 @@ public slots:
     void deleteRow(int id);
     void update(int id, const QString &name, const QString &localisation, const QString &description, const QString &priority, const QByteArray &blueprintData);
     void sortByPriority(Qt::SortOrder order);
+
+    void createTask(int employeeId, int chantierId, const QString &taskName, const QString &status);
+    void displayTasks();
+    void deleteTask(int employeeId, int chantierId);
+    void updateTask(int &employeeId, int chantierId, const QString &taskName, const QString &status);
 };
 
 #endif // CHANTIER_H

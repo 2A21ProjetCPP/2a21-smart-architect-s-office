@@ -1,7 +1,7 @@
 /****************************************************************************
 ** Meta object code from reading C++ file 'gchantier.h'
 **
-** Created by: The Qt Meta Object Compiler version 68 (Qt 6.8.2)
+** Created by: The Qt Meta Object Compiler version 68 (Qt 6.7.3)
 **
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
@@ -19,7 +19,7 @@
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'gchantier.h' doesn't include <QObject>."
 #elif Q_MOC_OUTPUT_REVISION != 68
-#error "This file was generated using the moc from 6.8.2. It"
+#error "This file was generated using the moc from 6.7.3. It"
 #error "cannot be used with the include files from this version of Qt."
 #error "(The moc has changed too much.)"
 #endif
@@ -32,12 +32,10 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 QT_WARNING_DISABLE_GCC("-Wuseless-cast")
 namespace {
-struct qt_meta_tag_ZN9GchantierE_t {};
-} // unnamed namespace
-
 
 #ifdef QT_MOC_HAS_STRINGDATA
-static constexpr auto qt_meta_stringdata_ZN9GchantierE = QtMocHelpers::stringData(
+struct qt_meta_stringdata_CLASSGchantierENDCLASS_t {};
+constexpr auto qt_meta_stringdata_CLASSGchantierENDCLASS = QtMocHelpers::stringData(
     "Gchantier",
     "on_addImage_clicked",
     "",
@@ -50,19 +48,25 @@ static constexpr auto qt_meta_stringdata_ZN9GchantierE = QtMocHelpers::stringDat
     "on_chantierTable_clicked",
     "on_cancelButton_clicked",
     "on_sortButton_clicked",
-    "on_pdfButton_clicked"
+    "on_pdfButton_clicked",
+    "on_AddTask_clicked",
+    "on_ConfirmTask_clicked",
+    "on_todoTable_doubleClicked",
+    "on_pushButton_10_clicked",
+    "on_pushButton_11_clicked"
 );
 #else  // !QT_MOC_HAS_STRINGDATA
 #error "qtmochelpers.h not found or too old."
 #endif // !QT_MOC_HAS_STRINGDATA
+} // unnamed namespace
 
-Q_CONSTINIT static const uint qt_meta_data_ZN9GchantierE[] = {
+Q_CONSTINIT static const uint qt_meta_data_CLASSGchantierENDCLASS[] = {
 
  // content:
       12,       // revision
        0,       // classname
        0,    0, // classinfo
-       8,   14, // methods
+      13,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -70,14 +74,19 @@ Q_CONSTINIT static const uint qt_meta_data_ZN9GchantierE[] = {
        0,       // signalCount
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    0,   62,    2, 0x08,    1 /* Private */,
-       3,    0,   63,    2, 0x08,    2 /* Private */,
-       4,    1,   64,    2, 0x08,    3 /* Private */,
-       6,    1,   67,    2, 0x08,    5 /* Private */,
-       9,    1,   70,    2, 0x08,    7 /* Private */,
-      10,    0,   73,    2, 0x08,    9 /* Private */,
-      11,    0,   74,    2, 0x08,   10 /* Private */,
-      12,    0,   75,    2, 0x08,   11 /* Private */,
+       1,    0,   92,    2, 0x08,    1 /* Private */,
+       3,    0,   93,    2, 0x08,    2 /* Private */,
+       4,    1,   94,    2, 0x08,    3 /* Private */,
+       6,    1,   97,    2, 0x08,    5 /* Private */,
+       9,    1,  100,    2, 0x08,    7 /* Private */,
+      10,    0,  103,    2, 0x08,    9 /* Private */,
+      11,    0,  104,    2, 0x08,   10 /* Private */,
+      12,    0,  105,    2, 0x08,   11 /* Private */,
+      13,    0,  106,    2, 0x08,   12 /* Private */,
+      14,    0,  107,    2, 0x08,   13 /* Private */,
+      15,    1,  108,    2, 0x08,   14 /* Private */,
+      16,    0,  111,    2, 0x08,   16 /* Private */,
+      17,    0,  112,    2, 0x08,   17 /* Private */,
 
  // slots: parameters
     QMetaType::Void,
@@ -88,17 +97,22 @@ Q_CONSTINIT static const uint qt_meta_data_ZN9GchantierE[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void, 0x80000000 | 7,    8,
+    QMetaType::Void,
+    QMetaType::Void,
 
        0        // eod
 };
 
 Q_CONSTINIT const QMetaObject Gchantier::staticMetaObject = { {
     QMetaObject::SuperData::link<QMainWindow::staticMetaObject>(),
-    qt_meta_stringdata_ZN9GchantierE.offsetsAndSizes,
-    qt_meta_data_ZN9GchantierE,
+    qt_meta_stringdata_CLASSGchantierENDCLASS.offsetsAndSizes,
+    qt_meta_data_CLASSGchantierENDCLASS,
     qt_static_metacall,
     nullptr,
-    qt_incomplete_metaTypeArray<qt_meta_tag_ZN9GchantierE_t,
+    qt_incomplete_metaTypeArray<qt_meta_stringdata_CLASSGchantierENDCLASS_t,
         // Q_OBJECT / Q_GADGET
         QtPrivate::TypeAndForceComplete<Gchantier, std::true_type>,
         // method 'on_addImage_clicked'
@@ -119,6 +133,17 @@ Q_CONSTINIT const QMetaObject Gchantier::staticMetaObject = { {
         // method 'on_sortButton_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'on_pdfButton_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_AddTask_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_ConfirmTask_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_todoTable_doubleClicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QModelIndex &, std::false_type>,
+        // method 'on_pushButton_10_clicked'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_pushButton_11_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>
     >,
     nullptr
@@ -126,8 +151,9 @@ Q_CONSTINIT const QMetaObject Gchantier::staticMetaObject = { {
 
 void Gchantier::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
-    auto *_t = static_cast<Gchantier *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
+        auto *_t = static_cast<Gchantier *>(_o);
+        (void)_t;
         switch (_id) {
         case 0: _t->on_addImage_clicked(); break;
         case 1: _t->on_confirmButton_clicked(); break;
@@ -137,6 +163,11 @@ void Gchantier::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, v
         case 5: _t->on_cancelButton_clicked(); break;
         case 6: _t->on_sortButton_clicked(); break;
         case 7: _t->on_pdfButton_clicked(); break;
+        case 8: _t->on_AddTask_clicked(); break;
+        case 9: _t->on_ConfirmTask_clicked(); break;
+        case 10: _t->on_todoTable_doubleClicked((*reinterpret_cast< std::add_pointer_t<QModelIndex>>(_a[1]))); break;
+        case 11: _t->on_pushButton_10_clicked(); break;
+        case 12: _t->on_pushButton_11_clicked(); break;
         default: ;
         }
     }
@@ -150,7 +181,7 @@ const QMetaObject *Gchantier::metaObject() const
 void *Gchantier::qt_metacast(const char *_clname)
 {
     if (!_clname) return nullptr;
-    if (!strcmp(_clname, qt_meta_stringdata_ZN9GchantierE.stringdata0))
+    if (!strcmp(_clname, qt_meta_stringdata_CLASSGchantierENDCLASS.stringdata0))
         return static_cast<void*>(this);
     return QMainWindow::qt_metacast(_clname);
 }
@@ -161,14 +192,13 @@ int Gchantier::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 8)
+        if (_id < 13)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 8;
-    }
-    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 8)
+        _id -= 13;
+    } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 13)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 8;
+        _id -= 13;
     }
     return _id;
 }

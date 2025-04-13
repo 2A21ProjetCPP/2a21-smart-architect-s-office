@@ -3,7 +3,6 @@
         <file>Assets/accountlogo.png</file>
         <file>Assets/add-house.png</file>
         <file>Assets/add-image.png</file>
-        <file>Assets/arrow-down.png</file>
         <file>Assets/back.png</file>
         <file>Assets/clientslogo.png</file>
         <file>Assets/employeeslogo.png</file>
@@ -16,5 +15,9 @@
         <file>Assets/ressourceslogo.png</file>
         <file>Assets/search.png</file>
         <file>Assets/sort.png</file>
+        <file>Assets/1-active.svg</file>
+        <file>Assets/1-inactive.svg</file>
+        <file>Assets/2-ative.svg</file>
+        <file>Assets/2-inactive.svg</file>
     </qresource>
 </RCC>
