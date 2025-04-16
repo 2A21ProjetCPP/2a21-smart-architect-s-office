@@ -1,13 +1,17 @@
 #ifndef GPROJET_H
 #define GPROJET_H
+
 #include "projet.h"
 #include <QMainWindow>
 #include <QDate>
 #include <QTableWidgetItem>
 #include <QSqlTableModel>
 #include <QPushButton>
-#include <QAudioInput>
+#include <QAudioSource>  // Updated to QAudioSource
 #include <QBuffer>
+#include <QMediaDevices>
+#include <QAudioDevice>
+#include <QTextToSpeech>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,35 +25,46 @@ class GProjet : public QMainWindow
 
 public:
     Projet P;
-    int selectedRow=-1;
+    int selectedRow = -1;
+
+    // Slot for the table row selection and double click events
     void onRowDoubleClicked(const QModelIndex &index);
     void onTableRowSelected(int row, int column);
+
+    // Constructor and Destructor
     GProjet(QWidget *parent = nullptr);
+    ~GProjet();
+
+    // UI Elements and Model
     Ui::projet *ui;
     QSqlTableModel *model;
-    ~GProjet();
+
 public slots:
     void generatepdf();
+
 private slots:
+    // Various button actions and events
     void on_add_clicked(); // Slot for the add button
-    void showMailPage();   // Slot to show the mail page
     void on_ref_clicked();
     void on_up_clicked();
-   void trierParId();
+    void trierParId();
     void rechercherProjet();
     void afficherStatistiques();
     void envoyerParEmail();
+    // Audio and Speech processing slots
+    void on_voice_clicked();
+    void processAudioBuffer();
 
-  //  void onVoiceButtonClicked();
-  //  void processAudioBuffer();
+private:
+    // Private Members
+    QAudioSource* audioInput = nullptr;  // Updated to QAudioSource
+    QBuffer* audioBuffer = nullptr;
+    QTextToSpeech* speech = nullptr;  // Initialized in constructor
 
-/*private:
-    QPushButton *voiceButton;
-    QAudioInput *audioInput;
-    QBuffer *audioBuffer;
-    void fillProjectFields(const QString &text);
-
-*/
+    // Methods for audio recording and speech recognition
+    void startRecording();
+    void stopRecording();
+    QString recognizeSpeech(const QByteArray &audioData);
 };
 
-#endif // PROJET_H
+#endif // GPROJET_H

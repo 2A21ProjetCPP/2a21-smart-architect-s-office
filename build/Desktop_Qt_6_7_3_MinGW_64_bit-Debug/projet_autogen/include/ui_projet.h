@@ -20,8 +20,6 @@
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QSpacerItem>
-#include <QtWidgets/QStackedWidget>
-#include <QtWidgets/QTableView>
 #include <QtWidgets/QTableWidget>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
@@ -52,7 +50,7 @@ public:
     QLabel *label_3;
     QWidget *header;
     QFrame *frame;
-    QPushButton *pushButton_3;
+    QPushButton *voice;
     QPushButton *mail;
     QPushButton *stat;
     QFrame *frame_2;
@@ -61,15 +59,6 @@ public:
     QPushButton *tri;
     QWidget *nav;
     QWidget *rightmenu;
-    QStackedWidget *stackedWidget;
-    QWidget *page;
-    QTableView *tableView;
-    QWidget *page_2;
-    QTableWidget *tableWidget_2;
-    QFrame *frame_4;
-    QPushButton *mail_2;
-    QWidget *widget_5;
-    QLabel *label_21;
     QWidget *leftmenu;
     QWidget *widget_4;
     QDateEdit *date_fin;
@@ -359,10 +348,10 @@ public:
         frame->setGeometry(QRect(140, 0, 191, 41));
         frame->setFrameShape(QFrame::Shape::StyledPanel);
         frame->setFrameShadow(QFrame::Shadow::Raised);
-        pushButton_3 = new QPushButton(frame);
-        pushButton_3->setObjectName("pushButton_3");
-        pushButton_3->setGeometry(QRect(20, 10, 41, 29));
-        pushButton_3->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+        voice = new QPushButton(frame);
+        voice->setObjectName("voice");
+        voice->setGeometry(QRect(20, 10, 41, 29));
+        voice->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
 "border:null;\n"
 "/* Base QPushButton style */\n"
 "QPushButton {\n"
@@ -401,8 +390,8 @@ public:
 ""));
         QIcon icon8;
         icon8.addFile(QString::fromUtf8(":/icon /micro.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_3->setIcon(icon8);
-        pushButton_3->setIconSize(QSize(30, 30));
+        voice->setIcon(icon8);
+        voice->setIconSize(QSize(30, 30));
         mail = new QPushButton(frame);
         mail->setObjectName("mail");
         mail->setGeometry(QRect(80, 10, 41, 29));
@@ -523,209 +512,6 @@ public:
         rightmenu->setObjectName("rightmenu");
         rightmenu->setGeometry(QRect(480, 0, 511, 511));
         rightmenu->setStyleSheet(QString::fromUtf8(""));
-        stackedWidget = new QStackedWidget(rightmenu);
-        stackedWidget->setObjectName("stackedWidget");
-        stackedWidget->setGeometry(QRect(10, 0, 481, 501));
-        page = new QWidget();
-        page->setObjectName("page");
-        page->setStyleSheet(QString::fromUtf8("/* Base QWidget Style */\n"
-"QWidget {\n"
-"    background-color: #2C2F33;  /* Dark gray background */\n"
-"    color: #FFFFFF;  /* White text for contrast */\n"
-"    border: 2px solid #23272A;  /* Darker border */\n"
-"    border-radius: 8px;  /* Rounded corners */\n"
-"}\n"
-"\n"
-"/* QWidget with focus */\n"
-"QWidget:focus {\n"
-"    border: 2px solid #FFB43E;  /* Highlighted border on focus */\n"
-"    background-color: #3B3E42;  /* Slightly lighter background */\n"
-"}\n"
-"\n"
-"/* Disabled QWidget */\n"
-"QWidget:disabled {\n"
-"    background-color: #4F545C;  /* Muted dark gray */\n"
-"    color: #B0B3B8;  /* Soft gray text */\n"
-"    border: 2px solid #3B3E42;  /* Soft gray border */\n"
-"}\n"
-"\n"
-"/* Hover effect */\n"
-"QWidget:hover {\n"
-"    background-color: #40444B;  /* Slightly lighter background */\n"
-"}\n"
-""));
-        tableView = new QTableView(page);
-        tableView->setObjectName("tableView");
-        tableView->setGeometry(QRect(0, 50, 471, 451));
-        tableView->setStyleSheet(QString::fromUtf8("/* QHeaderView style */\n"
-"QHeaderView::section {\n"
-"    background-color: #2c3e50; /* Background color */\n"
-"    color: #ecf0f1; /* Text color */\n"
-"    font-weight: bold; /* Bold font */\n"
-"    font-size: 12px; /* Font size */\n"
-"    border: 1px solid #34495e; /* Border */\n"
-"    padding: 8px; /* Padding */\n"
-"    text-align: center; /* Text alignment */\n"
-"}\n"
-"\n"
-"/* QTableWidget and QTableView style */\n"
-"QTableWidget, QTableView {\n"
-"    alternate-background-color: #ecf0f1; /* Alternate row background color */\n"
-"    background-color: #ecf0f1; /* Background color */\n"
-"    selection-background-color: #3498db; /* Selection background color */\n"
-"    selection-color: #ffffff; /* Selection text color */\n"
-"    border: 1px solid #bdc3c7; /* Border */\n"
-"}\n"
-"\n"
-"/* QTableWidget item style */\n"
-"QTableWidget::item {\n"
-"    padding: 5px; /* Padding */\n"
-"    border-bottom: 1px solid #bdc3c7; /* Bottom border */\n"
-"}\n"
-"\n"
-"/* QTableWidget item when selected */\n"
-"QTableWidget::item:s"
-                        "elected {\n"
-"    background-color: #3498db; /* Selection background color */\n"
-"    color: #ffffff; /* Selection text color */\n"
-"}\n"
-""));
-        stackedWidget->addWidget(page);
-        page_2 = new QWidget();
-        page_2->setObjectName("page_2");
-        page_2->setStyleSheet(QString::fromUtf8("/* Base QWidget Style */\n"
-"QWidget {\n"
-"    background-color: #2C2F33;  /* Dark gray background */\n"
-"    color: #FFFFFF;  /* White text for contrast */\n"
-"    border: 2px solid #23272A;  /* Darker border */\n"
-"    border-radius: 8px;  /* Rounded corners */\n"
-"}\n"
-"\n"
-"/* QWidget with focus */\n"
-"QWidget:focus {\n"
-"    border: 2px solid #FFB43E;  /* Highlighted border on focus */\n"
-"    background-color: #3B3E42;  /* Slightly lighter background */\n"
-"}\n"
-"\n"
-"/* Disabled QWidget */\n"
-"QWidget:disabled {\n"
-"    background-color: #4F545C;  /* Muted dark gray */\n"
-"    color: #B0B3B8;  /* Soft gray text */\n"
-"    border: 2px solid #3B3E42;  /* Soft gray border */\n"
-"}\n"
-"\n"
-"/* Hover effect */\n"
-"QWidget:hover {\n"
-"    background-color: #40444B;  /* Slightly lighter background */\n"
-"}\n"
-""));
-        tableWidget_2 = new QTableWidget(page_2);
-        if (tableWidget_2->columnCount() < 5)
-            tableWidget_2->setColumnCount(5);
-        QTableWidgetItem *__qtablewidgetitem = new QTableWidgetItem();
-        tableWidget_2->setHorizontalHeaderItem(0, __qtablewidgetitem);
-        QTableWidgetItem *__qtablewidgetitem1 = new QTableWidgetItem();
-        tableWidget_2->setHorizontalHeaderItem(1, __qtablewidgetitem1);
-        QTableWidgetItem *__qtablewidgetitem2 = new QTableWidgetItem();
-        tableWidget_2->setHorizontalHeaderItem(2, __qtablewidgetitem2);
-        QTableWidgetItem *__qtablewidgetitem3 = new QTableWidgetItem();
-        tableWidget_2->setHorizontalHeaderItem(3, __qtablewidgetitem3);
-        QTableWidgetItem *__qtablewidgetitem4 = new QTableWidgetItem();
-        tableWidget_2->setHorizontalHeaderItem(4, __qtablewidgetitem4);
-        tableWidget_2->setObjectName("tableWidget_2");
-        tableWidget_2->setGeometry(QRect(0, 90, 611, 251));
-        tableWidget_2->setStyleSheet(QString::fromUtf8("QTableWidget {\n"
-"    background-color: #f1f1f1;\n"
-"    alternate-background-color: #f1f1f1;\n"
-"    gridline-color: #d0d0d0;\n"
-"    border: 1px solid #ccc;\n"
-"    font-size: 14px;\n"
-"    selection-background-color: #0078d7; /* Bleu Windows-like */\n"
-"    selection-color: white;\n"
-"}\n"
-"\n"
-"QHeaderView::section {\n"
-"    background-color: #3B3E42;\n"
-"    color: white;\n"
-"    padding: 4px;\n"
-"    border: 1px solid #005a9e;\n"
-"    font-weight: bold;\n"
-"    text-align: left;\n"
-"}\n"
-"\n"
-"QTableWidget::item {\n"
-"    padding: 4px;\n"
-"    border: 0px;\n"
-"}\n"
-"\n"
-"QTableWidget::item:selected {\n"
-"    background-color: #3B3E42;\n"
-"    color: white;\n"
-"}\n"
-"\n"
-"QTableCornerButton::section {\n"
-"    background-color: #3B3E42;\n"
-"    border: 1px solid #005a9e;\n"
-"}\n"
-"\n"
-"QScrollBar:vertical {\n"
-"    border: 1px solid #d0d0d0;\n"
-"    background: #3B3E42;\n"
-"    width: 12px;\n"
-"    margin: 0px 0px 0px 0px;\n"
-"}\n"
-"\n"
-"QScrollBar::handle:vertical {\n"
-"    background: #0078d7;\n"
-"    m"
-                        "in-height: 20px;\n"
-"    border-radius: 4px;\n"
-"}\n"
-"\n"
-"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {\n"
-"    background: none;\n"
-"}\n"
-"\n"
-"QScrollBar:horizontal {\n"
-"    border: 1px solid #d0d0d0;\n"
-"    background: #f1f1f1;\n"
-"    height: 12px;\n"
-"    margin: 0px 0px 0px 0px;\n"
-"}\n"
-"\n"
-"QScrollBar::handle:horizontal {\n"
-"    background: #0078d7;\n"
-"    min-width: 20px;\n"
-"    border-radius: 4px;\n"
-"}\n"
-"\n"
-"QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {\n"
-"    background: none;\n"
-"}\n"
-""));
-        frame_4 = new QFrame(page_2);
-        frame_4->setObjectName("frame_4");
-        frame_4->setGeometry(QRect(120, 50, 241, 31));
-        frame_4->setFrameShape(QFrame::Shape::StyledPanel);
-        frame_4->setFrameShadow(QFrame::Shadow::Raised);
-        mail_2 = new QPushButton(frame_4);
-        mail_2->setObjectName("mail_2");
-        mail_2->setGeometry(QRect(80, 0, 91, 29));
-        mail_2->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
-"border:null;"));
-        QIcon icon12;
-        icon12.addFile(QString::fromUtf8(":/icon /envoye.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        mail_2->setIcon(icon12);
-        mail_2->setIconSize(QSize(50, 50));
-        widget_5 = new QWidget(page_2);
-        widget_5->setObjectName("widget_5");
-        widget_5->setGeometry(QRect(110, 10, 281, 41));
-        label_21 = new QLabel(widget_5);
-        label_21->setObjectName("label_21");
-        label_21->setGeometry(QRect(80, 10, 141, 31));
-        label_21->setStyleSheet(QString::fromUtf8("font: 9pt \"Rockwell\";\n"
-"color:rgb(255, 170, 0);"));
-        stackedWidget->addWidget(page_2);
         leftmenu = new QWidget(nav);
         leftmenu->setObjectName("leftmenu");
         leftmenu->setGeometry(QRect(0, 0, 331, 511));
@@ -965,20 +751,20 @@ public:
         tp = new QTableWidget(affichage);
         if (tp->columnCount() < 6)
             tp->setColumnCount(6);
+        QTableWidgetItem *__qtablewidgetitem = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(0, __qtablewidgetitem);
+        QTableWidgetItem *__qtablewidgetitem1 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(1, __qtablewidgetitem1);
+        QTableWidgetItem *__qtablewidgetitem2 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(2, __qtablewidgetitem2);
+        QTableWidgetItem *__qtablewidgetitem3 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(3, __qtablewidgetitem3);
+        QTableWidgetItem *__qtablewidgetitem4 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(4, __qtablewidgetitem4);
         QTableWidgetItem *__qtablewidgetitem5 = new QTableWidgetItem();
-        tp->setHorizontalHeaderItem(0, __qtablewidgetitem5);
-        QTableWidgetItem *__qtablewidgetitem6 = new QTableWidgetItem();
-        tp->setHorizontalHeaderItem(1, __qtablewidgetitem6);
-        QTableWidgetItem *__qtablewidgetitem7 = new QTableWidgetItem();
-        tp->setHorizontalHeaderItem(2, __qtablewidgetitem7);
-        QTableWidgetItem *__qtablewidgetitem8 = new QTableWidgetItem();
-        tp->setHorizontalHeaderItem(3, __qtablewidgetitem8);
-        QTableWidgetItem *__qtablewidgetitem9 = new QTableWidgetItem();
-        tp->setHorizontalHeaderItem(4, __qtablewidgetitem9);
-        QTableWidgetItem *__qtablewidgetitem10 = new QTableWidgetItem();
-        tp->setHorizontalHeaderItem(5, __qtablewidgetitem10);
+        tp->setHorizontalHeaderItem(5, __qtablewidgetitem5);
         tp->setObjectName("tp");
-        tp->setGeometry(QRect(0, 60, 601, 251));
+        tp->setGeometry(QRect(0, 60, 611, 251));
         tp->setStyleSheet(QString::fromUtf8("QTableWidget {\n"
 "    background-color: #f1f1f1;\n"
 "    alternate-background-color: #f1f1f1;\n"
@@ -1090,16 +876,13 @@ public:
         pdf->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
         pdf->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
 "border:null;"));
-        QIcon icon13;
-        icon13.addFile(QString::fromUtf8(":/icon /pdf.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pdf->setIcon(icon13);
+        QIcon icon12;
+        icon12.addFile(QString::fromUtf8(":/icon /pdf.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pdf->setIcon(icon12);
         pdf->setIconSize(QSize(36, 36));
         projet->setCentralWidget(centralwidget);
 
         retranslateUi(projet);
-
-        stackedWidget->setCurrentIndex(1);
-
 
         QMetaObject::connectSlotsByName(projet);
     } // setupUi
@@ -1140,24 +923,12 @@ public:
 #endif // QT_CONFIG(tooltip)
         menuBtn->setText(QString());
         label_3->setText(QCoreApplication::translate("projet", "Maquette+", nullptr));
-        pushButton_3->setText(QString());
+        voice->setText(QString());
         mail->setText(QString());
         stat->setText(QString());
         recherches->setText(QString());
         recherche->setPlaceholderText(QCoreApplication::translate("projet", "   search....", nullptr));
         tri->setText(QCoreApplication::translate("projet", "trier", nullptr));
-        QTableWidgetItem *___qtablewidgetitem = tableWidget_2->horizontalHeaderItem(0);
-        ___qtablewidgetitem->setText(QCoreApplication::translate("projet", "nom", nullptr));
-        QTableWidgetItem *___qtablewidgetitem1 = tableWidget_2->horizontalHeaderItem(1);
-        ___qtablewidgetitem1->setText(QCoreApplication::translate("projet", "budget", nullptr));
-        QTableWidgetItem *___qtablewidgetitem2 = tableWidget_2->horizontalHeaderItem(2);
-        ___qtablewidgetitem2->setText(QCoreApplication::translate("projet", "date_deb", nullptr));
-        QTableWidgetItem *___qtablewidgetitem3 = tableWidget_2->horizontalHeaderItem(3);
-        ___qtablewidgetitem3->setText(QCoreApplication::translate("projet", "date_fin", nullptr));
-        QTableWidgetItem *___qtablewidgetitem4 = tableWidget_2->horizontalHeaderItem(4);
-        ___qtablewidgetitem4->setText(QCoreApplication::translate("projet", "satue", nullptr));
-        mail_2->setText(QString());
-        label_21->setText(QCoreApplication::translate("projet", "<html><head/><body><p align=\"center\"><span style=\" font-size:16pt; font-weight:700;\">Mail</span></p></body></html>", nullptr));
         label_20->setText(QCoreApplication::translate("projet", "statue", nullptr));
         label_5->setText(QCoreApplication::translate("projet", "date_deb", nullptr));
 #if QT_CONFIG(whatsthis)
@@ -1172,22 +943,22 @@ public:
         up->setWhatsThis(QCoreApplication::translate("projet", "<html><head/><body><p>ADD</p></body></html>", nullptr));
 #endif // QT_CONFIG(whatsthis)
         up->setText(QCoreApplication::translate("projet", "up", nullptr));
-        QTableWidgetItem *___qtablewidgetitem5 = tp->horizontalHeaderItem(0);
-        ___qtablewidgetitem5->setText(QCoreApplication::translate("projet", "id", nullptr));
-        QTableWidgetItem *___qtablewidgetitem6 = tp->horizontalHeaderItem(1);
-        ___qtablewidgetitem6->setText(QCoreApplication::translate("projet", "nom", nullptr));
-        QTableWidgetItem *___qtablewidgetitem7 = tp->horizontalHeaderItem(2);
-        ___qtablewidgetitem7->setText(QCoreApplication::translate("projet", "budget", nullptr));
-        QTableWidgetItem *___qtablewidgetitem8 = tp->horizontalHeaderItem(3);
-        ___qtablewidgetitem8->setText(QCoreApplication::translate("projet", "satue", nullptr));
-        QTableWidgetItem *___qtablewidgetitem9 = tp->horizontalHeaderItem(4);
-        ___qtablewidgetitem9->setText(QCoreApplication::translate("projet", "date_deb", nullptr));
-        QTableWidgetItem *___qtablewidgetitem10 = tp->horizontalHeaderItem(5);
-        ___qtablewidgetitem10->setText(QCoreApplication::translate("projet", "date_fin", nullptr));
+        QTableWidgetItem *___qtablewidgetitem = tp->horizontalHeaderItem(0);
+        ___qtablewidgetitem->setText(QCoreApplication::translate("projet", "id", nullptr));
+        QTableWidgetItem *___qtablewidgetitem1 = tp->horizontalHeaderItem(1);
+        ___qtablewidgetitem1->setText(QCoreApplication::translate("projet", "nom", nullptr));
+        QTableWidgetItem *___qtablewidgetitem2 = tp->horizontalHeaderItem(2);
+        ___qtablewidgetitem2->setText(QCoreApplication::translate("projet", "budget", nullptr));
+        QTableWidgetItem *___qtablewidgetitem3 = tp->horizontalHeaderItem(3);
+        ___qtablewidgetitem3->setText(QCoreApplication::translate("projet", "satue", nullptr));
+        QTableWidgetItem *___qtablewidgetitem4 = tp->horizontalHeaderItem(4);
+        ___qtablewidgetitem4->setText(QCoreApplication::translate("projet", "date_deb", nullptr));
+        QTableWidgetItem *___qtablewidgetitem5 = tp->horizontalHeaderItem(5);
+        ___qtablewidgetitem5->setText(QCoreApplication::translate("projet", "date_fin", nullptr));
 #if QT_CONFIG(whatsthis)
         ref->setWhatsThis(QCoreApplication::translate("projet", "<html><head/><body><p>ADD</p></body></html>", nullptr));
 #endif // QT_CONFIG(whatsthis)
-        ref->setText(QCoreApplication::translate("projet", "ref", nullptr));
+        ref->setText(QCoreApplication::translate("projet", "afficher", nullptr));
 #if QT_CONFIG(whatsthis)
         pdf->setWhatsThis(QCoreApplication::translate("projet", "<html><head/><body><p>ADD</p></body></html>", nullptr));
 #endif // QT_CONFIG(whatsthis)

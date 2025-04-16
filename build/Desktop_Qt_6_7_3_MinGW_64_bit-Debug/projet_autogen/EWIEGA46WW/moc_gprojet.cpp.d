@@ -155,9 +155,14 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtGui/qvalidator.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qwindowdefs_win.h \
-  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QAudioInput \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QAudioDevice \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QAudioSource \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QMediaDevices \
   C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudio.h \
-  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudioinput.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudiodevice.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudioformat.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudiosource.h \
+  C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qmediadevices.h \
   C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtaudio.h \
   C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
   C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
@@ -174,6 +179,10 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtSql/qtsql-config.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qtsqlexports.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/qtsqlglobal.h \
+  C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/QTextToSpeech \
+  C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qtexttospeech.h \
+  C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qtexttospeech_global.h \
+  C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qvoice.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMainWindow \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMessageBox \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QPushButton \

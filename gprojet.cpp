@@ -20,81 +20,224 @@
 #include <QMediaDevices>
 #include <QAudioDevice>
 #include <QAudioSource>
-
+#include <QTimer>
 #include <QDesktopServices>
 #include <QUrlQuery>
+#include <QNetworkReply>
+#include <QSslConfiguration>
+#include <QUrl>
+#include <QNetworkAccessManager>
+#include <QNetworkRequest>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QBuffer>
+
 
 GProjet::GProjet(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::projet)
+    ,audioInput(nullptr)
+    , audioBuffer(nullptr)
 {
     ui->setupUi(this);
 
     connect(ui->tp, &QTableWidget::cellClicked, this, &GProjet::onTableRowSelected);
     connect(ui->tp, &QTableWidget::doubleClicked, this, &GProjet::onRowDoubleClicked);
     connect(ui->up, &QPushButton::clicked, this, &GProjet::on_up_clicked);
-
-    ui->rightmenu->setParent(ui->affichage);
-    ui->rightmenu->setGeometry(200, -20, ui->affichage->width(), ui->affichage->height());
-
-    connect(ui->mail, &QPushButton::clicked, this, &GProjet::showMailPage);
     connect(ui->pdf, &QPushButton::clicked, this, &GProjet::generatepdf);
     connect(ui->tri, &QPushButton::clicked, this, &GProjet::trierParId);
     connect(ui->recherches, &QPushButton::clicked, this, &GProjet::rechercherProjet);
     connect(ui->stat, &QPushButton::clicked, this, &GProjet::afficherStatistiques);
-    connect(ui->mail_2, &QPushButton::clicked, this, &GProjet::envoyerParEmail);
+    connect(ui->voice, &QPushButton::clicked, this, &GProjet::on_voice_clicked);
+    connect(ui->mail, &QPushButton::clicked, this, &GProjet::envoyerParEmail);
+
+    speech = new QTextToSpeech(this);
+
 }
+
+void GProjet::on_voice_clicked()
+{
+    if (!audioInput) {
+        startRecording();
+        QMessageBox::information(this, "Enregistrement", "Parlez maintenant...");
+    } else {
+        stopRecording();
+        processAudioBuffer();
+    }
+}
+
+void GProjet::startRecording()
+{
+    // Configure the audio format
+    QAudioFormat format;
+    format.setSampleRate(16000);
+    format.setChannelCount(1);
+    format.setSampleFormat(QAudioFormat::Int16);
+
+    // Retrieve the default audio input device
+    QAudioDevice inputDevice = QMediaDevices::defaultAudioInput();
+    if (inputDevice.isNull()) {
+        QMessageBox::critical(this, "Erreur", "Aucun périphérique d'entrée audio trouvé");
+        return;
+    }
+
+    // Verify if the format is supported
+    if (!inputDevice.isFormatSupported(format)) {
+        QMessageBox::critical(this, "Erreur", "Format audio non supporté");
+        return;
+    }
+
+    // Create and open the buffer
+    audioBuffer = new QBuffer(this);
+    audioBuffer->open(QIODevice::WriteOnly);
+
+    // Create the audio input object using QAudioSource
+    audioInput = new QAudioSource(inputDevice, format, this);
+    audioInput->start(audioBuffer); // Start recording into the buffer
+}
+
+
+
+
+
+void GProjet::stopRecording()
+{
+    if (audioInput) {
+        audioInput->stop();
+        delete audioInput;
+        audioInput = nullptr;
+    }
+
+    if (audioBuffer) {
+        audioBuffer->close();
+        // Don't delete buffer yet - we need it for processing
+    }
+}
+
+void GProjet::processAudioBuffer()
+{
+    if (!audioBuffer) {
+        QMessageBox::warning(this, "Erreur", "Aucun enregistrement à traiter");
+        return;
+    }
+
+    // Get the audio data
+    QByteArray audioData = audioBuffer->data();
+
+    // Clean up buffer
+    delete audioBuffer;
+    audioBuffer = nullptr;
+
+    // Call recognizeSpeech with the audio data
+    QString recognizedText = recognizeSpeech(audioData);
+
+    if (!recognizedText.isEmpty()) {
+        QStringList parts = recognizedText.split(",");
+
+        if (parts.size() >= 5) {
+            ui->nom->setText(parts[0].trimmed());
+            ui->budget->setText(parts[1].trimmed());
+            ui->statue->setText(parts[2].trimmed());
+
+            // Parse dates
+            QDate dateDebut = QDate::fromString(parts[3].trimmed(), "dd/MM/yyyy");
+            QDate dateFin = QDate::fromString(parts[4].trimmed(), "dd/MM/yyyy");
+
+            if (dateDebut.isValid() && dateFin.isValid()) {
+                ui->date_deb->setDate(dateDebut);
+                ui->date_fin->setDate(dateFin);
+
+                // Confirm vocally that the project was added successfully
+                if (speech) {
+                    speech->say("Projet ajouté avec succès.");
+                }
+
+                // Trigger project addition
+                on_add_clicked();
+            } else {
+                QMessageBox::warning(this, "Erreur", "Format de date invalide. Format attendu : jour/mois/année.");
+            }
+        } else {
+            QMessageBox::warning(this, "Erreur", "Format invalide. Dites : 'Nom, Budget, Statut, Date début, Date fin'");
+        }
+    }
+}
+
+
+QString GProjet::recognizeSpeech(const QByteArray &audioData)
+{
+    QUrl url( "https://speech.googleapis.com/v1/speech:recognize");
+    QNetworkRequest request(url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+
+    // Prepare the JSON payload
+    QJsonObject config {
+        {"encoding", "LINEAR16"},
+        {"sampleRateHertz", 16000},
+        {"languageCode", "fr-FR"}
+    };
+
+    QJsonObject audio {
+        {"content", QString(audioData.toBase64())}  // Encode audio data in Base64
+    };
+
+    QJsonObject payload {
+        {"config", config},
+        {"audio", audio}
+    };
+
+    QNetworkAccessManager manager;
+    QNetworkReply *reply = manager.post(request, QJsonDocument(payload).toJson());
+
+    QEventLoop loop;
+    connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+    loop.exec();
+
+    if (reply->error() == QNetworkReply::NoError) {
+        QByteArray response = reply->readAll();
+        QJsonDocument jsonDoc = QJsonDocument::fromJson(response);
+        return jsonDoc["results"][0]["alternatives"][0]["transcript"].toString();
+    } else {
+        qDebug() << "API Error:" << reply->errorString();
+        return QString();
+    }
+}
+
+
+
 
 GProjet::~GProjet()
 {
     delete ui;
 }
+
+
 void GProjet::envoyerParEmail()
 {
     if (selectedRow == -1) {
-        QMessageBox::warning(this, "Erreur", "Veuillez sélectionner un projet d'abord !");
+        QMessageBox::warning(this, "Erreur", "Aucun projet sélectionné !");
         return;
     }
 
-    // Get project data
+    // Récupérer les données du projet
     QString projectId = ui->tp->item(selectedRow, 0)->text();
     QString projectName = ui->tp->item(selectedRow, 1)->text();
 
-    // First verify if project exists and get its name
-    QSqlQuery projectQuery;
-    projectQuery.prepare("SELECT NOM FROM PROJET WHERE ID = :id");
-    projectQuery.bindValue(":id", projectId);
+    // Récupérer l'email du client depuis la base de données
+    QSqlQuery query;
+    query.prepare("SELECT c.EMAIL FROM CLIENTS c "
+                  "JOIN PROJET p ON c.NOM = p.NOM "
+                  "WHERE p.ID = :id");
+    query.bindValue(":id", projectId);
 
-    if (!projectQuery.exec() || !projectQuery.next()) {
-        QMessageBox::warning(this, "Erreur", "Projet non trouvé !");
+    if (!query.exec() || !query.next()) {
+        QMessageBox::warning(this, "Erreur", "Client non trouvé pour ce projet !");
         return;
     }
 
-    QString clientName = projectQuery.value(0).toString();
+    QString clientEmail = query.value(0).toString();
 
-    // Now search in CLIENTS table (assuming it exists with same structure)
-    QString clientEmail = "";
-    QSqlQuery clientQuery;
-    clientQuery.prepare("SELECT EMAIL FROM CLIENTS WHERE NOM = :nom");
-    clientQuery.bindValue(":nom", clientName);
-
-    if (!clientQuery.exec()) {
-        QMessageBox::warning(this, "Erreur SQL",
-                             "Erreur de recherche client:\n" + clientQuery.lastError().text());
-        return;
-    }
-
-    if (clientQuery.next()) {
-        clientEmail = clientQuery.value(0).toString();
-    } else {
-        QMessageBox::warning(this, "Client non trouvé",
-                             QString("Aucun client trouvé avec le nom: '%1'").arg(clientName));
-        return;
-    }
-
-    // Rest of your email sending code...
-    QString subject = QString("Information du Projet: %1 (ID: %2)").arg(projectName).arg(projectId);
-
+    // Préparer le corps du message
     QString body = QString(
                        "Bonjour,\n\n"
                        "Voici les détails du projet :\n\n"
@@ -106,24 +249,57 @@ void GProjet::envoyerParEmail()
                        "Date de Fin: %6\n\n"
                        "Cordialement,\n"
                        "Votre Application de Gestion de Projets"
-                       ).arg(projectName, projectId,
+                       ).arg(projectName,
+                            projectId,
                             ui->tp->item(selectedRow, 2)->text(), // budget
                             ui->tp->item(selectedRow, 3)->text(), // status
                             ui->tp->item(selectedRow, 4)->text(), // start date
                             ui->tp->item(selectedRow, 5)->text()); // end date
 
-    QUrl mailUrl("mailto:" + clientEmail);
-    QUrlQuery urlQuery;
-    urlQuery.addQueryItem("subject", subject);
-    urlQuery.addQueryItem("body", body);
-    mailUrl.setQuery(urlQuery);
+    // Configure et envoyer l'email via un service API (exemple avec EmailJS)
+    QNetworkAccessManager *manager = new QNetworkAccessManager(this);
+    QUrl url("https://api.emailjs.com/api/v1.0/email/send");
 
-    if (!QDesktopServices::openUrl(mailUrl)) {
-        QMessageBox::critical(this, "Erreur",
-                              "Impossible d'ouvrir le client email.");
-    }
+    QNetworkRequest request(url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+
+    // Préparer les paramètres pour EmailJS ou tout autre service
+    QJsonObject templateParams {
+        {"client_email", clientEmail},
+        {"project_name", projectName},
+        {"project_id", projectId},
+        {"email_body", body}
+    };
+
+    QJsonObject payload {
+        {"service_id", "service_etvaz1h"},       // Remplacez par votre service_id
+        {"template_id", "template_v27hm8c"},    // Remplacez par votre template_id
+        {"user_id", "D7fjAU8HQzZCGCQZo"},       // Remplacez par votre user_id
+        {"template_params", templateParams}
+    };
+
+    // Envoi de la requête
+    QNetworkReply *reply = manager->post(request, QJsonDocument(payload).toJson());
+
+    // Gérer la réponse de manière asynchrone
+    connect(reply, &QNetworkReply::finished, [reply, this]() {
+        if (reply->error() == QNetworkReply::NoError) {
+            QByteArray response = reply->readAll();
+            if (response.contains("OK")) {
+                QMessageBox::information(this, "Succès", "Email envoyé avec succès !");
+            } else {
+                QMessageBox::warning(this, "Avertissement",
+                                     "Réponse inattendue du serveur : " + response);
+            }
+        } else {
+            QMessageBox::critical(this, "Erreur",
+                                  QString("Erreur %1: %2")
+                                      .arg(reply->error())
+                                      .arg(reply->errorString()));
+        }
+        reply->deleteLater();
+    });
 }
-
 
 void GProjet::on_add_clicked()
 {
@@ -226,22 +402,6 @@ void GProjet::on_up_clicked()
     } else {
         QMessageBox::critical(this, "Erreur", "Échec de la mise à jour des données !");
     }
-}
-
-void GProjet::showMailPage()
-{
-    if (QStackedWidget *stackedWidget = ui->rightmenu->findChild<QStackedWidget*>()) {
-        stackedWidget->setCurrentIndex(1);
-        if (ui->rightmenu->isVisible()) {
-            ui->rightmenu->hide();
-        } else {
-            ui->rightmenu->setGeometry(200, -20, ui->rightmenu->width(), this->height());
-            ui->rightmenu->show();
-        }
-    } else {
-        qDebug() << "Stacked widget not found in right menu!";
-    }
-
 }
 
 void GProjet::generatepdf()

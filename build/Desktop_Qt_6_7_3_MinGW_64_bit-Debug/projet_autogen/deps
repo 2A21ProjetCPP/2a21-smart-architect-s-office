@@ -154,9 +154,14 @@ projet_autogen/timestamp: \
 	C:/Qt/6.7.3/mingw_64/include/QtGui/qvalidator.h \
 	C:/Qt/6.7.3/mingw_64/include/QtGui/qwindowdefs.h \
 	C:/Qt/6.7.3/mingw_64/include/QtGui/qwindowdefs_win.h \
-	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QAudioInput \
+	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QAudioDevice \
+	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QAudioSource \
+	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/QMediaDevices \
 	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudio.h \
-	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudioinput.h \
+	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudiodevice.h \
+	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudioformat.h \
+	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qaudiosource.h \
+	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qmediadevices.h \
 	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtaudio.h \
 	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
 	C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
@@ -173,6 +178,10 @@ projet_autogen/timestamp: \
 	C:/Qt/6.7.3/mingw_64/include/QtSql/qtsql-config.h \
 	C:/Qt/6.7.3/mingw_64/include/QtSql/qtsqlexports.h \
 	C:/Qt/6.7.3/mingw_64/include/QtSql/qtsqlglobal.h \
+	C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/QTextToSpeech \
+	C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qtexttospeech.h \
+	C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qtexttospeech_global.h \
+	C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qvoice.h \
 	C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMainWindow \
 	C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMessageBox \
 	C:/Qt/6.7.3/mingw_64/include/QtWidgets/QPushButton \
@@ -432,6 +441,23 @@ projet_autogen/timestamp: \
 	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Sql/Qt6SqlTargets-relwithdebinfo.cmake \
 	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Sql/Qt6SqlTargets.cmake \
 	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Sql/Qt6SqlVersionlessTargets.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechMockPluginAdditionalTargetInfo.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechMockPluginConfig.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechMockPluginTargets-relwithdebinfo.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechMockPluginTargets.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSapiPluginAdditionalTargetInfo.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSapiPluginConfig.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSapiPluginTargets-relwithdebinfo.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSapiPluginTargets.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechAdditionalTargetInfo.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechConfig.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechConfigVersion.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechConfigVersionImpl.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechDependencies.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechPlugins.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechTargets-relwithdebinfo.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechTargets.cmake \
+	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechVersionlessTargets.cmake \
 	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginAdditionalTargetInfo.cmake \
 	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginConfig.cmake \
 	C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginTargets-relwithdebinfo.cmake \
@@ -477,8 +503,10 @@ projet_autogen/timestamp: \
 	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/Compiler/GNU-CXX.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/Compiler/GNU.cmake \
+	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/FindCURL.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/FindPackageHandleStandardArgs.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/FindPackageMessage.cmake \
+	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/FindPkgConfig.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/FindThreads.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/FindVulkan.cmake \
 	C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/GNUInstallDirs.cmake \
