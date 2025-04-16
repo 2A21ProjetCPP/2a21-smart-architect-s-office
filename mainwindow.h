@@ -37,6 +37,8 @@ private slots:
 
     void on_push_Button_add_3_clicked();
 
+    void on_push_Button_add_4_clicked();
+
 private:
     Fournisseurs f;
     Ui::MainWindow *ui;

@@ -12,6 +12,7 @@
 #include <QDesktopServices>
 #include <QUrl>
 #include <QPixmap>
+#include <QTextToSpeech>
 #include "qrcode.h"
 
 using namespace qrcodegen;
@@ -197,7 +198,7 @@ void MainWindow::on_push_Button_add_2_clicked()
     QPainter painter(&pdf);
     int i = 4000;
 
-    painter.drawPixmap(QRect(100,100,2500,2500),QPixmap("C:/"));
+    painter.drawPixmap(QRect(100,100,2500,2500),QPixmap("C:/maquette.png"));
     painter.drawText(900,650,"MAQUETTE PLUS");
     painter.setPen(Qt::red);
     painter.setFont(QFont("Time New Roman", 25));
@@ -283,5 +284,13 @@ void MainWindow::on_push_Button_add_3_clicked()
     }
     im=im.scaled(200,200);
     ui->qr->setPixmap(QPixmap::fromImage(im));
+}
+// text to speech
+void MainWindow::on_push_Button_add_4_clicked()
+{
+    QTextToSpeech *speech = new QTextToSpeech(this);
+    speech->setLocale(QLocale::English);
+    speech->setVoice(speech->availableVoices().first());
+    speech->say("Hello everyone , " + ui->namef->text() + "is required in administration");
 }
 
