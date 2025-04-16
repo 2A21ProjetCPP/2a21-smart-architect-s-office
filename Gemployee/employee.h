@@ -12,16 +12,20 @@
 #include <QFileDialog>
 #include <QtCharts/QChartView>
 #include <QtCharts/QPieSeries>
+#include <opencv2/opencv.hpp>
+#include <QElapsedTimer>
+#include <QCoreApplication>
+#include <QMessageBox>
 
 
 class Employee
 {
 
-    QString id,nom, prenom, email, poste, salaire, mdp, tel;
+    QString id,nom, prenom, email, poste, salaire, mdp, tel, question, reponse;
     QByteArray image;
 
 public:
-    Employee(QString,QString, QString, QString, QString, QString, QString, QString, QByteArray image);
+    Employee(QString,QString, QString, QString, QString, QString, QString, QString, QByteArray image, QString, QString);
 
 
     QString getid(){return id;}
@@ -32,6 +36,8 @@ public:
     QString getSalaire(){return salaire;}
     QString getMdp(){return mdp;}
     QString getTel(){return tel;}
+    QString getQuestion(){return question;}
+    QString getReponse(){return reponse;}
     QByteArray getImage(){return image;}
     void setId(QString n){id=n;}
     void setNom(QString n){nom=n;}
@@ -42,16 +48,23 @@ public:
     void setMdp(QString n){mdp=n;}
     void setTel(QString n){tel=n;}
     void setImage(QByteArray image);
+    void setQuestion(QString question);
+    void setReponse(QString reponse);
 
+    QString matchedEmail;
     bool ajouter();
     QSqlTableModel   * afficher();
     QSqlTableModel   * sort(bool ascending);
     bool supprimer(QString n);
-    bool modifier(QString col, QString x);
+    QSqlTableModel* search(const QString &text);
     void pdf();
     QChartView* createPieChart();
     bool login(QString email, QString password);
     QString role(const QString& email);
+    QString getSecurityQuestion(QString email);
+    QString getSecurityAnswer(QString email);
+    bool faceLogin(QWidget *parent = nullptr);
+    bool resetPassword(QString email, QString newPassword);
 
 };
 

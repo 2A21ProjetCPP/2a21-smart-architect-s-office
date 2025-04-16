@@ -10,7 +10,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets )
 
 set(PROJECT_SOURCES
         main.cpp
@@ -47,7 +47,9 @@ else()
 endif()
 find_package(Qt6 REQUIRED COMPONENTS Sql)
 find_package(Qt6 REQUIRED COMPONENTS Charts)
-target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt6::Charts Qt6::Sql)
+include_directories("C:/opencv/build/include")
+target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt6::Charts Qt6::Sql     optimized "C:/opencv/build/x64/vc16/lib/opencv_world4110.lib" debug     "C:/opencv/build/x64/vc16/lib/opencv_world4110d.lib")
+
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an

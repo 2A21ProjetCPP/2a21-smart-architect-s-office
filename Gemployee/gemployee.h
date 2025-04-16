@@ -6,7 +6,6 @@
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QSqlQuery>
-#include <QFileDialog>
 #include <QPixmap>
 #include <QBuffer>
 #include <QDebug>
@@ -45,6 +44,10 @@ private slots:
 
 
     void on_pushButton_2_clicked();
+
+    void on_forgot_clicked();
+
+    void on_pushButton_3_clicked();
 
 private:
     Ui::Gemployee *ui;

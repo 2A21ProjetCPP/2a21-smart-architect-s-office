@@ -23,5 +23,8 @@
         <file>Assets/lock.png</file>
         <file>Assets/user.png</file>
         <file>Assets/bg-yellow.png</file>
+        <file>Assets/cin.png</file>
+        <file>Assets/tel.png</file>
+        <file>Assets/faceId.png</file>
     </qresource>
 </RCC>

@@ -4,7 +4,7 @@
 
 
 
-Employee::Employee(QString id, QString nom, QString prenom, QString email, QString poste, QString salaire, QString mdp, QString tel, QByteArray image) {
+Employee::Employee(QString id, QString nom, QString prenom, QString email, QString poste, QString salaire, QString mdp, QString tel, QByteArray image, QString question, QString reponse) {
     this->id = id;
     this->nom = nom;
     this->prenom = prenom;
@@ -14,13 +14,15 @@ Employee::Employee(QString id, QString nom, QString prenom, QString email, QStri
     this->mdp = mdp;
     this->tel = tel;
     this->image = image;
+    this->question = question;
+    this->reponse = reponse;
 }
 
 bool Employee::ajouter() {
     QSqlQuery query;
 
-    query.prepare("INSERT INTO employee (id, nom, prenom, email, poste, salaire, mdp, tel, image) "
-                  "VALUES (:id, :nom, :prenom, :email, :poste, :salaire, :mdp, :tel, :image)");
+    query.prepare("INSERT INTO employee (id, nom, prenom, email, poste, salaire, mdp, tel, image, question, reponse) "
+                  "VALUES (:id, :nom, :prenom, :email, :poste, :salaire, :mdp, :tel, :image, :question, :reponse)");
 
     query.bindValue(":id", id);
     query.bindValue(":nom", nom);
@@ -30,6 +32,8 @@ bool Employee::ajouter() {
     query.bindValue(":salaire", salaire);
     query.bindValue(":mdp", mdp);
     query.bindValue(":tel", tel);
+    query.bindValue(":question", question);
+    query.bindValue(":reponse", reponse);
     query.bindValue(":image", image);
 
     return query.exec();
@@ -42,6 +46,17 @@ QSqlTableModel* Employee::afficher() {
     model->setEditStrategy(QSqlTableModel::OnFieldChange);
     model->select();
 
+
+    return model;
+}
+
+QSqlTableModel* Employee::search(const QString &text) {
+    QSqlTableModel* model = new QSqlTableModel();
+    model->setTable("EMPLOYEE");
+
+    QString filter = QString("id LIKE '%1%'").arg(text + "%");
+    model->setFilter(filter);
+    model->select();
 
     return model;
 }
@@ -68,6 +83,43 @@ bool Employee::supprimer(QString id) {
     return true;
 }
 
+
+QChartView* Employee::createPieChart() {
+    QSqlQuery query;
+    query.prepare("SELECT salaire, COUNT(*) FROM employee GROUP BY salaire");
+    if (!query.exec()) {
+        qWarning() << "Failed to execute query:" << query.lastError().text();
+        return nullptr;
+    }
+
+    QPieSeries *series = new QPieSeries();
+
+    while (query.next()) {
+        QString salaire = query.value(0).toString().trimmed();
+        int count = query.value(1).toInt();
+
+        QString label = salaire + " DT";
+        series->append(label, count);
+    }
+
+    for (QPieSlice *slice : series->slices()) {
+        slice->setLabelVisible(true);
+        slice->setLabel(QString("%1 (%2%)")
+                            .arg(slice->label())
+                            .arg(slice->percentage() * 100, 0, 'f', 1));
+    }
+
+    QChart *chart = new QChart();
+    chart->addSeries(series);
+    chart->setTitle("Distribution des employés par salaire");
+    chart->legend()->setVisible(true);
+    chart->legend()->setAlignment(Qt::AlignBottom);
+
+    QChartView *chartView = new QChartView(chart);
+    chartView->setRenderHint(QPainter::Antialiasing);
+
+    return chartView;
+}
 
 
 void Employee::pdf(){
@@ -159,43 +211,6 @@ bool Employee::login(QString email, QString password) {
 }
 
 
-QChartView* Employee::createPieChart() {
-    QSqlQuery query;
-    query.prepare("SELECT salaire, COUNT(*) FROM employee GROUP BY salaire");
-    if (!query.exec()) {
-        qWarning() << "Failed to execute query:" << query.lastError().text();
-        return nullptr;
-    }
-
-    QPieSeries *series = new QPieSeries();
-
-    while (query.next()) {
-        QString salaire = query.value(0).toString().trimmed();
-        int count = query.value(1).toInt();
-
-        QString label = salaire + " DT";
-        series->append(label, count);
-    }
-
-    for (QPieSlice *slice : series->slices()) {
-        slice->setLabelVisible(true);
-        slice->setLabel(QString("%1 (%2%)")
-                            .arg(slice->label())
-                            .arg(slice->percentage() * 100, 0, 'f', 1));
-    }
-
-    QChart *chart = new QChart();
-    chart->addSeries(series);
-    chart->setTitle("Distribution des employés par salaire");
-    chart->legend()->setVisible(true);
-    chart->legend()->setAlignment(Qt::AlignBottom);
-
-    QChartView *chartView = new QChartView(chart);
-    chartView->setRenderHint(QPainter::Antialiasing);
-
-    return chartView;
-}
-
 
 QString Employee::role(const QString& email) {
     QSqlQuery query;
@@ -206,6 +221,121 @@ QString Employee::role(const QString& email) {
         return query.value(0).toString();
     }
     return QString();
+}
+
+QString Employee::getSecurityQuestion(QString email) {
+    QSqlQuery query;
+    query.prepare("SELECT question FROM employee WHERE email = :email");
+    query.bindValue(":email", email);
+    if (query.exec() && query.next()) {
+        return query.value(0).toString();
+    }
+    return "";
+}
+
+QString Employee::getSecurityAnswer(QString email) {
+    QSqlQuery query;
+    query.prepare("SELECT reponse FROM employee WHERE email = :email");
+    query.bindValue(":email", email);
+    if (query.exec() && query.next()) {
+        return query.value(0).toString();
+    }
+    return "";
+}
+
+
+
+bool Employee::resetPassword(QString email, QString newPassword) {
+    QSqlQuery update;
+    update.prepare("UPDATE employee SET mdp = :mdp WHERE email = :email");
+    update.bindValue(":mdp", newPassword);
+    update.bindValue(":email", email);
+    return update.exec();
+}
+
+bool Employee::faceLogin(QWidget *parent) {
+    QSqlQuery query("SELECT email, image FROM employee");
+    QMap<QString, cv::Mat> faceMap;
+
+    cv::CascadeClassifier faceCascade;
+    if (!faceCascade.load("C:/Users/rabii/Documents/Gemployee/haarcascade_frontalface_default.xml")) {
+        QMessageBox::critical(parent, "Error", "Failed to load Haar Cascade.");
+        return false;
+    }
+
+    while (query.next()) {
+        QString email = query.value(0).toString();
+        QByteArray imgData = query.value(1).toByteArray();
+        if (imgData.isEmpty()) continue;
+
+        std::vector<uchar> data(imgData.begin(), imgData.end());
+        cv::Mat img = cv::imdecode(data, cv::IMREAD_GRAYSCALE);
+        if (img.empty()) continue;
+
+        std::vector<cv::Rect> faces;
+        faceCascade.detectMultiScale(img, faces);
+        if (faces.empty()) continue;
+
+        try {
+            cv::Mat cropped = img(faces[0]);
+            cv::resize(cropped, cropped, cv::Size(100, 100));
+            faceMap[email] = cropped;
+        } catch (...) {
+            continue;
+        }
+    }
+
+    if (faceMap.isEmpty()) {
+        QMessageBox::warning(parent, "Error", "No valid faces in database.");
+        return false;
+    }
+
+    cv::VideoCapture cap(0);
+    if (!cap.isOpened()) {
+        QMessageBox::warning(parent, "Error", "Cannot access webcam.");
+        return false;
+    }
+
+    QMessageBox::information(parent, "Face Login", "Look at the camera...");
+
+    QElapsedTimer timer;
+    timer.start();
+
+    while (timer.elapsed() < 8000) {
+        cv::Mat frame;
+        cap >> frame;
+        if (frame.empty()) continue;
+
+        cv::Mat gray;
+        cv::cvtColor(frame, gray, cv::COLOR_BGR2GRAY);
+        std::vector<cv::Rect> liveFaces;
+        faceCascade.detectMultiScale(gray, liveFaces);
+
+        for (const auto& rect : liveFaces) {
+            cv::Mat liveFace;
+            try {
+                liveFace = gray(rect);
+                cv::resize(liveFace, liveFace, cv::Size(100, 100));
+            } catch (...) {
+                continue;
+            }
+
+            for (auto it = faceMap.begin(); it != faceMap.end(); ++it) {
+                double score = cv::norm(liveFace, it.value(), cv::NORM_L2);
+                if (score < 3000.0) {
+                    matchedEmail = it.key();
+                    cap.release();
+                    return true;
+                }
+            }
+        }
+
+        QCoreApplication::processEvents();
+    }
+
+    cap.release();
+    QMessageBox::warning(parent, "Failed", "Face not recognized.");
+    return false;
 }
 
 
