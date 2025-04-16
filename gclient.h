@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "clients.h"
+#include "smssender.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -25,20 +26,19 @@ private slots:
 
     void on_tabc_activated(const QModelIndex &index);
 
-    void on_pushButton_TRI1_clicked();
-
-    void on_pushButton_TRI1_3_clicked();
-
-    void on_pushButton_TRI1_4_clicked();
-
     void on_lineEdit_6_textChanged(const QString &arg1);
 
     void on_pushButton_10_clicked();
 
-    void on_pushButton_TRI1_5_clicked();
+    void on_STAT_clicked();
+
+    void on_comboBox_currentIndexChanged(int index);
+
+    void on_pushButton_TRI1_2_clicked();
 
 private:
     Ui::MainWindow *ui;
     Clients c;
+    SmsSender sender;
 };
 #endif // GCLIENT_H

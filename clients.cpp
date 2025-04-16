@@ -106,3 +106,17 @@ QSqlQueryModel* Clients::trieLast() {
     model->setHeaderData(5, Qt::Horizontal, QObject::tr("Téléphone"));
     return model;
 }
+
+
+QSqlQueryModel* Clients::avoir() {
+    QSqlQueryModel* model = new QSqlQueryModel();
+    model->setQuery(R"(
+SELECT clients.nom AS nomclient, projet.nom AS nomprojet
+    FROM avoir
+    JOIN clients ON avoir.idclient = clients.id
+    JOIN projet ON avoir.idprojet = projet.id
+)");
+    model->setHeaderData(0, Qt::Horizontal, QObject::tr("Nom client"));
+    model->setHeaderData(1, Qt::Horizontal, QObject::tr("Nom Projet"));
+    return model;
+}

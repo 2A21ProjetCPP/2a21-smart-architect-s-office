@@ -1,4 +1,4 @@
-QT       += core gui sql charts
+QT       += core gui sql charts network
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -24,7 +24,8 @@ SOURCES += \
 HEADERS += \
     clients.h \
     connection.h \
-    gclient.h
+    gclient.h \
+    smssender.h
 
 FORMS += \
     gclient.ui

@@ -44,6 +44,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     // affichage
+    ui->tableView->setModel(c.avoir());
     ui->tabc->setModel(c.afficher());
     // contrôle des entrées
     ui->numeroc->setValidator(new QIntValidator(0, 999999, this));
@@ -161,6 +162,7 @@ void MainWindow::on_pushbutton_delete_clicked()
         ui->datec->clear();
         ui->numeroc->clear();
         ui->tabc->setModel(c.afficher());
+        ui->tableView->setModel(c.avoir());
     } else {
         QMessageBox::critical(nullptr, QObject::tr("not ok"),
                               QObject::tr("Suppression non effectuée"), QMessageBox::Cancel);
@@ -184,21 +186,20 @@ void MainWindow::on_tabc_activated(const QModelIndex &index)
         }
     }
 }
-// trie first
-void MainWindow::on_pushButton_TRI1_clicked()
+// trie
+void MainWindow::on_comboBox_currentIndexChanged(int index)
 {
-    ui->tabc->setModel(c.trieFirst());
+    if(index==0){
+        ui->tabc->setModel(c.trieFirst());
+    }
+    if(index==1){
+        ui->tabc->setModel(c.trieLast());
+    }
+    if(index==2){
+        ui->tabc->setModel(c.trieId());
+    }
 }
-// trie last
-void MainWindow::on_pushButton_TRI1_3_clicked()
-{
-    ui->tabc->setModel(c.trieLast());
-}
-// trie id
-void MainWindow::on_pushButton_TRI1_4_clicked()
-{
-    ui->tabc->setModel(c.trieId());
-}
+
 // chercher
 void MainWindow::on_lineEdit_6_textChanged(const QString &arg1)
 {
@@ -229,7 +230,7 @@ void MainWindow::on_pushButton_10_clicked()
     int i = 4000;
 
     painter.drawPixmap(QRect(100,100,2500,2500),QPixmap("C:/475929277_2284833118583698_1408526722633566348_n.png"));
-    painter.drawText(900,650,"MAQUETTE PLUS");
+    painter.drawText(800,2250,"MAQUETTE PLUS");
     painter.setPen(Qt::red);
     painter.setFont(QFont("Time New Roman", 25));
     painter.drawText(3000,1400,"Clients list");
@@ -276,7 +277,7 @@ void MainWindow::on_pushButton_10_clicked()
 
 }
 // stats
-void MainWindow::on_pushButton_TRI1_5_clicked()
+void MainWindow::on_STAT_clicked()
 {
     // Étape 1 : Récupérer les données de DATE_CONTRAT depuis la base
     QSqlQueryModel *model = new QSqlQueryModel();
@@ -342,3 +343,20 @@ void MainWindow::on_pushButton_TRI1_5_clicked()
     chartView->resize(1000, 500);
     chartView->show();
 }
+// notification sms
+void MainWindow::on_pushButton_TRI1_2_clicked()
+{
+
+    QSqlQuery qry;
+    qry.prepare("SELECT DATE_CONTRAT FROM clients WHERE id = :id");
+    qry.bindValue(":id", id);
+
+    if (qry.exec()) {
+        while (qry.next()) {
+            QString date =qry.value(0).toString();
+            QString msg = "Good morning this is a reminder of your appointement of "+ date;
+            sender.sendSms("+21697967146",msg );
+        }
+    }
+}
+

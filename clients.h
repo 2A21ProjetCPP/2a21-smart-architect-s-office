@@ -27,6 +27,7 @@ public:
     bool modifier(int, QString, QString, QString, int, QString);
     bool supprimer(int);
     QSqlQueryModel* afficher();
+    QSqlQueryModel* avoir();
 
     // Sorting Methods
     QSqlQueryModel* trieId();
