@@ -256,8 +256,8 @@ void Gemployee::on_login_clicked()
     if (em.login(email, password)) {
         QString role = em.role(email);
         if (role == "admin" || role == "hr") {
-            Gemployee *newWindow = new Gemployee();
-            newWindow->show();
+            ui->stackedWidget->setCurrentIndex(0);
+            showUi(true);
         } else {
             ui->stackedWidget->setCurrentIndex(0);
             showUi(false);
