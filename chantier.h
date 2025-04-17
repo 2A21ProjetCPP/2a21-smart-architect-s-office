@@ -8,13 +8,21 @@
 #include <QString>
 #include <QtSql>
 #include <QStyledItemDelegate>
-#include <QPainter>
 #include <QtCharts/QChartView>
 #include <QtCharts/QPieSeries>
 #include <QtCharts/QChart>
 #include <qboxlayout.h>
 #include <QGraphicsLayout>
 #include <QMessageBox>
+#include <QPdfWriter>
+#include <QPainter>
+#include <QPrinter>
+#include <QTextDocument>
+#include <QFile>
+#include <QStandardItemModel>
+#include <QTextTable>
+#include <QLabel>
+#include <QFileDialog>
 
 class Chantier : public QObject
 {
@@ -90,6 +98,7 @@ public slots:
     void deleteRow(int id);
     void update(int id, const QString &name, const QString &localisation, const QString &description, const QString &priority, const QByteArray &blueprintData);
     void sortByPriority(Qt::SortOrder order);
+    void generatePdf();
 
     void createTask(int employeeId, int chantierId, const QString &taskName, const QString &status);
     void displayTasks();

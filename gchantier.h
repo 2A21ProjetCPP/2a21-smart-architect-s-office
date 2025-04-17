@@ -7,13 +7,13 @@
 #include <QSqlTableModel>
 #include <QSqlQueryModel>
 #include <QMessageBox>
-#include <QFile>
-#include <QStandardItemModel>
-#include <QPdfWriter>
-#include <QPainter>
-#include <QPrinter>
-#include <QTextDocument>
-#include <QTextTable>
+#include <QProcess>
+#include <Qt3DCore/QEntity>
+#include <Qt3DRender/QCamera>
+#include <Qt3DRender/QPointLight>
+#include <Qt3DRender/QMesh>
+#include <Qt3DExtras/QPhongMaterial>
+#include <Qt3DExtras/Qt3DWindow>
 #include "connexion.h"
 #include "chantier.h"
 
@@ -41,10 +41,10 @@ private slots:
     void on_AddTask_clicked();
     void on_ConfirmTask_clicked();
     void on_todoTable_doubleClicked(const QModelIndex &index);
-
+    void on_addPromptImage_clicked();
     void on_pushButton_10_clicked();
-
     void on_pushButton_11_clicked();
+    void on_GenerateButton_clicked();
 
 private:
     Ui::Gchantier *ui;
@@ -60,6 +60,11 @@ private:
     int selectedChantierId;
     bool isTaskUpdateMode;
     int taskUpdateId;
+    QString promptImagePath;
+    Qt3DExtras::Qt3DWindow *view;
+    QWidget *container;
+    Qt3DCore::QEntity *rootEntity;
+    Qt3DRender::QMesh *mesh;
 };
 
 #endif // GCHANTIER_H

@@ -7,6 +7,7 @@
 *****************************************************************************/
 
 #include "../../../../chantier.h"
+#include <QtGui/qtextcursor.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -53,6 +54,7 @@ constexpr auto qt_meta_stringdata_CLASSChantierENDCLASS = QtMocHelpers::stringDa
     "sortByPriority",
     "Qt::SortOrder",
     "order",
+    "generatePdf",
     "createTask",
     "employeeId",
     "chantierId",
@@ -74,7 +76,7 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSChantierENDCLASS[] = {
       12,       // revision
        0,       // classname
        0,    0, // classinfo
-      10,   14, // methods
+      11,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -82,16 +84,17 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSChantierENDCLASS[] = {
        0,       // signalCount
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    6,   74,    2, 0x0a,    1 /* Public */,
-       9,    0,   87,    2, 0x0a,    8 /* Public */,
-      10,    1,   88,    2, 0x0a,    9 /* Public */,
-      12,    1,   91,    2, 0x0a,   11 /* Public */,
-      14,    6,   94,    2, 0x0a,   13 /* Public */,
-      15,    1,  107,    2, 0x0a,   20 /* Public */,
-      18,    4,  110,    2, 0x0a,   22 /* Public */,
-      23,    0,  119,    2, 0x0a,   27 /* Public */,
-      24,    2,  120,    2, 0x0a,   28 /* Public */,
-      25,    4,  125,    2, 0x0a,   31 /* Public */,
+       1,    6,   80,    2, 0x0a,    1 /* Public */,
+       9,    0,   93,    2, 0x0a,    8 /* Public */,
+      10,    1,   94,    2, 0x0a,    9 /* Public */,
+      12,    1,   97,    2, 0x0a,   11 /* Public */,
+      14,    6,  100,    2, 0x0a,   13 /* Public */,
+      15,    1,  113,    2, 0x0a,   20 /* Public */,
+      18,    0,  116,    2, 0x0a,   22 /* Public */,
+      19,    4,  117,    2, 0x0a,   23 /* Public */,
+      24,    0,  126,    2, 0x0a,   28 /* Public */,
+      25,    2,  127,    2, 0x0a,   29 /* Public */,
+      26,    4,  132,    2, 0x0a,   32 /* Public */,
 
  // slots: parameters
     QMetaType::Void, QMetaType::QString, QMetaType::QString, QMetaType::QString, QMetaType::QString, QMetaType::QByteArray, QMetaType::Int,    3,    4,    5,    6,    7,    8,
@@ -100,10 +103,11 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSChantierENDCLASS[] = {
     QMetaType::Void, QMetaType::Int,   13,
     QMetaType::Void, QMetaType::Int, QMetaType::QString, QMetaType::QString, QMetaType::QString, QMetaType::QString, QMetaType::QByteArray,   13,    3,    4,    5,    6,    7,
     QMetaType::Void, 0x80000000 | 16,   17,
-    QMetaType::Void, QMetaType::Int, QMetaType::Int, QMetaType::QString, QMetaType::QString,   19,   20,   21,   22,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int, QMetaType::Int,   19,   20,
-    QMetaType::Void, 0x80000000 | 26, QMetaType::Int, QMetaType::QString, QMetaType::QString,   19,   20,   21,   22,
+    QMetaType::Void, QMetaType::Int, QMetaType::Int, QMetaType::QString, QMetaType::QString,   20,   21,   22,   23,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::Int, QMetaType::Int,   20,   21,
+    QMetaType::Void, 0x80000000 | 27, QMetaType::Int, QMetaType::QString, QMetaType::QString,   20,   21,   22,   23,
 
        0        // eod
 };
@@ -144,6 +148,8 @@ Q_CONSTINIT const QMetaObject Chantier::staticMetaObject = { {
         // method 'sortByPriority'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<Qt::SortOrder, std::false_type>,
+        // method 'generatePdf'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'createTask'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
@@ -178,10 +184,11 @@ void Chantier::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, vo
         case 3: _t->deleteRow((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 4: _t->update((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[5])),(*reinterpret_cast< std::add_pointer_t<QByteArray>>(_a[6]))); break;
         case 5: _t->sortByPriority((*reinterpret_cast< std::add_pointer_t<Qt::SortOrder>>(_a[1]))); break;
-        case 6: _t->createTask((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4]))); break;
-        case 7: _t->displayTasks(); break;
-        case 8: _t->deleteTask((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
-        case 9: _t->updateTask((*reinterpret_cast< std::add_pointer_t<int&>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4]))); break;
+        case 6: _t->generatePdf(); break;
+        case 7: _t->createTask((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4]))); break;
+        case 8: _t->displayTasks(); break;
+        case 9: _t->deleteTask((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
+        case 10: _t->updateTask((*reinterpret_cast< std::add_pointer_t<int&>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[4]))); break;
         default: ;
         }
     }
@@ -206,13 +213,13 @@ int Chantier::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 10)
+        if (_id < 11)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 10;
+        _id -= 11;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 10)
+        if (_id < 11)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 10;
+        _id -= 11;
     }
     return _id;
 }

@@ -6,8 +6,42 @@ Gchantier::Gchantier(QWidget *parent)
 {
     ui->setupUi(this);
 
+    view = new Qt3DExtras::Qt3DWindow();
+    container = QWidget::createWindowContainer(view, ui->modelWidget);
+    container->setMinimumSize(ui->modelWidget->size());
+    QVBoxLayout *layout = new QVBoxLayout(ui->modelWidget);
+    ui->modelWidget->setLayout(layout);
+    layout->addWidget(container);
+
+    rootEntity = new Qt3DCore::QEntity();
+
+    Qt3DRender::QCamera *camera = view->camera();
+    camera->lens()->setPerspectiveProjection(45.0f, 16.0f/9.0f, 0.1f, 1000.0f);
+    camera->setPosition(QVector3D(0, 0, 40.0f));
+    camera->setViewCenter(QVector3D(0, 0, 0));
+
+    Qt3DCore::QEntity *lightEntity = new Qt3DCore::QEntity(rootEntity);
+    Qt3DRender::QPointLight *light = new Qt3DRender::QPointLight(lightEntity);
+    light->setColor(Qt::white);
+    light->setIntensity(1.0f);
+    Qt3DCore::QTransform *lightTransform = new Qt3DCore::QTransform(lightEntity);
+    lightTransform->setTranslation(QVector3D(0, 0, 40.0f));
+    lightEntity->addComponent(light);
+    lightEntity->addComponent(lightTransform);
+
+    mesh = new Qt3DRender::QMesh();
+    Qt3DCore::QEntity *meshEntity = new Qt3DCore::QEntity(rootEntity);
+    meshEntity->addComponent(mesh);
+    Qt3DExtras::QPhongMaterial *material = new Qt3DExtras::QPhongMaterial(meshEntity);
+    material->setDiffuse(Qt::white);
+    meshEntity->addComponent(material);
+
+    view->setRootEntity(rootEntity);
+
     connection = new Connection();
     connection->createconnect();
+
+
 
     model = new QSqlTableModel(this);
     model->setTable("PROJETARCHI.CHANTIERS");
@@ -62,6 +96,8 @@ Gchantier::Gchantier(QWidget *parent)
     connect(ui->AddTask, &QPushButton::clicked, this, &Gchantier::on_AddTask_clicked);
     connect(ui->ConfirmTask, &QPushButton::clicked, this, &Gchantier::on_ConfirmTask_clicked);
     connect(ui->todoTable, &QTableView::doubleClicked, this, &Gchantier::on_todoTable_doubleClicked);
+    connect(ui->GenerateButton, &QPushButton::clicked, this, &Gchantier::on_GenerateButton_clicked);
+
 }
 
 Gchantier::~Gchantier()
@@ -259,109 +295,7 @@ void Gchantier::on_sortButton_clicked()
 
 void Gchantier::on_pdfButton_clicked()
 {
-    QString filename = QFileDialog::getSaveFileName(this, tr("save pdf"), QDir::homePath(), tr("pdf files (*.pdf)"));
-    if (filename.isEmpty()) {
-        return;
-    }
-
-    if (!filename.endsWith(".pdf", Qt::CaseInsensitive)) {
-        filename += ".pdf";
-    }
-
-    QTextDocument *doc = new QTextDocument;
-    doc->setDocumentMargin(10);
-
-    QTextCharFormat boldFormat;
-    boldFormat.setFontWeight(QFont::Bold);
-
-    QTextCharFormat textFormat;
-    textFormat.setFontPointSize(10);
-
-    QTextCharFormat alternateCellFormat = textFormat;
-    alternateCellFormat.setBackground(QBrush(QColor("#f0f0f0")));
-
-    QTextCursor cursor(doc);
-    cursor.movePosition(QTextCursor::Start);
-
-    QTextTableFormat tableFormat;
-    tableFormat.setBorder(0);
-    tableFormat.setCellPadding(5);
-    tableFormat.setCellSpacing(0);
-    tableFormat.setAlignment(Qt::AlignCenter);
-
-    int rowCount = displayModel->rowCount();
-    QTextTable *table = cursor.insertTable(rowCount + 1, 7, tableFormat);
-
-    QTextTableCellFormat rowBorderFormat;
-    rowBorderFormat.setBottomBorder(0.5);
-    rowBorderFormat.setBottomBorderStyle(QTextFrameFormat::BorderStyle_Solid);
-    rowBorderFormat.setBottomBorderBrush(QBrush(QColor("#d3d3d3")));
-
-    QStringList headers = {"ID", "Name", "Location", "Description", "Priority", "Blueprint", "Project ID"};
-    for (int col = 0; col < 7; ++col) {
-        QTextTableCell headerCell = table->cellAt(0, col);
-        headerCell.setFormat(rowBorderFormat);
-
-        QTextCursor headerCellCursor = headerCell.firstCursorPosition();
-        headerCellCursor.insertText(headers[col], boldFormat);
-    }
-
-    for (int row = 0; row < rowCount; ++row) {
-        QTextCharFormat cellFormat = (row % 2 == 0) ? textFormat : alternateCellFormat;
-
-        for (int col = 0; col < 5; ++col) {
-            QTextTableCell cell = table->cellAt(row + 1, col);
-            QTextTableCellFormat mergedFormat = rowBorderFormat;
-            mergedFormat.setBackground(cellFormat.background());
-            cell.setFormat(mergedFormat);
-
-            QTextCursor cellCursor = cell.firstCursorPosition();
-            QString text = displayModel->data(displayModel->index(row, col)).toString();
-            cellCursor.insertText(text);
-        }
-
-        QTextTableCell blueprintCell = table->cellAt(row + 1, 5);
-        QTextTableCellFormat blueprintFormat = rowBorderFormat;
-        blueprintFormat.setBackground(cellFormat.background());
-        blueprintCell.setFormat(blueprintFormat);
-
-        QTextCursor blueprintCursor = blueprintCell.firstCursorPosition();
-        QByteArray blueprintData = displayModel->data(displayModel->index(row, 5)).toByteArray();
-        if (!blueprintData.isEmpty()) {
-            QPixmap pixmap;
-            if (pixmap.loadFromData(blueprintData)) {
-                QPixmap scaledPixmap = pixmap.scaled(100, 100, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-                blueprintCursor.insertImage(scaledPixmap.toImage());
-            } else {
-                blueprintCursor.insertText("invalid image");
-            }
-        } else {
-            blueprintCursor.insertText("no image");
-        }
-
-        QTextTableCell projectIdCell = table->cellAt(row + 1, 6);
-        QTextTableCellFormat projectIdFormat = rowBorderFormat;
-        projectIdFormat.setBackground(cellFormat.background());
-        projectIdCell.setFormat(projectIdFormat);
-
-        QTextCursor projectIdCursor = projectIdCell.firstCursorPosition();
-        QString projectId = displayModel->data(displayModel->index(row, 6)).toString();
-        projectIdCursor.insertText(projectId);
-    }
-
-    cursor.movePosition(QTextCursor::End);
-    cursor.insertBlock();
-
-    QPrinter printer(QPrinter::HighResolution);
-    printer.setOutputFormat(QPrinter::PdfFormat);
-    printer.setOutputFileName(filename);
-    printer.setPageMargins(QMarginsF(10, 10, 10, 10), QPageLayout::Millimeter);
-
-    doc->print(&printer);
-
-    delete doc;
-
-    QMessageBox::information(this, tr("pdf export"), tr("construction sites exported to pdf successfully!"));
+    chantier->generatePdf();
 }
 
 void Gchantier::on_AddTask_clicked()
@@ -379,7 +313,7 @@ void Gchantier::on_ConfirmTask_clicked()
         ui->leChantierID->text().isEmpty() ||
         ui->leTask->text().isEmpty())
     {
-        QMessageBox::warning(this, tr("Input Error"), tr("Please fill all required fields."));
+        QMessageBox::warning(this, tr("input Error"), tr("please fill all required fields."));
         return;
     }
 
@@ -432,3 +366,77 @@ void Gchantier::on_pushButton_11_clicked()
     ui->stackedWidget->setCurrentIndex(1);
 }
 
+void Gchantier::on_addPromptImage_clicked()
+{
+    QString fileName = QFileDialog::getOpenFileName(this, tr("Select Image"), QDir::homePath(), tr("Images (*.png *.jpg *.jpeg *.bmp)"));
+    if (!fileName.isEmpty()) {
+        QImage image(fileName);
+        if (image.isNull()) {
+            QMessageBox::warning(this, tr("error"), tr("invalid image file selected."));
+            return;
+        }
+
+        const int maxSize = 512;
+        if (image.width() > maxSize || image.height() > maxSize) {
+            image = image.scaled(maxSize, maxSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            QString resizedPath = QCoreApplication::applicationDirPath() + "/resized_prompt.png";
+            if (!image.save(resizedPath, "PNG")) {
+                QMessageBox::warning(this, tr("error"), tr("failed to save resized image."));
+                return;
+            }
+            promptImagePath = resizedPath;
+            QMessageBox::information(this, tr("info"), tr("image resized to %1x%1 to optimize performance.").arg(maxSize));
+        } else {
+            promptImagePath = fileName;
+        }
+
+        QPixmap pixmap = QPixmap::fromImage(image);
+        ui->promptImage->setPixmap(pixmap.scaled(ui->promptImage->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    }
+}
+
+void Gchantier::on_GenerateButton_clicked()
+{
+    if (promptImagePath.isEmpty()) {
+        QMessageBox::warning(this, tr("Error"), tr("No image selected."));
+        return;
+    }
+
+    QFileInfo fileInfo(promptImagePath);
+    if (fileInfo.size() > 10 * 1024 * 1024) {
+        QMessageBox::warning(this, tr("warning"), tr("large image file may cause memory issues."));
+        return;
+    }
+
+    ui->GenerateButton->setEnabled(false);
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+
+    QString pythonScript = QCoreApplication::applicationDirPath() + "/generate_model.py";
+    QString outputPath = QCoreApplication::applicationDirPath() + "/output.obj";
+
+    QProcess *process = new QProcess(this);
+    QStringList arguments;
+    arguments << pythonScript << promptImagePath << outputPath;
+
+    connect(process, &QProcess::finished, this, [this, process, outputPath](int exitCode, QProcess::ExitStatus exitStatus) {
+        if (exitStatus == QProcess::NormalExit && exitCode == 0) {
+            mesh->setSource(QUrl());
+            mesh->setSource(QUrl::fromLocalFile(outputPath));
+        } else {
+            QString error = process->readAllStandardError();
+            QMessageBox::warning(this, tr("error"), tr("failed to generate 3D model: %1").arg(error));
+        }
+        ui->GenerateButton->setEnabled(true);
+        QApplication::restoreOverrideCursor();
+        process->deleteLater();
+    });
+
+    connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
+        QMessageBox::warning(this, tr("error"), tr("process error: %1").arg(process->errorString()));
+        ui->GenerateButton->setEnabled(true);
+        QApplication::restoreOverrideCursor();
+        process->deleteLater();
+    });
+
+    process->start("python", arguments);
+}

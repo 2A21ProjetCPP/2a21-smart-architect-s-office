@@ -1,0 +1,4 @@
+# ninja log v5
+0	10463	1744850455785867301	/home/khalil/Hunyuan3D-2/hy3dgen/texgen/custom_rasterizer/build/temp.linux-x86_64-cpython-313/lib/custom_rasterizer_kernel/rasterizer.o	33deb18abd2e214a
+0	10820	1744850456142858245	/home/khalil/Hunyuan3D-2/hy3dgen/texgen/custom_rasterizer/build/temp.linux-x86_64-cpython-313/lib/custom_rasterizer_kernel/grid_neighbor.o	cda982ed200f9409
+0	23758	1744850469078530092	/home/khalil/Hunyuan3D-2/hy3dgen/texgen/custom_rasterizer/build/temp.linux-x86_64-cpython-313/lib/custom_rasterizer_kernel/rasterizer_gpu.o	6b418acadec689cf

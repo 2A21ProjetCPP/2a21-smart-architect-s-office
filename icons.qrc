@@ -1,5 +1,5 @@
 <RCC>
-    <qresource prefix="/new/prefix1">
+    <qresource prefix="/icons">
         <file>Assets/accountlogo.png</file>
         <file>Assets/add-house.png</file>
         <file>Assets/add-image.png</file>

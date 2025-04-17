@@ -19,6 +19,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCharts/qtcharts-config.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCharts/qtchartsexports.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QDeadlineTimer \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QFile \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QHash \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QList \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QMap \
@@ -295,7 +296,11 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QBrush \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QFont \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QPainter \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QPdfWriter \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QPen \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QStandardItemModel \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QTextDocument \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QTextTable \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QTransform \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qaction.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qbitmap.h \
@@ -305,8 +310,10 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qevent.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qeventpoint.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qfont.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qfontdatabase.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qfontinfo.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qfontmetrics.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qglyphrun.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qguiapplication.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qguiapplication_platform.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qicon.h \
@@ -314,21 +321,35 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qinputdevice.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qinputmethod.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qkeysequence.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpagedpaintdevice.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpagelayout.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpageranges.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpagesize.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpaintdevice.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpainter.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpainterpath.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpalette.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpdfwriter.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpen.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpicture.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpixelformat.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpixmap.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpointingdevice.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpolygon.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qrawfont.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qregion.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qrgb.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qrgba64.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qscreen.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qscreen_platform.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qstandarditemmodel.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextcursor.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextdocument.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextformat.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextlayout.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextobject.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextoption.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtexttable.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtgui-config.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtguiexports.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtguiglobal.h \
@@ -337,6 +358,11 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qvector2d.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qvectornd.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qwindowdefs.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/QPrinter \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qprinter.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qtprintsupport-config.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qtprintsupportexports.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qtprintsupportglobal.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/QSqlQuery \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/QSqlQueryModel \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/QSqlTableModel \
@@ -359,9 +385,11 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlexports.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlglobal.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlversion.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QFileDialog \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsLayout \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsView \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsWidget \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QLabel \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QMessageBox \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QStyledItemDelegate \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qabstractitemdelegate.h \
@@ -373,6 +401,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qcombobox.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qdialog.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qfiledialog.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qframe.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsitem.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicslayout.h \
@@ -381,6 +410,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicsview.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgraphicswidget.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qgridlayout.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qlabel.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qlayout.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qlayoutitem.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qlistview.h \

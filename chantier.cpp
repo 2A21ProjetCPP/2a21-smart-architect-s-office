@@ -114,6 +114,111 @@ void Chantier::sortByPriority(Qt::SortOrder order)
     }
 }
 
+void Chantier::generatePdf(){
+    QString filename = QFileDialog::getSaveFileName(nullptr, tr("save pdf"), QDir::homePath(), tr("pdf files (*.pdf)"));
+    if (filename.isEmpty()) {
+        return;
+    }
+
+    if (!filename.endsWith(".pdf", Qt::CaseInsensitive)) {
+        filename += ".pdf";
+    }
+
+    QTextDocument *doc = new QTextDocument;
+    doc->setDocumentMargin(10);
+
+    QTextCharFormat boldFormat;
+    boldFormat.setFontWeight(QFont::Bold);
+
+    QTextCharFormat textFormat;
+    textFormat.setFontPointSize(10);
+
+    QTextCharFormat alternateCellFormat = textFormat;
+    alternateCellFormat.setBackground(QBrush(QColor("#f0f0f0")));
+
+    QTextCursor cursor(doc);
+    cursor.movePosition(QTextCursor::Start);
+
+    QTextTableFormat tableFormat;
+    tableFormat.setBorder(0);
+    tableFormat.setCellPadding(5);
+    tableFormat.setCellSpacing(0);
+    tableFormat.setAlignment(Qt::AlignCenter);
+
+    int rowCount = displayModel->rowCount();
+    QTextTable *table = cursor.insertTable(rowCount + 1, 7, tableFormat);
+
+    QTextTableCellFormat rowBorderFormat;
+    rowBorderFormat.setBottomBorder(0.5);
+    rowBorderFormat.setBottomBorderStyle(QTextFrameFormat::BorderStyle_Solid);
+    rowBorderFormat.setBottomBorderBrush(QBrush(QColor("#d3d3d3")));
+
+    QStringList headers = {"ID", "Name", "Location", "Description", "Priority", "Blueprint", "Project ID"};
+    for (int col = 0; col < 7; ++col) {
+        QTextTableCell headerCell = table->cellAt(0, col);
+        headerCell.setFormat(rowBorderFormat);
+
+        QTextCursor headerCellCursor = headerCell.firstCursorPosition();
+        headerCellCursor.insertText(headers[col], boldFormat);
+    }
+
+    for (int row = 0; row < rowCount; ++row) {
+        QTextCharFormat cellFormat = (row % 2 == 0) ? textFormat : alternateCellFormat;
+
+        for (int col = 0; col < 5; ++col) {
+            QTextTableCell cell = table->cellAt(row + 1, col);
+            QTextTableCellFormat mergedFormat = rowBorderFormat;
+            mergedFormat.setBackground(cellFormat.background());
+            cell.setFormat(mergedFormat);
+
+            QTextCursor cellCursor = cell.firstCursorPosition();
+            QString text = displayModel->data(displayModel->index(row, col)).toString();
+            cellCursor.insertText(text);
+        }
+
+        QTextTableCell blueprintCell = table->cellAt(row + 1, 5);
+        QTextTableCellFormat blueprintFormat = rowBorderFormat;
+        blueprintFormat.setBackground(cellFormat.background());
+        blueprintCell.setFormat(blueprintFormat);
+
+        QTextCursor blueprintCursor = blueprintCell.firstCursorPosition();
+        QByteArray blueprintData = displayModel->data(displayModel->index(row, 5)).toByteArray();
+        if (!blueprintData.isEmpty()) {
+            QPixmap pixmap;
+            if (pixmap.loadFromData(blueprintData)) {
+                QPixmap scaledPixmap = pixmap.scaled(100, 100, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                blueprintCursor.insertImage(scaledPixmap.toImage());
+            } else {
+                blueprintCursor.insertText("invalid image");
+            }
+        } else {
+            blueprintCursor.insertText("no image");
+        }
+
+        QTextTableCell projectIdCell = table->cellAt(row + 1, 6);
+        QTextTableCellFormat projectIdFormat = rowBorderFormat;
+        projectIdFormat.setBackground(cellFormat.background());
+        projectIdCell.setFormat(projectIdFormat);
+
+        QTextCursor projectIdCursor = projectIdCell.firstCursorPosition();
+        QString projectId = displayModel->data(displayModel->index(row, 6)).toString();
+        projectIdCursor.insertText(projectId);
+    }
+
+    cursor.movePosition(QTextCursor::End);
+    cursor.insertBlock();
+
+    QPrinter printer(QPrinter::HighResolution);
+    printer.setOutputFormat(QPrinter::PdfFormat);
+    printer.setOutputFileName(filename);
+    printer.setPageMargins(QMarginsF(10, 10, 10, 10), QPageLayout::Millimeter);
+
+    doc->print(&printer);
+
+    delete doc;
+
+    QMessageBox::information(nullptr, tr("pdf export"), tr("construction sites exported to pdf successfully!"));
+};
 void Chantier::createTask(int employeeId, int chantierId, const QString &taskName, const QString &status)
 {
     QSqlQuery query(taskModel->database());
