@@ -30,7 +30,7 @@ public:
 
 private slots:
     void on_confirmButton_3_clicked();
-    void on_pushButton_clicked();
+    //void on_pushButton_clicked();
 
     void on_sortButton_clicked();
 
@@ -47,7 +47,7 @@ private slots:
 
     void on_forgot_clicked();
 
-    void on_pushButton_3_clicked();
+    //void on_pushButton_3_clicked();
 
 private:
     Ui::Gemployee *ui;

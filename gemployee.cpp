@@ -5,7 +5,7 @@
 #include <QtCharts/QChartView>
 #include <QGraphicsDropShadowEffect>
 #include <QInputDialog>
-#include <opencv2/opencv.hpp>
+//#include <opencv2/opencv.hpp>
 #include <QBuffer>
 #include <QImage>
 
@@ -183,7 +183,7 @@ void Gemployee::onRowDoubleClicked(const QModelIndex &index){
 
 
 
-void Gemployee::on_pushButton_clicked()
+/*void Gemployee::on_pushButton_clicked()
 {
     cv::VideoCapture cap(0);
     if (!cap.isOpened()) {
@@ -222,7 +222,7 @@ void Gemployee::on_pushButton_clicked()
     QBuffer buffer(&imageData);
     buffer.open(QIODevice::WriteOnly);
     pixmap.save(&buffer, "PNG");
-}
+}*/
 
 
 
@@ -410,7 +410,7 @@ void Gemployee::on_forgot_clicked()
     }
 }
 
-void Gemployee::on_pushButton_3_clicked()
+/*void Gemployee::on_pushButton_3_clicked()
 {
     if (em.faceLogin(this)) {
         QString email = em.matchedEmail;
@@ -428,4 +428,4 @@ void Gemployee::on_pushButton_3_clicked()
 
         QMessageBox::information(this, "Success", "Logged in as: " + email);
     }
-}
+}*/

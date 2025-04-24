@@ -248,7 +248,7 @@ bool Employee::resetPassword(QString email, QString newPassword) {
     return update.exec();
 }
 
-bool Employee::faceLogin(QWidget *parent) {
+/*bool Employee::faceLogin(QWidget *parent) {
     QSqlQuery query("SELECT email, image FROM employee");
     QMap<QString, cv::Mat> faceMap;
 
@@ -331,7 +331,7 @@ bool Employee::faceLogin(QWidget *parent) {
     cap.release();
     QMessageBox::warning(parent, "Failed", "Face not recognized.");
     return false;
-}
+}*/
 
 
 

@@ -12,7 +12,7 @@
 #include <QFileDialog>
 #include <QtCharts/QChartView>
 #include <QtCharts/QPieSeries>
-#include <opencv2/opencv.hpp>
+//#include <opencv2/opencv.hpp>
 #include <QElapsedTimer>
 #include <QCoreApplication>
 #include <QMessageBox>

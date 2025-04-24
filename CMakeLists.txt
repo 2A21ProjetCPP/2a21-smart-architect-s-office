@@ -48,8 +48,9 @@ else()
 endif()
 find_package(Qt6 REQUIRED COMPONENTS Sql)
 find_package(Qt6 REQUIRED COMPONENTS Charts)
-include_directories("C:/opencv/build/include")
-target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt6::Charts Qt6::Sql Qt6::SerialPort optimized "C:/opencv/build/x64/vc16/lib/opencv_world4110.lib" debug     "C:/opencv/build/x64/vc16/lib/opencv_world4110d.lib")
+#include_directories("C:/opencv/build/include")
+target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt6::Charts Qt6::Sql Qt6::SerialPort)
+# optimized "C:/opencv/build/x64/vc16/lib/opencv_world4110.lib" debug     "C:/opencv/build/x64/vc16/lib/opencv_world4110d.lib" zidha target_link_libraries
 
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
