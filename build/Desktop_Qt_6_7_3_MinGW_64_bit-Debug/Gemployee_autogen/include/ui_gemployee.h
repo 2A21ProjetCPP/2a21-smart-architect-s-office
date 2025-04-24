@@ -1,0 +1,832 @@
+/********************************************************************************
+** Form generated from reading UI file 'gemployee.ui'
+**
+** Created by: Qt User Interface Compiler version 6.7.3
+**
+** WARNING! All changes made in this file will be lost when recompiling UI file!
+********************************************************************************/
+
+#ifndef UI_GEMPLOYEE_H
+#define UI_GEMPLOYEE_H
+
+#include <QtCore/QVariant>
+#include <QtGui/QIcon>
+#include <QtWidgets/QApplication>
+#include <QtWidgets/QFrame>
+#include <QtWidgets/QGridLayout>
+#include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QHeaderView>
+#include <QtWidgets/QLabel>
+#include <QtWidgets/QLineEdit>
+#include <QtWidgets/QMainWindow>
+#include <QtWidgets/QPushButton>
+#include <QtWidgets/QSpacerItem>
+#include <QtWidgets/QStackedWidget>
+#include <QtWidgets/QTableView>
+#include <QtWidgets/QVBoxLayout>
+#include <QtWidgets/QWidget>
+
+QT_BEGIN_NAMESPACE
+
+class Ui_Gemployee
+{
+public:
+    QWidget *centralwidget;
+    QHBoxLayout *horizontalLayout;
+    QStackedWidget *stackedWidget;
+    QWidget *page;
+    QHBoxLayout *horizontalLayout_2;
+    QWidget *widget_2;
+    QHBoxLayout *horizontalLayout_4;
+    QFrame *menu;
+    QVBoxLayout *verticalLayout_sideMenu;
+    QLabel *label_8;
+    QSpacerItem *topSpacer;
+    QPushButton *projectButton;
+    QPushButton *clientsButton;
+    QPushButton *employeesButton;
+    QPushButton *constructionSiteButton;
+    QPushButton *resourcesButton;
+    QPushButton *providersButton;
+    QSpacerItem *middleSpacer;
+    QPushButton *logoutButton;
+    QVBoxLayout *verticalLayout_main;
+    QWidget *widget_3;
+    QHBoxLayout *horizontalLayout_top;
+    QSpacerItem *horizontalSpacer_top;
+    QLabel *logoLabel;
+    QStackedWidget *stackedWidget_2;
+    QWidget *employeesPage;
+    QGridLayout *gridLayout;
+    QWidget *employeeFormWidget;
+    QGridLayout *gridLayout_3;
+    QWidget *widget_4;
+    QGridLayout *gridLayout_2;
+    QLabel *label_5;
+    QLineEdit *leSalaire;
+    QLabel *label_7;
+    QLineEdit *leTel;
+    QLineEdit *leEmail;
+    QLabel *label_6;
+    QLabel *label_4;
+    QLineEdit *leNom;
+    QLineEdit *leRole;
+    QLabel *label_3;
+    QLabel *label;
+    QLabel *label_2;
+    QPushButton *confirmButton_3;
+    QLineEdit *lePrenom;
+    QLineEdit *leCin;
+    QWidget *widget_5;
+    QVBoxLayout *verticalLayout;
+    QLabel *img;
+    QWidget *widget_6;
+    QHBoxLayout *horizontalLayout_3;
+    QPushButton *pushButton;
+    QWidget *widget_7;
+    QHBoxLayout *horizontalLayout_employeeTop;
+    QLineEdit *leSearch;
+    QPushButton *sortButton;
+    QPushButton *pdfButton;
+    QPushButton *statButton;
+    QTableView *employeeList;
+    QWidget *stats;
+    QVBoxLayout *verticalLayout_3;
+    QPushButton *pushButton_2;
+    QWidget *chartContainer;
+    QWidget *page_2;
+    QHBoxLayout *horizontalLayout_6;
+    QWidget *widget;
+    QGridLayout *gridLayout_4;
+    QWidget *widget_8;
+    QVBoxLayout *verticalLayout_2;
+    QLabel *label_9;
+    QLabel *label_10;
+    QLineEdit *leEmail_2;
+    QLabel *label_11;
+    QLineEdit *leMdp;
+    QWidget *widget_9;
+    QHBoxLayout *horizontalLayout_5;
+    QPushButton *login;
+    QPushButton *forgot;
+
+    void setupUi(QMainWindow *Gemployee)
+    {
+        if (Gemployee->objectName().isEmpty())
+            Gemployee->setObjectName("Gemployee");
+        Gemployee->resize(1477, 838);
+        Gemployee->setStyleSheet(QString::fromUtf8("\n"
+"QMainWindow, QWidget#centralwidget {\n"
+"    background-color: white;\n"
+"}\n"
+"#menu {\n"
+"    background-color: #6D6D6D;\n"
+"}\n"
+"#menu QPushButton {\n"
+"    font-family: sans-serif;\n"
+"    border: none;\n"
+"    font-size: 16px;\n"
+"    background-color: transparent;\n"
+"    min-height: 80px;\n"
+"    color: #ffffe7;\n"
+"    text-align: left;\n"
+"    padding-left: 100px;\n"
+"}\n"
+"#menu QPushButton:hover {\n"
+"    background-color: #787878;\n"
+"}\n"
+"QLineEdit {\n"
+"    font-family: \"Segoe UI\", \"Arial\", sans-serif;\n"
+"    font-size: 14px;\n"
+"    border: 2px solid #d1d1d1;\n"
+"    border-radius: 6px;\n"
+"    padding: 3px;\n"
+"    background-color: #f7f7f7;\n"
+"    selection-background-color: #3498db;\n"
+"    color: #333;\n"
+"}\n"
+"QLineEdit:hover {\n"
+"    border: 2px solid #b0b0b0;\n"
+"}\n"
+"QLineEdit:focus {\n"
+"    border: 2px solid #FFB43E;\n"
+"    background-color: #ffffff;\n"
+"}\n"
+"QLabel#img {\n"
+"    border: 3px solid #FFB43E;\n"
+"    border-radius: 10px;\n"
+"    background-color: #F8F8F8"
+                        ";\n"
+"    color: #6D6D6D;\n"
+"    qproperty-alignment: AlignCenter;\n"
+"    min-width: 130px;\n"
+"    min-height: 170px;\n"
+"    padding: 5px;\n"
+"}\n"
+"/* QTableView Styles */\n"
+"QTableView {\n"
+"    gridline-color: #d1d1d1;\n"
+"    font-size: 14px;\n"
+"    color: #6D6D6D;\n"
+"    background-color: #f7f7f7;\n"
+"}\n"
+"QHeaderView::section {\n"
+"    background-color: #FFB43E;\n"
+"    color: white;\n"
+"    padding: 4px;\n"
+"}\n"
+"QTableView::item:selected {\n"
+"    background-color: #FFB43E;\n"
+"    color: white;\n"
+"}\n"
+"   "));
+        centralwidget = new QWidget(Gemployee);
+        centralwidget->setObjectName("centralwidget");
+        horizontalLayout = new QHBoxLayout(centralwidget);
+        horizontalLayout->setSpacing(0);
+        horizontalLayout->setObjectName("horizontalLayout");
+        horizontalLayout->setContentsMargins(0, 0, 0, 0);
+        stackedWidget = new QStackedWidget(centralwidget);
+        stackedWidget->setObjectName("stackedWidget");
+        page = new QWidget();
+        page->setObjectName("page");
+        horizontalLayout_2 = new QHBoxLayout(page);
+        horizontalLayout_2->setSpacing(0);
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
+        horizontalLayout_2->setContentsMargins(0, 0, 0, 0);
+        widget_2 = new QWidget(page);
+        widget_2->setObjectName("widget_2");
+        horizontalLayout_4 = new QHBoxLayout(widget_2);
+        horizontalLayout_4->setSpacing(0);
+        horizontalLayout_4->setObjectName("horizontalLayout_4");
+        horizontalLayout_4->setContentsMargins(0, 0, 0, 0);
+        menu = new QFrame(widget_2);
+        menu->setObjectName("menu");
+        menu->setMinimumSize(QSize(300, 0));
+        menu->setMaximumSize(QSize(300, 16777215));
+        menu->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        menu->setStyleSheet(QString::fromUtf8("QPushButton{\n"
+"	box-sizing: border-box;	\n"
+"	font-family: sans-serif;\n"
+"	border: none;\n"
+"	font-size:16px;\n"
+"	background-color: transparent;\n"
+"	min-height: 80;\n"
+"	color:#ffffe7;\n"
+"	text-align: left;\n"
+"	padding-left:100px;\n"
+"}\n"
+"\n"
+"QPushButton:hover{\n"
+"	background-color: #787878;\n"
+"}\n"
+"\n"
+"QPushButton:focus{\n"
+"	outline: none; \n"
+"	border: none;\n"
+"}"));
+        verticalLayout_sideMenu = new QVBoxLayout(menu);
+        verticalLayout_sideMenu->setSpacing(0);
+        verticalLayout_sideMenu->setObjectName("verticalLayout_sideMenu");
+        verticalLayout_sideMenu->setContentsMargins(0, 0, 0, 0);
+        label_8 = new QLabel(menu);
+        label_8->setObjectName("label_8");
+        label_8->setMinimumSize(QSize(100, 100));
+        label_8->setMaximumSize(QSize(100, 100));
+        label_8->setPixmap(QPixmap(QString::fromUtf8(":/icons/Assets/logo.png")));
+        label_8->setScaledContents(true);
+
+        verticalLayout_sideMenu->addWidget(label_8);
+
+        topSpacer = new QSpacerItem(0, 0, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        verticalLayout_sideMenu->addItem(topSpacer);
+
+        projectButton = new QPushButton(menu);
+        projectButton->setObjectName("projectButton");
+        projectButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        QIcon icon;
+        icon.addFile(QString::fromUtf8(":/icons/Assets/projectlogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        projectButton->setIcon(icon);
+        projectButton->setIconSize(QSize(25, 25));
+
+        verticalLayout_sideMenu->addWidget(projectButton);
+
+        clientsButton = new QPushButton(menu);
+        clientsButton->setObjectName("clientsButton");
+        clientsButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        QIcon icon1;
+        icon1.addFile(QString::fromUtf8(":/icons/Assets/clientslogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        clientsButton->setIcon(icon1);
+        clientsButton->setIconSize(QSize(25, 25));
+
+        verticalLayout_sideMenu->addWidget(clientsButton);
+
+        employeesButton = new QPushButton(menu);
+        employeesButton->setObjectName("employeesButton");
+        employeesButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        QIcon icon2;
+        icon2.addFile(QString::fromUtf8(":/icons/Assets/employeeslogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        employeesButton->setIcon(icon2);
+        employeesButton->setIconSize(QSize(25, 25));
+
+        verticalLayout_sideMenu->addWidget(employeesButton);
+
+        constructionSiteButton = new QPushButton(menu);
+        constructionSiteButton->setObjectName("constructionSiteButton");
+        constructionSiteButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        QIcon icon3;
+        icon3.addFile(QString::fromUtf8(":/icons/Assets/planlogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        constructionSiteButton->setIcon(icon3);
+        constructionSiteButton->setIconSize(QSize(25, 25));
+
+        verticalLayout_sideMenu->addWidget(constructionSiteButton);
+
+        resourcesButton = new QPushButton(menu);
+        resourcesButton->setObjectName("resourcesButton");
+        resourcesButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        QIcon icon4;
+        icon4.addFile(QString::fromUtf8(":/icons/Assets/ressourceslogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        resourcesButton->setIcon(icon4);
+        resourcesButton->setIconSize(QSize(25, 25));
+
+        verticalLayout_sideMenu->addWidget(resourcesButton);
+
+        providersButton = new QPushButton(menu);
+        providersButton->setObjectName("providersButton");
+        providersButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        QIcon icon5;
+        icon5.addFile(QString::fromUtf8(":/icons/Assets/providerlogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        providersButton->setIcon(icon5);
+        providersButton->setIconSize(QSize(25, 25));
+
+        verticalLayout_sideMenu->addWidget(providersButton);
+
+        middleSpacer = new QSpacerItem(0, 0, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        verticalLayout_sideMenu->addItem(middleSpacer);
+
+        logoutButton = new QPushButton(menu);
+        logoutButton->setObjectName("logoutButton");
+        logoutButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        QIcon icon6;
+        icon6.addFile(QString::fromUtf8(":/icons/Assets/logoutlogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        logoutButton->setIcon(icon6);
+        logoutButton->setIconSize(QSize(25, 25));
+
+        verticalLayout_sideMenu->addWidget(logoutButton);
+
+
+        horizontalLayout_4->addWidget(menu);
+
+        verticalLayout_main = new QVBoxLayout();
+        verticalLayout_main->setObjectName("verticalLayout_main");
+        widget_3 = new QWidget(widget_2);
+        widget_3->setObjectName("widget_3");
+        widget_3->setMaximumSize(QSize(16777215, 100));
+        horizontalLayout_top = new QHBoxLayout(widget_3);
+        horizontalLayout_top->setObjectName("horizontalLayout_top");
+        horizontalSpacer_top = new QSpacerItem(0, 0, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_top->addItem(horizontalSpacer_top);
+
+        logoLabel = new QLabel(widget_3);
+        logoLabel->setObjectName("logoLabel");
+        logoLabel->setMinimumSize(QSize(100, 100));
+        logoLabel->setPixmap(QPixmap(QString::fromUtf8(":/images/your_logo.png")));
+
+        horizontalLayout_top->addWidget(logoLabel);
+
+
+        verticalLayout_main->addWidget(widget_3);
+
+        stackedWidget_2 = new QStackedWidget(widget_2);
+        stackedWidget_2->setObjectName("stackedWidget_2");
+        stackedWidget_2->setMinimumSize(QSize(0, 720));
+        employeesPage = new QWidget();
+        employeesPage->setObjectName("employeesPage");
+        gridLayout = new QGridLayout(employeesPage);
+        gridLayout->setObjectName("gridLayout");
+        employeeFormWidget = new QWidget(employeesPage);
+        employeeFormWidget->setObjectName("employeeFormWidget");
+        employeeFormWidget->setMinimumSize(QSize(0, 254));
+        employeeFormWidget->setMaximumSize(QSize(900, 300));
+        employeeFormWidget->setLayoutDirection(Qt::LayoutDirection::LeftToRight);
+        gridLayout_3 = new QGridLayout(employeeFormWidget);
+        gridLayout_3->setObjectName("gridLayout_3");
+        widget_4 = new QWidget(employeeFormWidget);
+        widget_4->setObjectName("widget_4");
+        widget_4->setMinimumSize(QSize(582, 242));
+        widget_4->setStyleSheet(QString::fromUtf8("QLabel {\n"
+"    font-family: sans-serif;\n"
+"    font-size: 16px;\n"
+"    color: #333;\n"
+"}"));
+        gridLayout_2 = new QGridLayout(widget_4);
+        gridLayout_2->setObjectName("gridLayout_2");
+        label_5 = new QLabel(widget_4);
+        label_5->setObjectName("label_5");
+
+        gridLayout_2->addWidget(label_5, 6, 0, 1, 1);
+
+        leSalaire = new QLineEdit(widget_4);
+        leSalaire->setObjectName("leSalaire");
+        leSalaire->setMinimumSize(QSize(0, 31));
+
+        gridLayout_2->addWidget(leSalaire, 3, 1, 1, 1);
+
+        label_7 = new QLabel(widget_4);
+        label_7->setObjectName("label_7");
+
+        gridLayout_2->addWidget(label_7, 2, 1, 1, 1);
+
+        leTel = new QLineEdit(widget_4);
+        leTel->setObjectName("leTel");
+        leTel->setMinimumSize(QSize(0, 31));
+
+        gridLayout_2->addWidget(leTel, 5, 1, 1, 1);
+
+        leEmail = new QLineEdit(widget_4);
+        leEmail->setObjectName("leEmail");
+        leEmail->setMinimumSize(QSize(0, 31));
+
+        gridLayout_2->addWidget(leEmail, 7, 0, 1, 1);
+
+        label_6 = new QLabel(widget_4);
+        label_6->setObjectName("label_6");
+
+        gridLayout_2->addWidget(label_6, 4, 1, 1, 1);
+
+        label_4 = new QLabel(widget_4);
+        label_4->setObjectName("label_4");
+
+        gridLayout_2->addWidget(label_4, 4, 0, 1, 1);
+
+        leNom = new QLineEdit(widget_4);
+        leNom->setObjectName("leNom");
+        leNom->setMinimumSize(QSize(0, 31));
+
+        gridLayout_2->addWidget(leNom, 3, 0, 1, 1);
+
+        leRole = new QLineEdit(widget_4);
+        leRole->setObjectName("leRole");
+        leRole->setMinimumSize(QSize(0, 31));
+
+        gridLayout_2->addWidget(leRole, 1, 1, 1, 1);
+
+        label_3 = new QLabel(widget_4);
+        label_3->setObjectName("label_3");
+
+        gridLayout_2->addWidget(label_3, 2, 0, 1, 1);
+
+        label = new QLabel(widget_4);
+        label->setObjectName("label");
+
+        gridLayout_2->addWidget(label, 0, 0, 1, 1);
+
+        label_2 = new QLabel(widget_4);
+        label_2->setObjectName("label_2");
+
+        gridLayout_2->addWidget(label_2, 0, 1, 1, 1);
+
+        confirmButton_3 = new QPushButton(widget_4);
+        confirmButton_3->setObjectName("confirmButton_3");
+        confirmButton_3->setMinimumSize(QSize(0, 39));
+        confirmButton_3->setMaximumSize(QSize(150, 16777215));
+        confirmButton_3->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        confirmButton_3->setStyleSheet(QString::fromUtf8("QPushButton#confirmButton_3 {\n"
+"    background-color: #FFB43E;\n"
+"    color: white;\n"
+"    font: bold 14px \"Segoe UI\";\n"
+"    border: 2px solid #E69A2D;\n"
+"    border-radius: 8px;\n"
+"    padding: 8px 16px;\n"
+"    outline: none;\n"
+"}\n"
+"\n"
+"QPushButton#confirmButton_3:hover {\n"
+"    background-color: #E69A2D;\n"
+"    border-color: #D68926;\n"
+"}\n"
+"\n"
+"QPushButton#confirmButton_3:pressed {\n"
+"    background-color: #D68926;\n"
+"    border-color: #B57420;\n"
+"    padding-top: 10px; /* Slight press effect */\n"
+"}\n"
+"\n"
+"QPushButton#confirmButton_3:disabled {\n"
+"    background-color: #B0B0B0;\n"
+"    border-color: #909090;\n"
+"    color: #F0F0F0;\n"
+"}\n"
+""));
+
+        gridLayout_2->addWidget(confirmButton_3, 7, 1, 1, 1);
+
+        lePrenom = new QLineEdit(widget_4);
+        lePrenom->setObjectName("lePrenom");
+        lePrenom->setMinimumSize(QSize(0, 31));
+
+        gridLayout_2->addWidget(lePrenom, 5, 0, 1, 1);
+
+        leCin = new QLineEdit(widget_4);
+        leCin->setObjectName("leCin");
+        leCin->setMinimumSize(QSize(0, 31));
+
+        gridLayout_2->addWidget(leCin, 1, 0, 1, 1);
+
+
+        gridLayout_3->addWidget(widget_4, 2, 0, 1, 1);
+
+        widget_5 = new QWidget(employeeFormWidget);
+        widget_5->setObjectName("widget_5");
+        verticalLayout = new QVBoxLayout(widget_5);
+        verticalLayout->setObjectName("verticalLayout");
+        img = new QLabel(widget_5);
+        img->setObjectName("img");
+        img->setMinimumSize(QSize(146, 186));
+        img->setMaximumSize(QSize(152, 150));
+
+        verticalLayout->addWidget(img);
+
+        widget_6 = new QWidget(widget_5);
+        widget_6->setObjectName("widget_6");
+        widget_6->setMinimumSize(QSize(0, 70));
+        widget_6->setMaximumSize(QSize(16777215, 50));
+        horizontalLayout_3 = new QHBoxLayout(widget_6);
+        horizontalLayout_3->setObjectName("horizontalLayout_3");
+        pushButton = new QPushButton(widget_6);
+        pushButton->setObjectName("pushButton");
+        pushButton->setMaximumSize(QSize(40, 40));
+        pushButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        pushButton->setLayoutDirection(Qt::LayoutDirection::LeftToRight);
+        pushButton->setStyleSheet(QString::fromUtf8("background-color: none;\n"
+"border: none;"));
+        QIcon icon7;
+        icon7.addFile(QString::fromUtf8(":/icons/Assets/image.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton->setIcon(icon7);
+        pushButton->setIconSize(QSize(40, 40));
+
+        horizontalLayout_3->addWidget(pushButton);
+
+
+        verticalLayout->addWidget(widget_6);
+
+
+        gridLayout_3->addWidget(widget_5, 2, 1, 1, 1);
+
+
+        gridLayout->addWidget(employeeFormWidget, 2, 0, 1, 1);
+
+        widget_7 = new QWidget(employeesPage);
+        widget_7->setObjectName("widget_7");
+        widget_7->setMinimumSize(QSize(0, 60));
+        widget_7->setMaximumSize(QSize(580, 47));
+        horizontalLayout_employeeTop = new QHBoxLayout(widget_7);
+        horizontalLayout_employeeTop->setObjectName("horizontalLayout_employeeTop");
+        leSearch = new QLineEdit(widget_7);
+        leSearch->setObjectName("leSearch");
+        leSearch->setMaximumSize(QSize(16777215, 30));
+
+        horizontalLayout_employeeTop->addWidget(leSearch);
+
+        sortButton = new QPushButton(widget_7);
+        sortButton->setObjectName("sortButton");
+        sortButton->setMinimumSize(QSize(50, 50));
+        sortButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        sortButton->setStyleSheet(QString::fromUtf8("background-color:none;\n"
+"border:none"));
+        QIcon icon8;
+        icon8.addFile(QString::fromUtf8(":/icons/Assets/sort.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        sortButton->setIcon(icon8);
+        sortButton->setIconSize(QSize(40, 40));
+
+        horizontalLayout_employeeTop->addWidget(sortButton);
+
+        pdfButton = new QPushButton(widget_7);
+        pdfButton->setObjectName("pdfButton");
+        pdfButton->setMinimumSize(QSize(50, 50));
+        pdfButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        pdfButton->setStyleSheet(QString::fromUtf8("background-color:none;\n"
+"border:none"));
+        QIcon icon9;
+        icon9.addFile(QString::fromUtf8(":/icons/Assets/pdf.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pdfButton->setIcon(icon9);
+        pdfButton->setIconSize(QSize(40, 40));
+
+        horizontalLayout_employeeTop->addWidget(pdfButton);
+
+        statButton = new QPushButton(widget_7);
+        statButton->setObjectName("statButton");
+        statButton->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        statButton->setStyleSheet(QString::fromUtf8("margin-top:5px;\n"
+"background-color:none;\n"
+"border:none"));
+        QIcon icon10;
+        icon10.addFile(QString::fromUtf8(":/icons/Assets/chart.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        statButton->setIcon(icon10);
+        statButton->setIconSize(QSize(40, 40));
+
+        horizontalLayout_employeeTop->addWidget(statButton);
+
+
+        gridLayout->addWidget(widget_7, 0, 0, 1, 1);
+
+        employeeList = new QTableView(employeesPage);
+        employeeList->setObjectName("employeeList");
+        employeeList->setMinimumSize(QSize(750, 364));
+        employeeList->setMaximumSize(QSize(1000, 350));
+        employeeList->viewport()->setProperty("cursor", QVariant(QCursor(Qt::CursorShape::PointingHandCursor)));
+
+        gridLayout->addWidget(employeeList, 1, 0, 1, 1);
+
+        stackedWidget_2->addWidget(employeesPage);
+        stats = new QWidget();
+        stats->setObjectName("stats");
+        verticalLayout_3 = new QVBoxLayout(stats);
+        verticalLayout_3->setObjectName("verticalLayout_3");
+        pushButton_2 = new QPushButton(stats);
+        pushButton_2->setObjectName("pushButton_2");
+        pushButton_2->setMaximumSize(QSize(50, 16777215));
+        pushButton_2->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        pushButton_2->setStyleSheet(QString::fromUtf8("text-align:left;\n"
+"background-color:none;\n"
+"border:none;\n"
+""));
+        QIcon icon11;
+        icon11.addFile(QString::fromUtf8(":/icons/Assets/back.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_2->setIcon(icon11);
+        pushButton_2->setIconSize(QSize(40, 40));
+
+        verticalLayout_3->addWidget(pushButton_2);
+
+        chartContainer = new QWidget(stats);
+        chartContainer->setObjectName("chartContainer");
+
+        verticalLayout_3->addWidget(chartContainer);
+
+        stackedWidget_2->addWidget(stats);
+
+        verticalLayout_main->addWidget(stackedWidget_2);
+
+
+        horizontalLayout_4->addLayout(verticalLayout_main);
+
+
+        horizontalLayout_2->addWidget(widget_2);
+
+        stackedWidget->addWidget(page);
+        page_2 = new QWidget();
+        page_2->setObjectName("page_2");
+        horizontalLayout_6 = new QHBoxLayout(page_2);
+        horizontalLayout_6->setObjectName("horizontalLayout_6");
+        widget = new QWidget(page_2);
+        widget->setObjectName("widget");
+        gridLayout_4 = new QGridLayout(widget);
+        gridLayout_4->setSpacing(0);
+        gridLayout_4->setObjectName("gridLayout_4");
+        gridLayout_4->setContentsMargins(0, 0, 0, 0);
+        widget_8 = new QWidget(widget);
+        widget_8->setObjectName("widget_8");
+        widget_8->setMinimumSize(QSize(400, 300));
+        widget_8->setMaximumSize(QSize(700, 400));
+        widget_8->setStyleSheet(QString::fromUtf8("#widget_8{\n"
+"	background-color: #F5F5F5;  \n"
+"    border-radius: 15px;  \n"
+"    padding: 15px;\n"
+"    border: 1px solid #b0b0b0;\n"
+"}\n"
+"QLineEdit {\n"
+"    font-family: \"Segoe UI\", \"Arial\", sans-serif;\n"
+"    font-size: 14px;\n"
+"    border: 2px solid #d1d1d1;\n"
+"    border-radius: 6px;\n"
+"    padding: 3px;\n"
+"    background-color: #f7f7f7;\n"
+"    selection-background-color: #3498db; \n"
+"    color: #333;\n"
+"    transition: border-color 0.3s ease-in-out;\n"
+"}\n"
+"\n"
+"\n"
+"QLineEdit:hover {\n"
+"    border: 2px solid #b0b0b0;\n"
+"}\n"
+"\n"
+"\n"
+"QLineEdit:focus {\n"
+"    border: 2px solid #FFB43E;\n"
+"    background-color: #ffffff;\n"
+"}\n"
+""));
+        verticalLayout_2 = new QVBoxLayout(widget_8);
+        verticalLayout_2->setObjectName("verticalLayout_2");
+        label_9 = new QLabel(widget_8);
+        label_9->setObjectName("label_9");
+        label_9->setMaximumSize(QSize(16777215, 70));
+        QFont font;
+        font.setPointSize(40);
+        label_9->setFont(font);
+        label_9->setStyleSheet(QString::fromUtf8("color : black;\n"
+"text-align : center;"));
+        label_9->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        verticalLayout_2->addWidget(label_9);
+
+        label_10 = new QLabel(widget_8);
+        label_10->setObjectName("label_10");
+        label_10->setMaximumSize(QSize(16777215, 21));
+        QFont font1;
+        font1.setPointSize(15);
+        label_10->setFont(font1);
+        label_10->setStyleSheet(QString::fromUtf8("color : black;\n"
+""));
+
+        verticalLayout_2->addWidget(label_10);
+
+        leEmail_2 = new QLineEdit(widget_8);
+        leEmail_2->setObjectName("leEmail_2");
+        leEmail_2->setMinimumSize(QSize(0, 40));
+        leEmail_2->setStyleSheet(QString::fromUtf8(""));
+
+        verticalLayout_2->addWidget(leEmail_2);
+
+        label_11 = new QLabel(widget_8);
+        label_11->setObjectName("label_11");
+        label_11->setMaximumSize(QSize(16777215, 21));
+        label_11->setFont(font1);
+        label_11->setStyleSheet(QString::fromUtf8("color : black;"));
+
+        verticalLayout_2->addWidget(label_11);
+
+        leMdp = new QLineEdit(widget_8);
+        leMdp->setObjectName("leMdp");
+        leMdp->setMinimumSize(QSize(0, 40));
+        leMdp->setEchoMode(QLineEdit::EchoMode::Password);
+
+        verticalLayout_2->addWidget(leMdp);
+
+        widget_9 = new QWidget(widget_8);
+        widget_9->setObjectName("widget_9");
+        widget_9->setMaximumSize(QSize(16777205, 80));
+        horizontalLayout_5 = new QHBoxLayout(widget_9);
+        horizontalLayout_5->setObjectName("horizontalLayout_5");
+        login = new QPushButton(widget_9);
+        login->setObjectName("login");
+        login->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        login->setStyleSheet(QString::fromUtf8("QPushButton#login {\n"
+"    background-color: #FFB43E;\n"
+"    color: white;\n"
+"    font: bold 14px \"Segoe UI\";\n"
+"    border: 2px solid #E69A2D;\n"
+"    border-radius: 8px;\n"
+"    padding: 8px 16px;\n"
+"    outline: none;\n"
+"}\n"
+"\n"
+"QPushButton#login:hover {\n"
+"    background-color: #E69A2D;\n"
+"    border-color: #D68926;\n"
+"}\n"
+"\n"
+"QPushButton#login:pressed {\n"
+"    background-color: #D68926;\n"
+"    border-color: #B57420;\n"
+"    padding-top: 10px; \n"
+"}\n"
+"\n"
+"QPushButton#login:disabled {\n"
+"    background-color: #B0B0B0;\n"
+"    border-color: #909090;\n"
+"    color: #F0F0F0;\n"
+"}\n"
+""));
+
+        horizontalLayout_5->addWidget(login);
+
+        forgot = new QPushButton(widget_9);
+        forgot->setObjectName("forgot");
+        forgot->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        forgot->setStyleSheet(QString::fromUtf8("#forgot {\n"
+"    background: none;\n"
+"    border: none;\n"
+"    color: blue;\n"
+"    text-decoration: underline;\n"
+"    cursor: pointer;\n"
+"    padding: 0;\n"
+"}\n"
+"\n"
+"#forgot:hover {\n"
+"    color: darkblue;\n"
+"}\n"
+""));
+
+        horizontalLayout_5->addWidget(forgot);
+
+
+        verticalLayout_2->addWidget(widget_9);
+
+
+        gridLayout_4->addWidget(widget_8, 0, 0, 1, 1);
+
+
+        horizontalLayout_6->addWidget(widget);
+
+        stackedWidget->addWidget(page_2);
+
+        horizontalLayout->addWidget(stackedWidget);
+
+        Gemployee->setCentralWidget(centralwidget);
+
+        retranslateUi(Gemployee);
+
+        stackedWidget->setCurrentIndex(0);
+        stackedWidget_2->setCurrentIndex(1);
+
+
+        QMetaObject::connectSlotsByName(Gemployee);
+    } // setupUi
+
+    void retranslateUi(QMainWindow *Gemployee)
+    {
+        Gemployee->setWindowTitle(QCoreApplication::translate("Gemployee", "Gemployee", nullptr));
+        label_8->setText(QString());
+        projectButton->setText(QCoreApplication::translate("Gemployee", "Projects", nullptr));
+        clientsButton->setText(QCoreApplication::translate("Gemployee", "Clients", nullptr));
+        employeesButton->setText(QCoreApplication::translate("Gemployee", "Employees", nullptr));
+        constructionSiteButton->setText(QCoreApplication::translate("Gemployee", "Construction Site", nullptr));
+        resourcesButton->setText(QCoreApplication::translate("Gemployee", "Resources", nullptr));
+        providersButton->setText(QCoreApplication::translate("Gemployee", "Providers", nullptr));
+        logoutButton->setText(QCoreApplication::translate("Gemployee", "Logout", nullptr));
+        label_5->setText(QCoreApplication::translate("Gemployee", "Email", nullptr));
+        label_7->setText(QCoreApplication::translate("Gemployee", "Salaire", nullptr));
+        label_6->setText(QCoreApplication::translate("Gemployee", "Tel", nullptr));
+        label_4->setText(QCoreApplication::translate("Gemployee", "Prenom", nullptr));
+        label_3->setText(QCoreApplication::translate("Gemployee", "Nom", nullptr));
+        label->setText(QCoreApplication::translate("Gemployee", "Cin", nullptr));
+        label_2->setText(QCoreApplication::translate("Gemployee", "Poste", nullptr));
+        confirmButton_3->setText(QCoreApplication::translate("Gemployee", "Confirm", nullptr));
+        img->setText(QString());
+        pushButton->setText(QString());
+        leSearch->setPlaceholderText(QCoreApplication::translate("Gemployee", "Search Employees...", nullptr));
+        sortButton->setText(QString());
+        pdfButton->setText(QString());
+        statButton->setText(QString());
+        pushButton_2->setText(QString());
+        label_9->setText(QCoreApplication::translate("Gemployee", "Bienvenue", nullptr));
+        label_10->setText(QCoreApplication::translate("Gemployee", "Email", nullptr));
+        label_11->setText(QCoreApplication::translate("Gemployee", "Mot de passe", nullptr));
+        login->setText(QCoreApplication::translate("Gemployee", "Connecter", nullptr));
+        forgot->setText(QCoreApplication::translate("Gemployee", "mot de passe oublier", nullptr));
+    } // retranslateUi
+
+};
+
+namespace Ui {
+    class Gemployee: public Ui_Gemployee {};
+} // namespace Ui
+
+QT_END_NAMESPACE
+
+#endif // UI_GEMPLOYEE_H
