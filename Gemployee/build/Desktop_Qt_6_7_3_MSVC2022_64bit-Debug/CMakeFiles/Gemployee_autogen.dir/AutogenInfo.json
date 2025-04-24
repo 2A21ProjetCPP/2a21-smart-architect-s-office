@@ -305,6 +305,16 @@
 		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginTargets-debug.cmake",
 		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginTargets-relwithdebinfo.cmake",
 		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6Widgets/Qt6QModernWindowsStylePluginAdditionalTargetInfo.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfigVersion.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfigVersionImpl.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfig.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.29/Modules/CMakeFindDependencyMacro.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortDependencies.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortTargets.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortTargets-debug.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortTargets-relwithdebinfo.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortAdditionalTargetInfo.cmake",
+		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6SerialPort/Qt6SerialPortVersionlessTargets.cmake",
 		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6/Qt6ConfigVersion.cmake",
 		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
 		"C:/Qt/6.7.3/msvc2022_64/lib/cmake/Qt6/Qt6Config.cmake",
@@ -434,6 +444,12 @@
 	"HEADERS" : 
 	[
 		[
+			"C:/Users/rabii/Documents/C++/Gemployee/arduino.h",
+			"MU",
+			"EWIEGA46WW/moc_arduino.cpp",
+			null
+		],
+		[
 			"C:/Users/rabii/Documents/C++/Gemployee/connection.h",
 			"MU",
 			"EWIEGA46WW/moc_connection.cpp",
@@ -462,6 +478,7 @@
 		"QT_GUI_LIB",
 		"QT_OPENGLWIDGETS_LIB",
 		"QT_OPENGL_LIB",
+		"QT_SERIALPORT_LIB",
 		"QT_SQL_LIB",
 		"QT_WIDGETS_LIB",
 		"UNICODE",
@@ -489,7 +506,8 @@
 		"C:/Qt/6.7.3/msvc2022_64/include/QtCharts",
 		"C:/Qt/6.7.3/msvc2022_64/include/QtOpenGL",
 		"C:/Qt/6.7.3/msvc2022_64/include/QtOpenGLWidgets",
-		"C:/Qt/6.7.3/msvc2022_64/include/QtSql"
+		"C:/Qt/6.7.3/msvc2022_64/include/QtSql",
+		"C:/Qt/6.7.3/msvc2022_64/include/QtSerialPort"
 	],
 	"MOC_MACRO_NAMES" : 
 	[
@@ -516,6 +534,7 @@
 	"SETTINGS_FILE" : "C:/Users/rabii/Documents/C++/Gemployee/build/Desktop_Qt_6_7_3_MSVC2022_64bit-Debug/CMakeFiles/Gemployee_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
+		[ "C:/Users/rabii/Documents/C++/Gemployee/arduino.cpp", "MU", null ],
 		[ "C:/Users/rabii/Documents/C++/Gemployee/connection.cpp", "MU", null ],
 		[ "C:/Users/rabii/Documents/C++/Gemployee/employee.cpp", "MU", null ],
 		[ "C:/Users/rabii/Documents/C++/Gemployee/gemployee.cpp", "MU", null ],

@@ -387,26 +387,26 @@ void Gemployee::on_forgot_clicked()
     QString selectedQuestion = combo->currentText();
 
     if (selectedQuestion != correctQuestion) {
-        QMessageBox::warning(this, "Error", "Incorrect security question selected.");
+        QMessageBox::warning(this, "Error", "Question de securite incorrect.");
         return;
     }
 
-    QString answer = QInputDialog::getText(this, "Security Answer", "Enter the answer:");
+    QString answer = QInputDialog::getText(this, "Reponse de securite", "Entrer la reponse:");
     if (answer != correctAnswer) {
-        QMessageBox::warning(this, "Error", "Incorrect answer.");
+        QMessageBox::warning(this, "Error", "Reponse Incorrect.");
         return;
     }
 
     QString newPassword = QInputDialog::getText(this, "New Password", "Enter new password:");
     if (newPassword.isEmpty()) {
-        QMessageBox::warning(this, "Error", "Password cannot be empty.");
+        QMessageBox::warning(this, "Error", "Mot de passe invalide.");
         return;
     }
 
     if (em.resetPassword(email, newPassword)) {
-        QMessageBox::information(this, "Success", "Password reset successfully.");
+        QMessageBox::information(this, "Success", "Mot de passe change.");
     } else {
-        QMessageBox::warning(this, "Error", "Password reset failed.");
+        QMessageBox::warning(this, "Error", "Changement errone.");
     }
 }
 

@@ -127,8 +127,6 @@ void Employee::pdf(){
     if (filePath.isEmpty()) return;
 
 
-
-    // Set up PDF writer with A4 page size
     QPdfWriter pdfWriter(filePath);
     pdfWriter.setPageSize(QPageSize::A4);
     pdfWriter.setResolution(300);
@@ -136,7 +134,6 @@ void Employee::pdf(){
     QPainter painter(&pdfWriter);
     painter.setFont(QFont("Arial", 12));
 
-    // **Define margins & spacing**
     int margin = 50;
     int titleHeight = 100;
     int extraSpacing = 80;
@@ -145,7 +142,8 @@ void Employee::pdf(){
     int tableWidth = pdfWriter.width() - 2 * margin;
     int rowHeight = 70;
     int colWidth = tableWidth / 6;
-    // **Draw Title**
+
+
     painter.setFont(QFont("Arial", 20, QFont::Bold));
     painter.drawText(QRect(margin, margin, tableWidth, titleHeight), Qt::AlignCenter, "EMPLOYEE LIST");
 
@@ -155,7 +153,6 @@ void Employee::pdf(){
         return;
     }
 
-    // Get column count
     QSqlRecord record = query.record();
     int cols = record.count();
     if (cols == 0) {
@@ -163,7 +160,6 @@ void Employee::pdf(){
         return;
     }
 
-    // **Draw Table Headers**
     painter.setPen(Qt::black);
     painter.setBrush(QColor(255, 180, 62));
     painter.setFont(QFont("Arial", 14, QFont::Medium));
@@ -176,7 +172,6 @@ void Employee::pdf(){
         painter.setPen(Qt::black);
     }
 
-    // Move down for rows
     startY += rowHeight;
     painter.setFont(QFont("Arial", 12));
 
