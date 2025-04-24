@@ -13,8 +13,11 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qt3dcore-config.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qt3dcore_global.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qtransform.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/QOrbitCameraController \
   /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/QPhongMaterial \
   /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/Qt3DWindow \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qabstractcameracontroller.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qorbitcameracontroller.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qphongmaterial.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qt3dextras_global.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qt3dwindow.h \

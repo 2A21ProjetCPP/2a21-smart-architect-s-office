@@ -602,6 +602,15 @@
 		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasTargets-relwithdebinfo.cmake",
 		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasAdditionalTargetInfo.cmake",
 		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasVersionlessTargets.cmake",
+		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfigVersion.cmake",
+		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfigVersionImpl.cmake",
+		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfig.cmake",
+		"/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake",
+		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortDependencies.cmake",
+		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortTargets.cmake",
+		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortTargets-relwithdebinfo.cmake",
+		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortAdditionalTargetInfo.cmake",
+		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortVersionlessTargets.cmake",
 		"/home/khalil/projects/study/Gchantier/icons.qrc"
 	],
 	"CMAKE_SOURCE_DIR" : "/home/khalil/projects/study/Gchantier",
@@ -610,6 +619,12 @@
 	"DEP_FILE_RULE_NAME" : "Gchantier_autogen/timestamp",
 	"HEADERS" : 
 	[
+		[
+			"/home/khalil/projects/study/Gchantier/arduino.h",
+			"MU",
+			"EWIEGA46WW/moc_arduino.cpp",
+			null
+		],
 		[
 			"/home/khalil/projects/study/Gchantier/chantier.h",
 			"MU",
@@ -647,6 +662,7 @@
 		"QT_OPENGLWIDGETS_LIB",
 		"QT_OPENGL_LIB",
 		"QT_PRINTSUPPORT_LIB",
+		"QT_SERIALPORT_LIB",
 		"QT_SQL_LIB",
 		"QT_WIDGETS_LIB"
 	],
@@ -676,6 +692,7 @@
 		"/home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras",
 		"/home/khalil/Qt/6.7.3/gcc_64/include/Qt3DInput",
 		"/home/khalil/Qt/6.7.3/gcc_64/include/Qt3DLogic",
+		"/home/khalil/Qt/6.7.3/gcc_64/include/QtSerialPort",
 		"/usr/include",
 		"/usr/include/c++/14",
 		"/usr/include/c++/14/x86_64-redhat-linux",
@@ -716,6 +733,7 @@
 	"SETTINGS_FILE" : "/home/khalil/projects/study/Gchantier/build/Desktop-Debug/CMakeFiles/Gchantier_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
+		[ "/home/khalil/projects/study/Gchantier/arduino.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/Gchantier/chantier.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/Gchantier/connexion.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/Gchantier/gchantier.cpp", "MU", null ],

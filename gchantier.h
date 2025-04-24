@@ -14,6 +14,7 @@
 #include <Qt3DRender/QMesh>
 #include <Qt3DExtras/QPhongMaterial>
 #include <Qt3DExtras/Qt3DWindow>
+#include<Qt3DExtras/QOrbitCameraController>
 #include "connexion.h"
 #include "chantier.h"
 

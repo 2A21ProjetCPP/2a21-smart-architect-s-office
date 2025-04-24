@@ -7,11 +7,10 @@ Gchantier::Gchantier(QWidget *parent)
     ui->setupUi(this);
 
     view = new Qt3DExtras::Qt3DWindow();
-    container = QWidget::createWindowContainer(view, ui->modelWidget);
-    container->setMinimumSize(ui->modelWidget->size());
-    QVBoxLayout *layout = new QVBoxLayout(ui->modelWidget);
-    ui->modelWidget->setLayout(layout);
-    layout->addWidget(container);
+    container = QWidget::createWindowContainer(view);
+    container->resize(ui->modelWidget->width() * 2, ui->modelWidget->height() * 2);
+    container->show();
+
 
     rootEntity = new Qt3DCore::QEntity();
 
@@ -19,6 +18,11 @@ Gchantier::Gchantier(QWidget *parent)
     camera->lens()->setPerspectiveProjection(45.0f, 16.0f/9.0f, 0.1f, 1000.0f);
     camera->setPosition(QVector3D(0, 0, 40.0f));
     camera->setViewCenter(QVector3D(0, 0, 0));
+
+    Qt3DExtras::QOrbitCameraController *camController = new Qt3DExtras::QOrbitCameraController(rootEntity);
+    camController->setLinearSpeed( 50.0f );
+    camController->setLookSpeed( 180.0f );
+    camController->setCamera(camera);
 
     Qt3DCore::QEntity *lightEntity = new Qt3DCore::QEntity(rootEntity);
     Qt3DRender::QPointLight *light = new Qt3DRender::QPointLight(lightEntity);
@@ -398,45 +402,11 @@ void Gchantier::on_addPromptImage_clicked()
 void Gchantier::on_GenerateButton_clicked()
 {
     if (promptImagePath.isEmpty()) {
-        QMessageBox::warning(this, tr("Error"), tr("No image selected."));
+        QMessageBox::warning(this, tr("error"), tr("no image selected."));
         return;
     }
-
-    QFileInfo fileInfo(promptImagePath);
-    if (fileInfo.size() > 10 * 1024 * 1024) {
-        QMessageBox::warning(this, tr("warning"), tr("large image file may cause memory issues."));
-        return;
-    }
-
-    ui->GenerateButton->setEnabled(false);
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-
-    QString pythonScript = QCoreApplication::applicationDirPath() + "/generate_model.py";
+    //fix path for multiple displays
     QString outputPath = QCoreApplication::applicationDirPath() + "/output.obj";
-
-    QProcess *process = new QProcess(this);
-    QStringList arguments;
-    arguments << pythonScript << promptImagePath << outputPath;
-
-    connect(process, &QProcess::finished, this, [this, process, outputPath](int exitCode, QProcess::ExitStatus exitStatus) {
-        if (exitStatus == QProcess::NormalExit && exitCode == 0) {
-            mesh->setSource(QUrl());
-            mesh->setSource(QUrl::fromLocalFile(outputPath));
-        } else {
-            QString error = process->readAllStandardError();
-            QMessageBox::warning(this, tr("error"), tr("failed to generate 3D model: %1").arg(error));
-        }
-        ui->GenerateButton->setEnabled(true);
-        QApplication::restoreOverrideCursor();
-        process->deleteLater();
-    });
-
-    connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
-        QMessageBox::warning(this, tr("error"), tr("process error: %1").arg(process->errorString()));
-        ui->GenerateButton->setEnabled(true);
-        QApplication::restoreOverrideCursor();
-        process->deleteLater();
-    });
-
-    process->start("python", arguments);
+    mesh->setSource(QUrl());
+    mesh->setSource(QUrl::fromLocalFile(outputPath));
 }

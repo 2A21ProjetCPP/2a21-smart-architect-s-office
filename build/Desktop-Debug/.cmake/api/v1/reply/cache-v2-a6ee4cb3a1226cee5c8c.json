@@ -4918,6 +4918,18 @@
 			"value" : "OFF"
 		},
 		{
+			"name" : "QT_FEATURE_ntddmodm",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: ntddmodm (from target Qt6::SerialPort)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "OFF"
+		},
+		{
 			"name" : "QT_FEATURE_ocsp",
 			"properties" : 
 			[
@@ -5444,6 +5456,126 @@
 			],
 			"type" : "INTERNAL",
 			"value" : "OFF"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_animation",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_animation (from target Qt6::3DCore)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_assimp",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_assimp (from target Qt6::3DCore)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_extras",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_extras (from target Qt6::3DCore)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_input",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_input (from target Qt6::3DCore)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_logic",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_logic (from target Qt6::3DCore)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_opengl_renderer",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_opengl_renderer (from target Qt6::3DRender)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_render",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_render (from target Qt6::3DCore)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_rhi_renderer",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_rhi_renderer (from target Qt6::3DRender)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_system_assimp",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_system_assimp (from target Qt6::3DCore)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "OFF"
+		},
+		{
+			"name" : "QT_FEATURE_qt3d_vulkan",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Qt feature: qt3d_vulkan (from target Qt6::3DRender)"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "ON"
 		},
 		{
 			"name" : "QT_FEATURE_radiobutton",
@@ -7246,6 +7378,66 @@
 			"value" : "/usr/bin/qmake"
 		},
 		{
+			"name" : "Qt63DCore_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for Qt63DCore."
+				}
+			],
+			"type" : "PATH",
+			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore"
+		},
+		{
+			"name" : "Qt63DExtras_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for Qt63DExtras."
+				}
+			],
+			"type" : "PATH",
+			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras"
+		},
+		{
+			"name" : "Qt63DInput_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for Qt63DInput."
+				}
+			],
+			"type" : "PATH",
+			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput"
+		},
+		{
+			"name" : "Qt63DLogic_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for Qt63DLogic."
+				}
+			],
+			"type" : "PATH",
+			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic"
+		},
+		{
+			"name" : "Qt63DRender_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for Qt63DRender."
+				}
+			],
+			"type" : "PATH",
+			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender"
+		},
+		{
 			"name" : "Qt6Charts_DIR",
 			"properties" : 
 			[
@@ -7256,6 +7448,18 @@
 			],
 			"type" : "PATH",
 			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Charts"
+		},
+		{
+			"name" : "Qt6Concurrent_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for Qt6Concurrent."
+				}
+			],
+			"type" : "PATH",
+			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent"
 		},
 		{
 			"name" : "Qt6CoreTools_DIR",
@@ -7376,6 +7580,18 @@
 			],
 			"type" : "PATH",
 			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6PrintSupport"
+		},
+		{
+			"name" : "Qt6SerialPort_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "The directory containing a CMake configuration file for Qt6SerialPort."
+				}
+			],
+			"type" : "PATH",
+			"value" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort"
 		},
 		{
 			"name" : "Qt6Sql_DIR",

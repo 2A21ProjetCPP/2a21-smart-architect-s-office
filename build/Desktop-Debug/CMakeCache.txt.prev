@@ -349,8 +349,26 @@ QT_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6
 //No help, variable specified on the command line.
 QT_QMAKE_EXECUTABLE:FILEPATH=/usr/bin/qmake
 
+//The directory containing a CMake configuration file for Qt63DCore.
+Qt63DCore_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore
+
+//The directory containing a CMake configuration file for Qt63DExtras.
+Qt63DExtras_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras
+
+//The directory containing a CMake configuration file for Qt63DInput.
+Qt63DInput_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput
+
+//The directory containing a CMake configuration file for Qt63DLogic.
+Qt63DLogic_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic
+
+//The directory containing a CMake configuration file for Qt63DRender.
+Qt63DRender_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender
+
 //The directory containing a CMake configuration file for Qt6Charts.
 Qt6Charts_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Charts
+
+//The directory containing a CMake configuration file for Qt6Concurrent.
+Qt6Concurrent_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent
 
 //The directory containing a CMake configuration file for Qt6CoreTools.
 Qt6CoreTools_DIR:PATH=/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6CoreTools
@@ -1188,6 +1206,26 @@ QT_FEATURE_pushbutton:INTERNAL=ON
 QT_FEATURE_qqnx_imf:INTERNAL=OFF
 //Qt feature: qqnx_pps (from target Qt6::Core)
 QT_FEATURE_qqnx_pps:INTERNAL=OFF
+//Qt feature: qt3d_animation (from target Qt6::3DCore)
+QT_FEATURE_qt3d_animation:INTERNAL=ON
+//Qt feature: qt3d_assimp (from target Qt6::3DCore)
+QT_FEATURE_qt3d_assimp:INTERNAL=ON
+//Qt feature: qt3d_extras (from target Qt6::3DCore)
+QT_FEATURE_qt3d_extras:INTERNAL=ON
+//Qt feature: qt3d_input (from target Qt6::3DCore)
+QT_FEATURE_qt3d_input:INTERNAL=ON
+//Qt feature: qt3d_logic (from target Qt6::3DCore)
+QT_FEATURE_qt3d_logic:INTERNAL=ON
+//Qt feature: qt3d_opengl_renderer (from target Qt6::3DRender)
+QT_FEATURE_qt3d_opengl_renderer:INTERNAL=ON
+//Qt feature: qt3d_render (from target Qt6::3DCore)
+QT_FEATURE_qt3d_render:INTERNAL=ON
+//Qt feature: qt3d_rhi_renderer (from target Qt6::3DRender)
+QT_FEATURE_qt3d_rhi_renderer:INTERNAL=ON
+//Qt feature: qt3d_system_assimp (from target Qt6::3DCore)
+QT_FEATURE_qt3d_system_assimp:INTERNAL=OFF
+//Qt feature: qt3d_vulkan (from target Qt6::3DRender)
+QT_FEATURE_qt3d_vulkan:INTERNAL=ON
 //Qt feature: radiobutton (from target Qt6::Widgets)
 QT_FEATURE_radiobutton:INTERNAL=ON
 //Qt feature: raster_64bit (from target Qt6::Gui)

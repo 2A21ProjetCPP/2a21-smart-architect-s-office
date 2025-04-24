@@ -1995,6 +1995,566 @@
 			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Charts/Qt6ChartsVersionlessTargets.cmake"
 		},
 		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreConfigVersionImpl.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreDependencies.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentConfigVersionImpl.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentDependencies.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentVersionlessTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkDependencies.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkVersionlessTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkPlugins.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QGlibNetworkInformationPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QGlibNetworkInformationPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QGlibNetworkInformationPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QGlibNetworkInformationPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QNetworkManagerNetworkInformationPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QNetworkManagerNetworkInformationPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QNetworkManagerNetworkInformationPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QNetworkManagerNetworkInformationPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreVersionlessTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderConfigVersionImpl.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderDependencies.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderVersionlessTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt63DRenderPlugins.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6AssimpSceneImportPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6AssimpSceneImportPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6AssimpSceneImportPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6AssimpSceneImportPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6DefaultGeometryLoaderPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6DefaultGeometryLoaderPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6DefaultGeometryLoaderPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6DefaultGeometryLoaderPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFGeometryLoaderPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFGeometryLoaderPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFGeometryLoaderPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFGeometryLoaderPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFSceneExportPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFSceneExportPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFSceneExportPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFSceneExportPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFSceneImportPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFSceneImportPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFSceneImportPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6GLTFSceneImportPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6OpenGLRendererPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6OpenGLRendererPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6OpenGLRendererPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6OpenGLRendererPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6RhiRendererPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6RhiRendererPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6RhiRendererPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6RhiRendererPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6Scene2DPluginConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6Scene2DPluginTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6Scene2DPluginTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DRender/Qt6Scene2DPluginAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasConfigVersionImpl.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasDependencies.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputConfigVersionImpl.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputDependencies.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputVersionlessTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DInput/Qt63DInputPlugins.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic/Qt63DLogicConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic/Qt63DLogicConfigVersionImpl.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic/Qt63DLogicConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic/Qt63DLogicDependencies.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic/Qt63DLogicTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic/Qt63DLogicTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic/Qt63DLogicAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DLogic/Qt63DLogicVersionlessTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DExtras/Qt63DExtrasVersionlessTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfigVersion.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfigVersionImpl.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortConfig.cmake"
+		},
+		{
+			"isCMake" : true,
+			"isExternal" : true,
+			"path" : "/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortDependencies.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortTargets.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortTargets-relwithdebinfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortAdditionalTargetInfo.cmake"
+		},
+		{
+			"isExternal" : true,
+			"path" : "/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6SerialPort/Qt6SerialPortVersionlessTargets.cmake"
+		},
+		{
 			"path" : "icons.qrc"
 		}
 	],
