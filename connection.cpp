@@ -1,27 +1,21 @@
 #include "connection.h"
+#include <QDebug>
 
-Connection::Connection()
-{
-
-}
+Connection::Connection(){}
 
 bool Connection::createconnect()
 {
-    bool test=false;
-    db = QSqlDatabase::addDatabase("QODBC");
-    db.setDatabaseName("OracleDB");//inserer le nom de la source de données
-    db.setUserName("projetarchi");//inserer nom de l'utilisateur
-    db.setPassword("123456");//inserer mot de passe de cet utilisateur
+    QSqlDatabase db = QSqlDatabase::addDatabase("QODBC");
+    db.setDatabaseName("OracleDB");
+    db.setPort(1521);
+    db.setUserName("projetarchi");
+    db.setPassword("123456");
 
-    if (db.open())
-        test=true;
-
-
-
-
-
-    return  test;
-}
-void Connection::closeConnection(){
-    db.close();
+    if (db.open()) {
+        qDebug() << "Connected successfully!";
+        return true;
+    } else {
+        qDebug() << "failed to connect: " << db.lastError().text();
+        return false;
+    }
 }

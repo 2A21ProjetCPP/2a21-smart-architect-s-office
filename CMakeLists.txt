@@ -9,14 +9,17 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets SerialPort)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets PrintSupport Sql 3DCore 3DRender 3DExtras Charts SerialPort)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets SerialPort PrintSupport Sql 3DCore 3DRender 3DExtras Charts)
 
 set(PROJECT_SOURCES
         main.cpp
         gemployee.cpp
         gemployee.h
         gemployee.ui
+        chantier.h
+        chantier.cpp
+        icons.qrc
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -29,33 +32,21 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         arduino.h arduino.cpp
 
     )
-# Define target properties for Android with Qt 6 as:
-#    set_property(TARGET Gemployee APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
-#                 ${CMAKE_CURRENT_SOURCE_DIR}/android)
-# For more information, see https://doc.qt.io/qt-6/qt-add-executable.html#target-creation
 else()
     if(ANDROID)
-        add_library(Gemployee SHARED
-            ${PROJECT_SOURCES}
-        )
-# Define properties for Android with Qt 5 after find_package() calls as:
-#    set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
+    add_library(Gemployee SHARED
+        ${PROJECT_SOURCES}
+    )
     else()
         add_executable(Gemployee
             ${PROJECT_SOURCES}
         )
     endif()
 endif()
-find_package(Qt6 REQUIRED COMPONENTS Sql)
-find_package(Qt6 REQUIRED COMPONENTS Charts)
 #include_directories("C:/opencv/build/include")
-target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt6::Charts Qt6::Sql Qt6::SerialPort)
+target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Charts Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::SerialPort Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::3DCore Qt${QT_VERSION_MAJOR}::3DRender Qt${QT_VERSION_MAJOR}::3DExtras)
 # optimized "C:/opencv/build/x64/vc16/lib/opencv_world4110.lib" debug     "C:/opencv/build/x64/vc16/lib/opencv_world4110d.lib" zidha target_link_libraries
 
-
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
 if(${QT_VERSION} VERSION_LESS 6.1.0)
   set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.Gemployee)
 endif()

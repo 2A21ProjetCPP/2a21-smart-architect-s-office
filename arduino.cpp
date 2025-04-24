@@ -76,6 +76,4 @@ void Arduino::write_to_arduino( QByteArray d)
     }else{
         qDebug() << "Couldn't write to serial!";
     }
-
-
 }

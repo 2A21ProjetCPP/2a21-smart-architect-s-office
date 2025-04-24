@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "employee.h"
+#include "chantier.h"
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QSqlQuery>
@@ -12,6 +13,16 @@
 #include <QSqlTableModel>
 #include <QSqlError>
 #include <QSortFilterProxyModel>
+#include <QFileDialog>
+#include <QSqlQueryModel>
+#include <QProcess>
+#include <Qt3DCore/QEntity>
+#include <Qt3DRender/QCamera>
+#include <Qt3DRender/QPointLight>
+#include <Qt3DRender/QMesh>
+#include <Qt3DExtras/QPhongMaterial>
+#include <Qt3DExtras/Qt3DWindow>
+#include<Qt3DExtras/QOrbitCameraController>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -49,11 +60,44 @@ private slots:
 
     //void on_pushButton_3_clicked();
 
+    void on_addImage_clicked();
+    void on_confirmButton_5_clicked();
+    void on_leSearch_2_textChanged(const QString &text);
+    void on_chantierTable_doubleClicked(const QModelIndex &index);
+    void on_chantierTable_clicked(const QModelIndex &index);
+    void on_cancelButton_clicked();
+    void on_sortButton_2_clicked();
+    void on_pdfButton_2_clicked();
+    void on_AddTask_clicked();
+    void on_ConfirmTask_clicked();
+    void on_todoTable_doubleClicked(const QModelIndex &index);
+    void on_addPromptImage_clicked();
+    void on_goPage1_clicked();
+    void on_goPage2_clicked();
+    void on_GenerateButton_clicked();
+    void on_goToEmployee_clicked();
+    void on_constructionSiteButton_clicked();
+
 private:
     Ui::Gemployee *ui;
     QByteArray imageData;
     Employee em;
-
+    Chantier *chantier;
+    QSqlTableModel *model;
+    QSqlQueryModel *displayModel;
+    QSqlTableModel *todoSqlModel;
+    QSqlQueryModel *todoDisplayModel;
+    QString blueprintPath;
+    bool isUpdateMode;
+    int updateId;
+    int selectedChantierId;
+    bool isTaskUpdateMode;
+    int taskUpdateId;
+    QString promptImagePath;
+    Qt3DExtras::Qt3DWindow *view;
+    QWidget *container;
+    Qt3DCore::QEntity *rootEntity;
+    Qt3DRender::QMesh *mesh;
 
 public slots:
     void onRowDoubleClicked(const QModelIndex &index);
