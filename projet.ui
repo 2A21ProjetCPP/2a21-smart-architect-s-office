@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1156</width>
-    <height>584</height>
+    <width>1155</width>
+    <height>600</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -751,6 +751,29 @@ QLineEdit::placeholder {
        <string>trier</string>
       </property>
      </widget>
+     <widget class="QPushButton" name="temp">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>10</y>
+        <width>71</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">	background-color: rgb(189, 211, 232);
+    border: 2px solid #0A2472; /* Bordure bleu nuit */
+    border-radius: 5px; /* Coins arrondis */
+    color: rgb(0, 0, 127); /* Texte en blanc */
+    font-size: 14px; /* Taille de police */
+    padding: 5px; /* Espacement interne */
+    font-weight: bold; /* Texte en gras */
+    transition: background-color 0.3s ease; /* Transition douce pour le hover */</string>
+      </property>
+      <property name="text">
+       <string>temp</string>
+      </property>
+     </widget>
     </widget>
     <widget class="QWidget" name="nav" native="true">
      <property name="geometry">
@@ -1173,7 +1196,7 @@ QPushButton:disabled {
         <x>270</x>
         <y>10</y>
         <width>701</width>
-        <height>451</height>
+        <height>511</height>
        </rect>
       </property>
       <widget class="QTableWidget" name="tp">
@@ -1380,6 +1403,45 @@ border:null;</string>
          <width>36</width>
          <height>36</height>
         </size>
+       </property>
+      </widget>
+      <widget class="QLabel" name="labelHumidity">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>382</y>
+         <width>378</width>
+         <height>54</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Humidité: </string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="labelStatus">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>443</y>
+         <width>378</width>
+         <height>55</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Status: </string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="labelTemperature">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>320</y>
+         <width>378</width>
+         <height>55</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Température: </string>
        </property>
       </widget>
      </widget>

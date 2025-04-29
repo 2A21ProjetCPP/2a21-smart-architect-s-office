@@ -12,6 +12,11 @@
 #include <QMediaDevices>
 #include <QAudioDevice>
 #include <QTextToSpeech>
+#include <QSerialPort>
+#include <QSerialPortInfo>
+#include <QLabel>
+#include <QVBoxLayout>
+#include <QRegularExpression>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -50,10 +55,12 @@ private slots:
     void trierParId();
     void rechercherProjet();
     void afficherStatistiques();
-    void envoyerParEmail();
+    // void envoyerParEmail();
     // Audio and Speech processing slots
     void on_voice_clicked();
     void processAudioBuffer();
+    void readData();
+
 
 private:
     // Private Members
@@ -65,6 +72,26 @@ private:
     void startRecording();
     void stopRecording();
     QString recognizeSpeech(const QByteArray &audioData);
+    // Membres pour la communication série
+    QSerialPort *arduino;
+    static const quint16 arduino_vendor_id = 0x2341; // VID Arduino (ajuster si nécessaire)
+    static const quint16 arduino_product_id = 0x0043; // PID Arduino (ajuster si nécessaire)
+    QString arduino_port_name;
+    bool arduino_is_available;
+
+    // Widgets UI
+    QLabel *labelTemperature;
+    QLabel *labelHumidity;
+    QLabel *labelStatus;
+
+    // Méthodes d'initialisation
+    void setupUI();
+    void setupArduino();
+
+    // Méthodes de traitement
+    void processLine(const QByteArray &line);
+    void updateUI(float temperature, float humidity);
+    void showError(const QString &message);
 };
 
 #endif // GPROJET_H

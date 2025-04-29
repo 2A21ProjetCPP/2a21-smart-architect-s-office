@@ -2,31 +2,33 @@ cmake_minimum_required(VERSION 3.16)
 
 project(projet VERSION 0.1 LANGUAGES CXX)
 
-# Enable Qt automatic processing
+# Enable Qt auto-processing
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-# C++ standard
+# Set C++ Standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find Qt packages
+# Find Qt Packages
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS
-    Core Widgets Sql Charts Multimedia TextToSpeech Network
+    Core Widgets Sql Charts Multimedia TextToSpeech Network SerialPort  # Ajout de SerialPort
 )
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS
-    Core Widgets Sql Charts Multimedia TextToSpeech Network
+    Core Widgets Sql Charts Multimedia TextToSpeech Network SerialPort  # Ajout de SerialPort
 )
 
-# Manually specify cURL paths (adjust these paths if needed)
-set(CURL_INCLUDE_DIR "C:/Users/brahim/Desktop/curl-8.13.0_2-win64-mingw/include/curl")
-set(CURL_LIBRARY "C:/Users/brahim/Desktop/curl-8.13.0_2-win64-mingw/lib/libcurl.a")
+# Find QSMTP library
+# find_package(QSmtp REQUIRED)
 
-# Use cURL
-find_package(CURL REQUIRED)
+# Find CURL library
+find_library(CURL_LIBRARY_PATH libcurl PATHS "C:/Users/brahim/Desktop/curl-8.13.0_2-win64-mingw/lib" REQUIRED)
+include_directories("C:/Users/brahim/Desktop/curl-8.13.0_2-win64-mingw/include")
 
-# Source files
+# -----------------------------
+# Project Sources
+# -----------------------------
 set(PROJECT_SOURCES
     main.cpp
     projet.cpp
@@ -39,7 +41,7 @@ set(PROJECT_SOURCES
     resource.qrc
 )
 
-# Create executable
+# Create the Executable
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(projet MANUAL_FINALIZATION ${PROJECT_SOURCES})
 else()
@@ -47,9 +49,12 @@ else()
 endif()
 
 # Include directories
-target_include_directories(projet PRIVATE ${CURL_INCLUDE_DIR})
+target_include_directories(projet PRIVATE
+    "C:/Users/brahim/Desktop/curl-8.13.0_2-win64-mingw/include"
+    ${QSmtp_INCLUDE_DIRS}
+)
 
-# Link libraries
+# Link Libraries
 target_link_libraries(projet PRIVATE
     Qt${QT_VERSION_MAJOR}::Core
     Qt${QT_VERSION_MAJOR}::Widgets
@@ -58,10 +63,12 @@ target_link_libraries(projet PRIVATE
     Qt${QT_VERSION_MAJOR}::Multimedia
     Qt${QT_VERSION_MAJOR}::TextToSpeech
     Qt${QT_VERSION_MAJOR}::Network
-    ${CURL_LIBRARY}
+    Qt${QT_VERSION_MAJOR}::SerialPort  # Ajout de SerialPort
+    ${CURL_LIBRARY_PATH} # Use the manually set CURL library path
+    ${QSmtp_LIBRARIES}   # Link QSmtp library
 )
 
-# Platform-specific settings
+# Windows/macOS-specific settings
 if(APPLE)
     set_target_properties(projet PROPERTIES
         MACOSX_BUNDLE TRUE

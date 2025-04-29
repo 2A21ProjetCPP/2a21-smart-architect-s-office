@@ -31,7 +31,12 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QBuffer>
-
+#include <curl/curl.h>
+#include <QSslSocket>
+#include <QSerialPort>
+#include <QSerialPortInfo>
+//#include <QSmtp>
+#include <QSerialPortInfo>
 
 GProjet::GProjet(QWidget *parent)
     : QMainWindow(parent)
@@ -49,10 +54,47 @@ GProjet::GProjet(QWidget *parent)
     connect(ui->recherches, &QPushButton::clicked, this, &GProjet::rechercherProjet);
     connect(ui->stat, &QPushButton::clicked, this, &GProjet::afficherStatistiques);
     connect(ui->voice, &QPushButton::clicked, this, &GProjet::on_voice_clicked);
-    connect(ui->mail, &QPushButton::clicked, this, &GProjet::envoyerParEmail);
+   // connect(ui->mail, &QPushButton::clicked, this, &GProjet::envoyerParEmail);
 
     speech = new QTextToSpeech(this);
+    // Configuration de l'interface
+    setWindowTitle("Serial Monitor");
+    resize(400, 250);
 
+    // Style des éléments UI
+    ui->labelTemperature->setStyleSheet("font-size: 14px; margin-left: 20px;");
+    ui->labelHumidity->setStyleSheet("font-size: 14px; margin-left: 20px;");
+    ui->labelStatus->setStyleSheet("font-size: 14px; font-style: italic;");
+
+    // Initialisation de la communication série
+    arduino = new QSerialPort(this);
+    arduino_is_available = false;
+
+    // Recherche de l'Arduino
+    foreach(const QSerialPortInfo &serialPortInfo, QSerialPortInfo::availablePorts()){
+        if(serialPortInfo.hasVendorIdentifier() && serialPortInfo.hasProductIdentifier()){
+            if((serialPortInfo.vendorIdentifier() == arduino_vendor_id) &&
+                (serialPortInfo.productIdentifier() == arduino_product_id)){
+                arduino_port_name = serialPortInfo.portName();
+                arduino_is_available = true;
+            }
+        }
+    }
+
+    // Configuration de la connexion série
+    if(arduino_is_available){
+        arduino->setPortName(arduino_port_name);
+        arduino->open(QSerialPort::ReadOnly);
+        arduino->setBaudRate(QSerialPort::Baud9600);
+        arduino->setDataBits(QSerialPort::Data8);
+        arduino->setParity(QSerialPort::NoParity);
+        arduino->setStopBits(QSerialPort::OneStop);
+        arduino->setFlowControl(QSerialPort::NoFlowControl);
+
+        connect(arduino, &QSerialPort::readyRead, this, &GProjet::readData);
+    } else {
+        QMessageBox::warning(this, "Erreur de port", "Arduino non trouvé!");
+    }
 }
 
 void GProjet::on_voice_clicked()
@@ -95,10 +137,6 @@ void GProjet::startRecording()
     audioInput = new QAudioSource(inputDevice, format, this);
     audioInput->start(audioBuffer); // Start recording into the buffer
 }
-
-
-
-
 
 void GProjet::stopRecording()
 {
@@ -163,67 +201,103 @@ void GProjet::processAudioBuffer()
     }
 }
 
-
 QString GProjet::recognizeSpeech(const QByteArray &audioData)
 {
-    QUrl url( "https://speech.googleapis.com/v1/speech:recognize");
-    QNetworkRequest request(url);
-    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-
-    // Prepare the JSON payload
-    QJsonObject config {
-        {"encoding", "LINEAR16"},
-        {"sampleRateHertz", 16000},
-        {"languageCode", "fr-FR"}
-    };
-
-    QJsonObject audio {
-        {"content", QString(audioData.toBase64())}  // Encode audio data in Base64
-    };
-
-    QJsonObject payload {
-        {"config", config},
-        {"audio", audio}
-    };
-
-    QNetworkAccessManager manager;
-    QNetworkReply *reply = manager.post(request, QJsonDocument(payload).toJson());
-
-    QEventLoop loop;
-    connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
-    loop.exec();
-
-    if (reply->error() == QNetworkReply::NoError) {
-        QByteArray response = reply->readAll();
-        QJsonDocument jsonDoc = QJsonDocument::fromJson(response);
-        return jsonDoc["results"][0]["alternatives"][0]["transcript"].toString();
-    } else {
-        qDebug() << "API Error:" << reply->errorString();
+    CURL *curl = curl_easy_init();
+    if (!curl) {
+        qDebug() << "CURL initialization failed";
         return QString();
     }
+
+    CURLcode res;
+    std::string responseStr;
+
+    // Prepare headers
+    struct curl_slist *headers = nullptr;
+    headers = curl_slist_append(headers, "x-rapidapi-key: 791da6c58bmsh0a1da3ec10a35dap11c23ajsn4a7e56d67da9");
+    headers = curl_slist_append(headers, "x-rapidapi-host: speech-to-text-ai.p.rapidapi.com");
+    headers = curl_slist_append(headers, "Content-Type: application/octet-stream");
+
+    if (!headers) {
+        qDebug() << "Failed to set HTTP headers";
+        curl_easy_cleanup(curl);
+        return QString();
+    }
+
+    // Set CURL options
+    if (curl_easy_setopt(curl, CURLOPT_URL, "https://speech-to-text-ai.p.rapidapi.com/transcribe") != CURLE_OK ||
+        curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers) != CURLE_OK ||
+        curl_easy_setopt(curl, CURLOPT_POST, 1L) != CURLE_OK ||
+        curl_easy_setopt(curl, CURLOPT_POSTFIELDS, audioData.data()) != CURLE_OK ||
+        curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, static_cast<long>(audioData.size())) != CURLE_OK)
+    {
+        qDebug() << "Failed to set CURL options";
+        curl_slist_free_all(headers);
+        curl_easy_cleanup(curl);
+        return QString();
+    }
+
+    // Response callback
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, +[](char *ptr, size_t size, size_t nmemb, void *userdata) -> size_t {
+        std::string *str = static_cast<std::string *>(userdata);
+        str->append(ptr, size * nmemb);
+        return size * nmemb;
+    });
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &responseStr);
+
+    // Perform request
+    res = curl_easy_perform(curl);
+    if (res != CURLE_OK) {
+        qDebug() << "CURL error:" << curl_easy_strerror(res);
+        curl_slist_free_all(headers);
+        curl_easy_cleanup(curl);
+        return QString();
+    }
+
+    // Cleanup CURL objects
+    curl_slist_free_all(headers);
+    curl_easy_cleanup(curl);
+
+    // Parse JSON response
+    QJsonDocument jsonDoc = QJsonDocument::fromJson(QByteArray::fromStdString(responseStr));
+    if (!jsonDoc.isObject()) {
+        qDebug() << "Invalid JSON response:" << QString::fromStdString(responseStr);
+        return QString();
+    }
+
+    QJsonObject obj = jsonDoc.object();
+    if (obj.contains("text")) {
+        QString recognizedText = obj["text"].toString();
+        qDebug() << "Recognized text:" << recognizedText;
+        return recognizedText;
+    }
+
+    qDebug() << "Response missing 'text' field:" << QString::fromStdString(responseStr);
+    return QString();
 }
 
 
-
-
 GProjet::~GProjet()
-{
+{    if(arduino->isOpen()){
+        arduino->close();
+    }
     delete ui;
 }
 
 
-void GProjet::envoyerParEmail()
-{
+
+
+/*void GProjet::envoyerParEmail() {
     if (selectedRow == -1) {
         QMessageBox::warning(this, "Erreur", "Aucun projet sélectionné !");
         return;
     }
 
-    // Récupérer les données du projet
+    // Récupération des données du projet
     QString projectId = ui->tp->item(selectedRow, 0)->text();
     QString projectName = ui->tp->item(selectedRow, 1)->text();
 
-    // Récupérer l'email du client depuis la base de données
+    // Récupération de l'email du client
     QSqlQuery query;
     query.prepare("SELECT c.EMAIL FROM CLIENTS c "
                   "JOIN PROJET p ON c.NOM = p.NOM "
@@ -237,7 +311,20 @@ void GProjet::envoyerParEmail()
 
     QString clientEmail = query.value(0).toString();
 
-    // Préparer le corps du message
+    // Configuration du serveur SMTP
+    QSmtp smtp;
+    smtp.setHost("smtp.example.com"); // Remplacez par votre serveur SMTP
+    smtp.setPort(465); // Port SSL standard
+    smtp.setConnectionType(QSmtp::SslConnection);
+    smtp.setUsername("votre@email.com"); // Votre adresse email
+    smtp.setPassword("votre_mot_de_passe"); // Votre mot de passe
+
+    // Création du message
+    QMailMessage message;
+    message.setSender("votre@email.com");
+    message.addTo(clientEmail);
+    message.setSubject("Détails du Projet: " + projectName);
+
     QString body = QString(
                        "Bonjour,\n\n"
                        "Voici les détails du projet :\n\n"
@@ -248,58 +335,23 @@ void GProjet::envoyerParEmail()
                        "Date de Début: %5\n"
                        "Date de Fin: %6\n\n"
                        "Cordialement,\n"
-                       "Votre Application de Gestion de Projets"
-                       ).arg(projectName,
+                       "Votre Application de Gestion de Projets")
+                       .arg(projectName,
                             projectId,
-                            ui->tp->item(selectedRow, 2)->text(), // budget
-                            ui->tp->item(selectedRow, 3)->text(), // status
-                            ui->tp->item(selectedRow, 4)->text(), // start date
-                            ui->tp->item(selectedRow, 5)->text()); // end date
+                            ui->tp->item(selectedRow, 2)->text(),
+                            ui->tp->item(selectedRow, 3)->text(),
+                            ui->tp->item(selectedRow, 4)->text(),
+                            ui->tp->item(selectedRow, 5)->text());
 
-    // Configure et envoyer l'email via un service API (exemple avec EmailJS)
-    QNetworkAccessManager *manager = new QNetworkAccessManager(this);
-    QUrl url("https://api.emailjs.com/api/v1.0/email/send");
+    message.setBody(body);
 
-    QNetworkRequest request(url);
-    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-
-    // Préparer les paramètres pour EmailJS ou tout autre service
-    QJsonObject templateParams {
-        {"client_email", clientEmail},
-        {"project_name", projectName},
-        {"project_id", projectId},
-        {"email_body", body}
-    };
-
-    QJsonObject payload {
-        {"service_id", "service_etvaz1h"},       // Remplacez par votre service_id
-        {"template_id", "template_v27hm8c"},    // Remplacez par votre template_id
-        {"user_id", "D7fjAU8HQzZCGCQZo"},       // Remplacez par votre user_id
-        {"template_params", templateParams}
-    };
-
-    // Envoi de la requête
-    QNetworkReply *reply = manager->post(request, QJsonDocument(payload).toJson());
-
-    // Gérer la réponse de manière asynchrone
-    connect(reply, &QNetworkReply::finished, [reply, this]() {
-        if (reply->error() == QNetworkReply::NoError) {
-            QByteArray response = reply->readAll();
-            if (response.contains("OK")) {
-                QMessageBox::information(this, "Succès", "Email envoyé avec succès !");
-            } else {
-                QMessageBox::warning(this, "Avertissement",
-                                     "Réponse inattendue du serveur : " + response);
-            }
-        } else {
-            QMessageBox::critical(this, "Erreur",
-                                  QString("Erreur %1: %2")
-                                      .arg(reply->error())
-                                      .arg(reply->errorString()));
-        }
-        reply->deleteLater();
-    });
-}
+    // Envoi du message
+    if (!smtp.send(message)) {
+        QMessageBox::critical(this, "Erreur", "Échec de l'envoi de l'email: " + smtp.lastError());
+    } else {
+        QMessageBox::information(this, "Succès", "Email envoyé avec succès !");
+    }
+}*/
 
 void GProjet::on_add_clicked()
 {
@@ -417,10 +469,10 @@ void GProjet::generatepdf()
         return;
     }
 
-    int leftMargin = 80;
-    int topMargin = 80;
-    int rowHeight = 80;
-    int colWidth = 210;
+    int leftMargin = 50;
+    int topMargin = 50;
+    int rowHeight = 180;
+    int colWidth = 340;
     int y = topMargin;
 
     painter.setFont(QFont("Arial", 16, QFont::Bold));
@@ -572,3 +624,134 @@ void GProjet::trierParId()
     ascendant = !ascendant;
 }
 
+
+/*void GProjet::readData()
+{
+    static QByteArray dataBuffer;
+    dataBuffer.append(arduino->readAll());
+
+    while(dataBuffer.contains('\n')) {
+        int lineEnd = dataBuffer.indexOf('\n');
+        QByteArray line = dataBuffer.left(lineEnd).trimmed();
+        dataBuffer.remove(0, lineEnd + 1);
+
+        QString data = QString::fromUtf8(line);
+        qDebug() << "Données reçues:" << data;
+
+        // Parsing des données au format "Humidité: XX.XX %    Température: XX.XX °C"
+        QStringList parts = data.split('\t');
+        if(parts.size() >= 2) {
+            QString humidityStr = parts[0].replace("Humidité: ", "").replace(" %", "");
+            QString tempStr = parts[1].replace("Température: ", "").replace(" °C", "");
+
+            bool ok1, ok2;
+            float humidity = humidityStr.toFloat(&ok1);
+            float temperature = tempStr.toFloat(&ok2);
+
+            if(ok1 && ok2) {
+                // Mise à jour de l'interface
+                ui->labelHumidity->setText(QString("- Humidité: %1 %").arg(humidity, 0, 'f', 2));
+                ui->labelTemperature->setText(QString("- Température: %1 °C").arg(temperature, 0, 'f', 2));
+
+                if(temperature > 30.0) {
+                    ui->labelStatus->setText("Projet en pause (Trop chaud)");
+                    ui->labelStatus->setStyleSheet("color: red;");
+                } else {
+                    ui->labelStatus->setText("Projet en marche");
+                    ui->labelStatus->setStyleSheet("color: green;");
+                }
+            }
+        }
+    }
+}
+*/
+
+void GProjet::readData()
+{
+    static QByteArray dataBuffer;
+    dataBuffer.append(arduino->readAll());
+
+    while(dataBuffer.contains('\n')) {
+        int lineEnd = dataBuffer.indexOf('\n');
+        QByteArray line = dataBuffer.left(lineEnd).trimmed();
+        dataBuffer.remove(0, lineEnd + 1);
+
+        QString data = QString::fromUtf8(line);
+        qDebug() << "Données reçues:" << data;
+
+        // Parsing des données
+        QStringList parts = data.split('\t');
+        if(parts.size() >= 2) {
+            QString humidityStr = parts[0].replace("Humidité: ", "").replace(" %", "");
+            QString tempStr = parts[1].replace("Température: ", "").replace(" °C", "");
+
+            bool ok1, ok2;
+            float humidity = humidityStr.toFloat(&ok1);
+            float temperature = tempStr.toFloat(&ok2);
+
+            if(ok1 && ok2) {
+                // Mise à jour de l'interface
+                ui->labelHumidity->setText(QString("Humidité: %1%").arg(humidity, 0, 'f', 1));
+                ui->labelTemperature->setText(QString("Température: %1°C").arg(temperature, 0, 'f', 1));
+
+                QSqlDatabase db = QSqlDatabase::database();
+                if(!db.isOpen()) {
+                    qDebug() << "Base de données non connectée";
+                    return;
+                }
+
+                if(temperature > 30.0) {
+                    ui->labelStatus->setText("⚠️ Projets en cours mis en pause (T>30°C)");
+                    ui->labelStatus->setStyleSheet("color: red; font-weight: bold;");
+
+                    // Vérification avant mise à jour
+                    QSqlQuery checkQuery;
+                    if(!checkQuery.exec("SELECT COUNT(*) FROM PROJETARCHI.PROJET WHERE STATUE = 'En cours'")) {
+                        qDebug() << "Erreur vérification:" << checkQuery.lastError().text();
+                        return;
+                    }
+                    checkQuery.next();
+                    int projectsEnCours = checkQuery.value(0).toInt();
+
+                    if(projectsEnCours > 0) {
+                        QSqlQuery updateQuery;
+                        updateQuery.prepare("UPDATE PROJETARCHI.PROJET SET STATUE = 'En pause' "
+                                            "WHERE STATUE = 'En cours'");
+
+                        if(!updateQuery.exec()) {
+                            qDebug() << "Erreur mise à jour:" << updateQuery.lastError().text();
+                            QMessageBox::critical(this, "Erreur",
+                                                  "Échec de la mise en pause:\n" + updateQuery.lastError().text());
+                        } else {
+                            int affected = updateQuery.numRowsAffected();
+                            qDebug() << "Projets mis en pause:" << affected;
+
+                            // Vérification après mise à jour
+                            QSqlQuery verifyQuery;
+                            verifyQuery.exec("SELECT COUNT(*) FROM PROJETARCHI.PROJET WHERE STATUE = 'En pause'");
+                            verifyQuery.next();
+                            qDebug() << "Projets en pause après update:" << verifyQuery.value(0).toInt();
+
+                            P.afficher(ui); // Rafraîchir l'affichage
+                        }
+                    }
+                }
+                else if(temperature <= 28.0) { // Seuil bas pour éviter les oscillations
+                    ui->labelStatus->setText("Projets en marche");
+                    ui->labelStatus->setStyleSheet("color: green;");
+
+                    QSqlQuery reactivateQuery;
+                    reactivateQuery.prepare("UPDATE PROJETARCHI.PROJET SET STATUE = 'En cours' "
+                                            "WHERE STATUE = 'En pause'");
+
+                    if(!reactivateQuery.exec()) {
+                        qDebug() << "Erreur réactivation:" << reactivateQuery.lastError().text();
+                    } else {
+                        qDebug() << "Projets réactivés:" << reactivateQuery.numRowsAffected();
+                        P.afficher(ui);
+                    }
+                }
+            }
+        }
+    }
+}

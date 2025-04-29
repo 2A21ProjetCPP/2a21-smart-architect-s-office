@@ -57,6 +57,7 @@ public:
     QPushButton *recherches;
     QLineEdit *recherche;
     QPushButton *tri;
+    QPushButton *temp;
     QWidget *nav;
     QWidget *rightmenu;
     QWidget *leftmenu;
@@ -78,12 +79,15 @@ public:
     QTableWidget *tp;
     QPushButton *ref;
     QPushButton *pdf;
+    QLabel *labelHumidity;
+    QLabel *labelStatus;
+    QLabel *labelTemperature;
 
     void setupUi(QMainWindow *projet)
     {
         if (projet->objectName().isEmpty())
             projet->setObjectName("projet");
-        projet->resize(1156, 584);
+        projet->resize(1155, 600);
         centralwidget = new QWidget(projet);
         centralwidget->setObjectName("centralwidget");
         widget_2 = new QWidget(centralwidget);
@@ -505,6 +509,17 @@ public:
 "    padding: 5px; /* Espacement interne */\n"
 "    font-weight: bold; /* Texte en gras */\n"
 "    transition: background-color 0.3s ease; /* Transition douce pour le hover */"));
+        temp = new QPushButton(header);
+        temp->setObjectName("temp");
+        temp->setGeometry(QRect(710, 10, 71, 31));
+        temp->setStyleSheet(QString::fromUtf8("	background-color: rgb(189, 211, 232);\n"
+"    border: 2px solid #0A2472; /* Bordure bleu nuit */\n"
+"    border-radius: 5px; /* Coins arrondis */\n"
+"    color: rgb(0, 0, 127); /* Texte en blanc */\n"
+"    font-size: 14px; /* Taille de police */\n"
+"    padding: 5px; /* Espacement interne */\n"
+"    font-weight: bold; /* Texte en gras */\n"
+"    transition: background-color 0.3s ease; /* Transition douce pour le hover */"));
         nav = new QWidget(widget_2);
         nav->setObjectName("nav");
         nav->setGeometry(QRect(170, 60, 981, 521));
@@ -747,7 +762,7 @@ public:
 ""));
         affichage = new QWidget(nav);
         affichage->setObjectName("affichage");
-        affichage->setGeometry(QRect(270, 10, 701, 451));
+        affichage->setGeometry(QRect(270, 10, 701, 511));
         tp = new QTableWidget(affichage);
         if (tp->columnCount() < 6)
             tp->setColumnCount(6);
@@ -880,6 +895,15 @@ public:
         icon12.addFile(QString::fromUtf8(":/icon /pdf.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
         pdf->setIcon(icon12);
         pdf->setIconSize(QSize(36, 36));
+        labelHumidity = new QLabel(affichage);
+        labelHumidity->setObjectName("labelHumidity");
+        labelHumidity->setGeometry(QRect(10, 382, 378, 54));
+        labelStatus = new QLabel(affichage);
+        labelStatus->setObjectName("labelStatus");
+        labelStatus->setGeometry(QRect(10, 443, 378, 55));
+        labelTemperature = new QLabel(affichage);
+        labelTemperature->setObjectName("labelTemperature");
+        labelTemperature->setGeometry(QRect(10, 320, 378, 55));
         projet->setCentralWidget(centralwidget);
 
         retranslateUi(projet);
@@ -929,6 +953,7 @@ public:
         recherches->setText(QString());
         recherche->setPlaceholderText(QCoreApplication::translate("projet", "   search....", nullptr));
         tri->setText(QCoreApplication::translate("projet", "trier", nullptr));
+        temp->setText(QCoreApplication::translate("projet", "temp", nullptr));
         label_20->setText(QCoreApplication::translate("projet", "statue", nullptr));
         label_5->setText(QCoreApplication::translate("projet", "date_deb", nullptr));
 #if QT_CONFIG(whatsthis)
@@ -963,6 +988,9 @@ public:
         pdf->setWhatsThis(QCoreApplication::translate("projet", "<html><head/><body><p>ADD</p></body></html>", nullptr));
 #endif // QT_CONFIG(whatsthis)
         pdf->setText(QString());
+        labelHumidity->setText(QCoreApplication::translate("projet", "Humidit\303\251: ", nullptr));
+        labelStatus->setText(QCoreApplication::translate("projet", "Status: ", nullptr));
+        labelTemperature->setText(QCoreApplication::translate("projet", "Temp\303\251rature: ", nullptr));
     } // retranslateUi
 
 };

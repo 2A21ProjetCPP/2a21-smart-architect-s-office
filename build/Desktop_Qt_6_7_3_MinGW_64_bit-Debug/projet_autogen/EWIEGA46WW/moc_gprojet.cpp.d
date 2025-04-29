@@ -3,6 +3,7 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtCore/QBuffer \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QDate \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QDebug \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/QRegularExpression \
   C:/Qt/6.7.3/mingw_64/include/QtCore/QString \
   C:/Qt/6.7.3/mingw_64/include/QtCore/q20functional.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/q20memory.h \
@@ -79,6 +80,8 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtCore/qpair.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qpoint.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qprocessordetection.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qproperty.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qpropertyprivate.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qrect.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qrefcount.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qregularexpression.h \
@@ -123,6 +126,7 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtCore/qtversionchecks.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qtypeinfo.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qtypes.h \
+  C:/Qt/6.7.3/mingw_64/include/QtCore/qurl.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qutf8stringview.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qvariant.h \
   C:/Qt/6.7.3/mingw_64/include/QtCore/qvarlengtharray.h \
@@ -142,12 +146,14 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtGui/qkeysequence.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpaintdevice.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpalette.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qpicture.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpixelformat.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpixmap.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qpolygon.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qregion.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qrgb.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qrgba64.h \
+  C:/Qt/6.7.3/mingw_64/include/QtGui/qtextdocument.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qtgui-config.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qtguiexports.h \
   C:/Qt/6.7.3/mingw_64/include/QtGui/qtguiglobal.h \
@@ -167,6 +173,12 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
   C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
   C:/Qt/6.7.3/mingw_64/include/QtMultimedia/qtmultimediaglobal.h \
+  C:/Qt/6.7.3/mingw_64/include/QtSerialPort/QSerialPort \
+  C:/Qt/6.7.3/mingw_64/include/QtSerialPort/QSerialPortInfo \
+  C:/Qt/6.7.3/mingw_64/include/QtSerialPort/qserialport.h \
+  C:/Qt/6.7.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
+  C:/Qt/6.7.3/mingw_64/include/QtSerialPort/qserialportinfo.h \
+  C:/Qt/6.7.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSql \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlError \
   C:/Qt/6.7.3/mingw_64/include/QtSql/QSqlQuery \
@@ -183,19 +195,26 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/projet_au
   C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qtexttospeech.h \
   C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qtexttospeech_global.h \
   C:/Qt/6.7.3/mingw_64/include/QtTextToSpeech/qvoice.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/QLabel \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMainWindow \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QMessageBox \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QPushButton \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/QTableWidgetItem \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/QVBoxLayout \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractbutton.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractitemview.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractslider.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qabstractspinbox.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qdialog.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qframe.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qgridlayout.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qlabel.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qlayout.h \
+  C:/Qt/6.7.3/mingw_64/include/QtWidgets/qlayoutitem.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qmainwindow.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qmessagebox.h \
   C:/Qt/6.7.3/mingw_64/include/QtWidgets/qpushbutton.h \

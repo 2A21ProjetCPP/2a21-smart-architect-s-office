@@ -7,6 +7,7 @@
 *****************************************************************************/
 
 #include "../../../../gprojet.h"
+#include <QtGui/qtextcursor.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -44,9 +45,9 @@ constexpr auto qt_meta_stringdata_CLASSGProjetENDCLASS = QtMocHelpers::stringDat
     "trierParId",
     "rechercherProjet",
     "afficherStatistiques",
-    "envoyerParEmail",
     "on_voice_clicked",
-    "processAudioBuffer"
+    "processAudioBuffer",
+    "readData"
 );
 #else  // !QT_MOC_HAS_STRINGDATA
 #error "qtmochelpers.h not found or too old."
@@ -116,11 +117,11 @@ Q_CONSTINIT const QMetaObject GProjet::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'afficherStatistiques'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        // method 'envoyerParEmail'
-        QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'on_voice_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'processAudioBuffer'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'readData'
         QtPrivate::TypeAndForceComplete<void, std::false_type>
     >,
     nullptr
@@ -139,9 +140,9 @@ void GProjet::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         case 4: _t->trierParId(); break;
         case 5: _t->rechercherProjet(); break;
         case 6: _t->afficherStatistiques(); break;
-        case 7: _t->envoyerParEmail(); break;
-        case 8: _t->on_voice_clicked(); break;
-        case 9: _t->processAudioBuffer(); break;
+        case 7: _t->on_voice_clicked(); break;
+        case 8: _t->processAudioBuffer(); break;
+        case 9: _t->readData(); break;
         default: ;
         }
     }
