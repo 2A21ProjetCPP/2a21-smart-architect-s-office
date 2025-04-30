@@ -5,6 +5,7 @@
 #include "clients.h"
 #include "smssender.h"
 
+#include "arduino.h"
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
@@ -35,10 +36,18 @@ private slots:
     void on_comboBox_currentIndexChanged(int index);
 
     void on_pushButton_TRI1_2_clicked();
+    void chargerListeProjets();
+
+    void verifierEtAfficherRessourcesEpuisees();
+
+    void on_pushButton_verifRessources_clicked();
 
 private:
     Ui::MainWindow *ui;
     Clients c;
     SmsSender sender;
+    QByteArray data; // variable contenant les données reçues
+
+    Arduino A; // objet temporaire
 };
 #endif // GCLIENT_H

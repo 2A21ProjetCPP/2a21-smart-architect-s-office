@@ -782,7 +782,7 @@ QPushButton#pushButton_TRI1_2:disabled {
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>270</y>
+         <y>260</y>
          <width>131</width>
          <height>20</height>
         </rect>
@@ -800,7 +800,7 @@ QPushButton#pushButton_TRI1_2:disabled {
        <property name="geometry">
         <rect>
          <x>10</x>
-         <y>350</y>
+         <y>330</y>
          <width>171</width>
          <height>21</height>
         </rect>
@@ -837,8 +837,8 @@ QPushButton#pushButton_TRI1_2:disabled {
       <widget class="QLineEdit" name="numeroc">
        <property name="geometry">
         <rect>
-         <x>160</x>
-         <y>270</y>
+         <x>150</x>
+         <y>260</y>
          <width>171</width>
          <height>26</height>
         </rect>
@@ -847,8 +847,8 @@ QPushButton#pushButton_TRI1_2:disabled {
       <widget class="QDateEdit" name="datec">
        <property name="geometry">
         <rect>
-         <x>180</x>
-         <y>340</y>
+         <x>170</x>
+         <y>330</y>
          <width>161</width>
          <height>31</height>
         </rect>
@@ -1001,6 +1001,44 @@ QPushButton#pushbutton_delete:disabled {
         <string>DELETE</string>
        </property>
       </widget>
+      <widget class="QLabel" name="label">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>380</y>
+         <width>131</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>projet</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="chargerListeProjets">
+       <property name="geometry">
+        <rect>
+         <x>150</x>
+         <y>380</y>
+         <width>181</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <item>
+        <property name="text">
+         <string>projet A</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>projet B</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>projet c</string>
+        </property>
+       </item>
+      </widget>
      </widget>
      <widget class="QLabel" name="label_11">
       <property name="geometry">
@@ -1038,8 +1076,8 @@ QPushButton#pushbutton_delete:disabled {
      <widget class="QLabel" name="label_14">
       <property name="geometry">
        <rect>
-        <x>730</x>
-        <y>470</y>
+        <x>720</x>
+        <y>460</y>
         <width>201</width>
         <height>71</height>
        </rect>
@@ -1153,9 +1191,22 @@ QPushButton#STAT:disabled {
        <rect>
         <x>720</x>
         <y>520</y>
-        <width>256</width>
-        <height>192</height>
+        <width>351</width>
+        <height>221</height>
        </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_11">
+      <property name="geometry">
+       <rect>
+        <x>1042</x>
+        <y>470</y>
+        <width>141</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>verifié source</string>
       </property>
      </widget>
     </widget>

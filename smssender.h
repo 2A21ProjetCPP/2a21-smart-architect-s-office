@@ -13,6 +13,9 @@
 class SmsSender : public QObject
 {
     Q_OBJECT
+private:
+    QNetworkAccessManager *manager = new QNetworkAccessManager(this);
+
 public:
     SmsSender(QObject *parent = nullptr) : QObject(parent) {}
 
@@ -30,7 +33,7 @@ public:
         postData.addQueryItem("Body", message);
 
         // Create network manager
-        QNetworkAccessManager *manager = new QNetworkAccessManager(this);
+       // QNetworkAccessManager *manager = new QNetworkAccessManager(this);
 
         // Create request
         QNetworkRequest request(url);

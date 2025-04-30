@@ -35,9 +35,11 @@
 #include <QtCharts/QBarSeries>
 #include <QtCharts/QBarCategoryAxis>
 #include <QtCharts/QValueAxis>
+#include "smssender.h"
+#include "arduino.h"
 
 int id;
-
+ SmsSender sender;
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -46,6 +48,10 @@ MainWindow::MainWindow(QWidget *parent)
     // affichage
     ui->tableView->setModel(c.avoir());
     ui->tabc->setModel(c.afficher());
+
+    // 🔽 Appel de la méthode pour remplir la comboBox des projets
+    chargerListeProjets();
+
     // contrôle des entrées
     ui->numeroc->setValidator(new QIntValidator(0, 999999, this));
     // Champs de texte
@@ -53,15 +59,35 @@ MainWindow::MainWindow(QWidget *parent)
     QValidator *validator = new QRegularExpressionValidator(rx, this);
     ui->fnc->setValidator(validator);
     ui->lnc->setValidator(validator);
-}
+    connect(ui->pushButton_11, &QPushButton::clicked, this , &MainWindow::on_pushButton_verifRessources_clicked);
+    int ret=A.connect_arduino(); // lancer la connexion à arduino
+    switch(ret){
+    case(0):qDebug()<< "arduino is available and connected to : "<< A.getarduino_port_name();
+        break;
+    case(1):qDebug() << "arduino is available but not connected to :" <<A.getarduino_port_name();
+        break;
+    case(-1):qDebug() << "arduino is not available";
+    }
+    QObject::connect(A.getserial(),SIGNAL(readyRead()),this,SLOT(verifierEtAfficherRessourcesEpuisees())); // permet de lancer
+    //le slot update_label suite à la reception du signal readyRead (reception des données).
 
+}
+//done
+void MainWindow::chargerListeProjets()
+{
+    QMap<int, QString> projets = c.recupererListeProjets();
+
+    for (auto it = projets.begin(); it != projets.end(); ++it) {
+        ui->chargerListeProjets->addItem(it.value(), it.key());
+    }
+}
 
 MainWindow::~MainWindow()
 {
     delete ui;
 }
 
-//ajouter
+//ajouter done
 void MainWindow::on_ajouter_clicked()
 {
     QString nom = ui->fnc->text().trimmed();
@@ -74,36 +100,47 @@ void MainWindow::on_ajouter_clicked()
         QMessageBox::warning(this, "Champ vide", "Veuillez remplir tous les champs avant d'ajouter.");
         return;
     }
+
     // Vérification du format de l'email
     QRegularExpression emailFormat(R"(^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)");
     if (!emailFormat.match(email).hasMatch()) {
         QMessageBox::warning(this, "Email invalide", "Veuillez entrer une adresse email valide !");
         return;
     }
-    QDate selectedDate = ui->datec->date(); // Récupération de la date sélectionnée
+
     // Vérification que la date est future
+    QDate selectedDate = ui->datec->date();
     QDate today = QDate::currentDate();
     if (selectedDate <= today) {
         QMessageBox::warning(this, "Date invalide", "La date doit être supérieure à aujourd'hui !");
         return;
     }
 
-    Clients f(nom,prenom, email, phone,date);
-    bool test = f.ajouter();
+    if (ui->chargerListeProjets->currentIndex() == -1) {
+        QMessageBox::warning(this, "Projet manquant", "Veuillez sélectionner un projet !");
+        return;
+    }
+
+    int idProjet = ui->chargerListeProjets->currentData().toInt();
+    Clients f(nom, prenom, email, phone, date);
+    bool test = f.ajouterAvecProjet(idProjet);
+
     if (test) {
-        QMessageBox::information(nullptr, QObject::tr("ok"),
-                                 QObject::tr("Clients ajouté\nClick to cancel"), QMessageBox::Cancel);
+        QMessageBox::information(this, "Succès", "Client et projet ajoutés avec succès !");
         ui->fnc->clear();
         ui->lnc->clear();
         ui->emailc->clear();
         ui->datec->clear();
         ui->numeroc->clear();
+        ui->chargerListeProjets->setCurrentIndex(0);
         ui->tabc->setModel(c.afficher());
+        ui->tableView->setModel(c.avoir());
     } else {
-        QMessageBox::critical(nullptr, QObject::tr("not ok"), QObject::tr("Ajout non effectué"), QMessageBox::Cancel);
+        QMessageBox::critical(this, "Erreur", "Ajout du client ou association au projet échouée.");
     }
 }
-//update
+
+//update done
 void MainWindow::on_pushbutton_update_clicked()
 {
     QString nom = ui->fnc->text().trimmed();
@@ -144,7 +181,7 @@ void MainWindow::on_pushbutton_update_clicked()
         QMessageBox::critical(nullptr, QObject::tr("not ok"), QObject::tr("modification non effectué"), QMessageBox::Cancel);
     }
 }
-//delete
+//delete done
 void MainWindow::on_pushbutton_delete_clicked()
 {
     if (id == 0) {
@@ -168,25 +205,30 @@ void MainWindow::on_pushbutton_delete_clicked()
                               QObject::tr("Suppression non effectuée"), QMessageBox::Cancel);
     }
 }
-// remplissage
+// remplissage done
 void MainWindow::on_tabc_activated(const QModelIndex &index)
 {
-    QString val = ui->tabc->model()->data(index).toString();
-    QSqlQuery qry;
-    qry.prepare("SELECT * FROM clients WHERE id=" + val);
 
-    if (qry.exec()) {
-        while (qry.next()) {
-            id=qry.value(0).toInt();
-            ui->lnc->setText(qry.value(1).toString());
-            ui->fnc->setText(qry.value(2).toString());
-            ui->emailc->setText(qry.value(3).toString());
-            ui->datec->setDate(qry.value(4).toDate());
-            ui->numeroc->setText(qry.value(5).toString());
+
+        QString val = ui->tabc->model()->data(index).toString();
+        id = val.toInt();
+
+        QString nom, prenom, email, dateContrat, tel;
+
+        if (c.recupererClientParId(id, nom, prenom, email, dateContrat, tel)) {
+            ui->lnc->setText(nom);
+            ui->fnc->setText(prenom);
+            ui->emailc->setText(email);
+            ui->datec->setDate(QDate::fromString(dateContrat, "dd/MM/yyyy")); // adapte si nécessaire
+            ui->numeroc->setText(tel);
+        } else {
+            QMessageBox::warning(this, "Erreur", "Impossible de récupérer les données du client.");
         }
-    }
 }
-// trie
+
+
+
+// trie done
 void MainWindow::on_comboBox_currentIndexChanged(int index)
 {
     if(index==0){
@@ -200,118 +242,52 @@ void MainWindow::on_comboBox_currentIndexChanged(int index)
     }
 }
 
-// chercher
+// chercher done
 void MainWindow::on_lineEdit_6_textChanged(const QString &arg1)
 {
-    QSqlQueryModel *model= new QSqlQueryModel();
-    QSqlQuery   *query= new QSqlQuery();
-    query->prepare("SELECT * FROM CLIENTS WHERE ID  LIKE'"+arg1+"%' or NOM  LIKE'"+arg1+"%' or PRENOM  LIKE'"+arg1+"%' or TEL LIKE'"+arg1+"%'");
-    query->exec();
-    if (query->next()) {
-        model->setQuery(*query);
+    QSqlQueryModel* model = c.rechercherClients(arg1);
+
+    if (model->rowCount() > 0) {
         ui->tabc->setModel(model);
+    } else {
+        QMessageBox::critical(this, "Recherche", "Aucun résultat trouvé !");
+        ui->lineEdit_6->clear();
     }
-    else {
-        QMessageBox::critical(nullptr, QObject::tr("SEARCH"),
-                              QObject::tr("NO MATCH FOUND !!\n"
-                                          "Click Cancel to exit."), QMessageBox::Cancel);
-        ui->lineEdit_6->clear();}
 }
-// PDF
+
+
+// PDF done
 void MainWindow::on_pushButton_10_clicked()
 {
-    QString dir = QFileDialog::getExistingDirectory(this, tr("Open Directory"),
-                                                    "/home",
-                                                    QFileDialog::ShowDirsOnly
-                                                        | QFileDialog::DontResolveSymlinks);
-    qDebug()<<dir;
-    QPdfWriter pdf(dir+"/PdfList.pdf");
-    QPainter painter(&pdf);
-    int i = 4000;
+    QString dir = QFileDialog::getExistingDirectory(this, tr("Choisir un dossier"), "/home", QFileDialog::ShowDirsOnly);
+    if (dir.isEmpty())
+        return;
 
-    painter.drawPixmap(QRect(100,100,2500,2500),QPixmap("C:/475929277_2284833118583698_1408526722633566348_n.png"));
-    painter.drawText(800,2250,"MAQUETTE PLUS");
-    painter.setPen(Qt::red);
-    painter.setFont(QFont("Time New Roman", 25));
-    painter.drawText(3000,1400,"Clients list");
-    painter.setPen(Qt::black);
-    painter.setFont(QFont("Time New Roman", 15));
-    painter.drawRect(100,100,9400,2500); // dimension taa rectangle li fih liste
-    painter.drawRect(100,3000,9400,500);
-    painter.setFont(QFont("Time New Roman", 9));
-    painter.drawText(300,3300,"ID");
-    painter.drawText(2000,3300,"Nom");
-    painter.drawText(4000,3300,"Prenom");
-    painter.drawText(5600,3300,"Email");
-    painter.drawText(7000,3300,"DATE_CONTRAT");
-    painter.drawText(8000,3300,"Tel");
-    painter.drawRect(100,3000,9400,10700);
-    QTextDocument previewDoc;
-    QString pdflist = QDate::currentDate().toString("'data_'MM_dd_yyyy'.txt'");
-    QTextCursor cursor(&previewDoc);
-    QSqlQuery query;
-    query.prepare("select * from clients");
-    query.exec();
-    while (query.next())
-    {
-        painter.drawText(300,i,query.value(0).toString());
-        painter.drawText(2000,i,query.value(1).toString());
-        painter.drawText(4000,i,query.value(2).toString());
-        painter.drawText(5600,i,query.value(3).toString());
-        painter.drawText(7000,i,query.value(4).toString());
-        painter.drawText(8000,i,query.value(5).toString());
-        i = i +500;
+    QString fichierPdf = dir + "/PdfList.pdf";
+    if (c.genererPdfListeClients(fichierPdf)) {
+        int reponse = QMessageBox::question(this, "Générer PDF", "PDF enregistré ! Voulez-vous l’ouvrir ?",
+                                            QMessageBox::Yes | QMessageBox::No);
+        if (reponse == QMessageBox::Yes) {
+            QDesktopServices::openUrl(QUrl::fromLocalFile(fichierPdf));
+        }
+    } else {
+        QMessageBox::critical(this, "Erreur", "Échec de la génération du PDF.");
     }
-    int reponse = QMessageBox::question(this, "Générer PDF", "<PDF Enregistré>...Vous Voulez Affichez Le PDF ?",
-                                        QMessageBox::Yes|QMessageBox::No);
-    if (reponse == QMessageBox::Yes)
-    {
-        QDesktopServices::openUrl(QUrl::fromLocalFile(dir+"/PdfList.pdf"));
-
-        painter.end();
-    }
-    else
-    {
-        painter.end();
-    }
-
 }
-// stats
+
+// stats done
 void MainWindow::on_STAT_clicked()
 {
-    // Étape 1 : Récupérer les données de DATE_CONTRAT depuis la base
-    QSqlQueryModel *model = new QSqlQueryModel();
-    model->setQuery("SELECT DATE_CONTRAT FROM CLIENTS");
+    QMap<int, int> data = c.statistiquesContratsParMois();
 
-    QMap<int, int> rendezvousByMonth;
-
-    while (model->canFetchMore()) {
-        model->fetchMore();
-    }
-
-    for (int i = 0; i < model->rowCount(); ++i) {
-        QString dateStr = model->data(model->index(i, 0)).toString();
-        QDate date = QDate::fromString(dateStr, "dd/MM/yyyy");  // ✅ Format corrigé
-
-        if (date.isValid()) {
-            int month = date.month();
-            rendezvousByMonth[month]++;
-        } else {
-            qDebug() << "Invalid date format:" << dateStr;
-        }
-    }
-
-    // Étape 2 : Préparer les données pour le graphique
     QStringList months = {"January", "February", "March", "April", "May", "June",
                           "July", "August", "September", "October", "November", "December"};
 
     QList<int> rendezvousCounts(12, 0);
-
     for (int month = 1; month <= 12; ++month) {
-        rendezvousCounts[month - 1] = rendezvousByMonth.value(month, 0);
+        rendezvousCounts[month - 1] = data.value(month, 0);
     }
 
-    // Étape 3 : Créer le graphique
     QBarSet *set = new QBarSet("DATE_CONTRAT");
     for (int count : rendezvousCounts) {
         *set << count;
@@ -325,7 +301,6 @@ void MainWindow::on_STAT_clicked()
     chart->setTitle("Nombre de contrats par mois");
     chart->setAnimationOptions(QChart::SeriesAnimations);
 
-    // Étape 4 : Définir les axes
     QBarCategoryAxis *axisX = new QBarCategoryAxis();
     axisX->append(months);
     chart->addAxis(axisX, Qt::AlignBottom);
@@ -337,26 +312,53 @@ void MainWindow::on_STAT_clicked()
     chart->addAxis(axisY, Qt::AlignLeft);
     series->attachAxis(axisY);
 
-    // Étape 5 : Affichage
     QChartView *chartView = new QChartView(chart);
     chartView->setRenderHint(QPainter::Antialiasing);
     chartView->resize(1000, 500);
     chartView->show();
 }
+
 // notification sms
 void MainWindow::on_pushButton_TRI1_2_clicked()
 {
+    QString message = c.getMessageDeRappel(id); // `id` est l'ID du client sélectionné
 
-    QSqlQuery qry;
-    qry.prepare("SELECT DATE_CONTRAT FROM clients WHERE id = :id");
-    qry.bindValue(":id", id);
-
-    if (qry.exec()) {
-        while (qry.next()) {
-            QString date =qry.value(0).toString();
-            QString msg = "Good morning this is a reminder of your appointement of "+ date;
-            sender.sendSms("+21697967146",msg );
-        }
+    if (!message.isEmpty()) {
+        sender.sendSms("+21697967146", message);
+         // Ou utiliser SmsSender si tu préfères
+    } else {
+        QMessageBox::warning(this, "Erreur", "Impossible de générer le message.");
     }
 }
+
+#include <QMessageBox>
+#include "clients.h"
+
+void MainWindow::verifierEtAfficherRessourcesEpuisees()
+{
+    Clients c;
+    QStringList ids = c.verifierQuantiteZero();
+
+    if (!ids.isEmpty()) {
+        QString message = "Les ressources suivantes ont une quantité nulle :\n";
+        for (const QString& id : ids) {
+            message += "• ID " + id + "\n";
+        }
+
+        // 🔴 Envoyer "1" à Arduino (buzzer ON)
+        A.write_to_arduino("1");
+
+        QMessageBox::warning(this, "Quantité épuisée", message);
+    } else {
+        qDebug() << "✅ Toutes les ressources ont une quantité > 0.";
+
+        // 🟢 Envoyer "0" à Arduino (buzzer OFF)
+        A.write_to_arduino("0");
+    }
+}
+void MainWindow::on_pushButton_verifRessources_clicked()
+{
+    verifierEtAfficherRessourcesEpuisees();
+}
+
 

@@ -5,6 +5,18 @@
 #include <QtSql/QSqlQuery>
 #include <QtSql/QSqlQueryModel>
 
+
+#include <QObject>
+#include <QString>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QUrlQuery>
+#include <QByteArray>
+#include <QMap>
+
+
+
+
 class Clients {
 public:
     Clients();
@@ -28,11 +40,19 @@ public:
     bool supprimer(int);
     QSqlQueryModel* afficher();
     QSqlQueryModel* avoir();
-
     // Sorting Methods
     QSqlQueryModel* trieId();
     QSqlQueryModel* trieFirst();
     QSqlQueryModel* trieLast();
+    QStringList verifierQuantiteZero();
+    QMap<int, int> statistiquesContratsParMois();
+    bool recupererClientParId(int id, QString &nom, QString &prenom, QString &email, QString &dateContrat, QString &tel);
+    bool ajouterAvecProjet(int idProjet); // ajoute le client + l'association
+    QMap<int, QString> recupererListeProjets(); // ID -> nom
+    QSqlQueryModel* rechercherClients(const QString& filtre);
+    bool genererPdfListeClients(const QString& cheminComplet);
+    QString getMessageDeRappel(int idClient);
+
 
 private:
     int id;
@@ -42,5 +62,11 @@ private:
     QString dateContrat;
     int tel;
 };
+
+
+
+
+
+
 
 #endif // CLIENTS_H
