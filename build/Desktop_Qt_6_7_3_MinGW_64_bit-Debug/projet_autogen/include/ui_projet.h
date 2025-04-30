@@ -57,7 +57,6 @@ public:
     QPushButton *recherches;
     QLineEdit *recherche;
     QPushButton *tri;
-    QPushButton *temp;
     QWidget *nav;
     QWidget *rightmenu;
     QWidget *leftmenu;
@@ -509,17 +508,6 @@ public:
 "    padding: 5px; /* Espacement interne */\n"
 "    font-weight: bold; /* Texte en gras */\n"
 "    transition: background-color 0.3s ease; /* Transition douce pour le hover */"));
-        temp = new QPushButton(header);
-        temp->setObjectName("temp");
-        temp->setGeometry(QRect(710, 10, 71, 31));
-        temp->setStyleSheet(QString::fromUtf8("	background-color: rgb(189, 211, 232);\n"
-"    border: 2px solid #0A2472; /* Bordure bleu nuit */\n"
-"    border-radius: 5px; /* Coins arrondis */\n"
-"    color: rgb(0, 0, 127); /* Texte en blanc */\n"
-"    font-size: 14px; /* Taille de police */\n"
-"    padding: 5px; /* Espacement interne */\n"
-"    font-weight: bold; /* Texte en gras */\n"
-"    transition: background-color 0.3s ease; /* Transition douce pour le hover */"));
         nav = new QWidget(widget_2);
         nav->setObjectName("nav");
         nav->setGeometry(QRect(170, 60, 981, 521));
@@ -953,7 +941,6 @@ public:
         recherches->setText(QString());
         recherche->setPlaceholderText(QCoreApplication::translate("projet", "   search....", nullptr));
         tri->setText(QCoreApplication::translate("projet", "trier", nullptr));
-        temp->setText(QCoreApplication::translate("projet", "temp", nullptr));
         label_20->setText(QCoreApplication::translate("projet", "statue", nullptr));
         label_5->setText(QCoreApplication::translate("projet", "date_deb", nullptr));
 #if QT_CONFIG(whatsthis)

@@ -314,128 +314,12 @@
 			"properties" : 
 			[
 				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
 					"name" : "HELPSTRING",
-					"value" : "C compiler"
+					"value" : "No help, variable specified on the command line."
 				}
 			],
-			"type" : "STRING",
+			"type" : "FILEPATH",
 			"value" : "C:/Qt/Tools/mingw1120_64/bin/gcc.exe"
-		},
-		{
-			"name" : "CMAKE_C_COMPILER_AR",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
-				}
-			],
-			"type" : "FILEPATH",
-			"value" : "C:/Qt/Tools/mingw1120_64/bin/gcc-ar.exe"
-		},
-		{
-			"name" : "CMAKE_C_COMPILER_RANLIB",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
-				}
-			],
-			"type" : "FILEPATH",
-			"value" : "C:/Qt/Tools/mingw1120_64/bin/gcc-ranlib.exe"
-		},
-		{
-			"name" : "CMAKE_C_FLAGS",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Flags used by the C compiler during all build types."
-				}
-			],
-			"type" : "STRING",
-			"value" : ""
-		},
-		{
-			"name" : "CMAKE_C_FLAGS_DEBUG",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Flags used by the C compiler during DEBUG builds."
-				}
-			],
-			"type" : "STRING",
-			"value" : "-g"
-		},
-		{
-			"name" : "CMAKE_C_FLAGS_MINSIZEREL",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Flags used by the C compiler during MINSIZEREL builds."
-				}
-			],
-			"type" : "STRING",
-			"value" : "-Os -DNDEBUG"
-		},
-		{
-			"name" : "CMAKE_C_FLAGS_RELEASE",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Flags used by the C compiler during RELEASE builds."
-				}
-			],
-			"type" : "STRING",
-			"value" : "-O3 -DNDEBUG"
-		},
-		{
-			"name" : "CMAKE_C_FLAGS_RELWITHDEBINFO",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Flags used by the C compiler during RELWITHDEBINFO builds."
-				}
-			],
-			"type" : "STRING",
-			"value" : "-O2 -g -DNDEBUG"
 		},
 		{
 			"name" : "CMAKE_C_OUTPUT_EXTENSION",
@@ -447,23 +331,7 @@
 				}
 			],
 			"type" : "STRING",
-			"value" : ".obj"
-		},
-		{
-			"name" : "CMAKE_C_STANDARD_LIBRARIES",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Libraries linked by default with all C applications."
-				}
-			],
-			"type" : "STRING",
-			"value" : "-lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32"
+			"value" : ""
 		},
 		{
 			"name" : "CMAKE_DLLTOOL",
@@ -1662,54 +1530,6 @@
 			"value" : "FALSE"
 		},
 		{
-			"name" : "CURL_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "The directory containing a CMake configuration file for CURL."
-				}
-			],
-			"type" : "PATH",
-			"value" : "CURL_DIR-NOTFOUND"
-		},
-		{
-			"name" : "CURL_INCLUDE_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Path to a file."
-				}
-			],
-			"type" : "PATH",
-			"value" : "CURL_INCLUDE_DIR-NOTFOUND"
-		},
-		{
-			"name" : "CURL_LIBRARY_DEBUG",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Path to a library."
-				}
-			],
-			"type" : "FILEPATH",
-			"value" : "CURL_LIBRARY_DEBUG-NOTFOUND"
-		},
-		{
 			"name" : "CURL_LIBRARY_PATH",
 			"properties" : 
 			[
@@ -1720,46 +1540,6 @@
 			],
 			"type" : "FILEPATH",
 			"value" : "C:/Users/brahim/Desktop/curl-8.13.0_2-win64-mingw/lib/libcurl.dll.a"
-		},
-		{
-			"name" : "CURL_LIBRARY_RELEASE",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Path to a library."
-				}
-			],
-			"type" : "FILEPATH",
-			"value" : "CURL_LIBRARY_RELEASE-NOTFOUND"
-		},
-		{
-			"name" : "DSOUND_LIBRARY",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Path to a library."
-				}
-			],
-			"type" : "FILEPATH",
-			"value" : "DSOUND_LIBRARY-NOTFOUND"
-		},
-		{
-			"name" : "FIND_PACKAGE_MESSAGE_DETAILS_CURL",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Details about finding CURL"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "[C:/Users/brahim/Desktop/curl-8.13.0_2-win64-mingw/lib/libcurl.a][C:/Users/brahim/Desktop/curl-8.13.0_2-win64-mingw/include/curl][c ][v()]"
 		},
 		{
 			"name" : "FIND_PACKAGE_MESSAGE_DETAILS_Threads",
@@ -1786,42 +1566,6 @@
 			"value" : "[1][v()]"
 		},
 		{
-			"name" : "GestionProjet_BINARY_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug"
-		},
-		{
-			"name" : "GestionProjet_IS_TOP_LEVEL",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "ON"
-		},
-		{
-			"name" : "GestionProjet_SOURCE_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "C:/Users/brahim/Music/projet"
-		},
-		{
 			"name" : "HAVE_STDATOMIC",
 			"properties" : 
 			[
@@ -1832,110 +1576,6 @@
 			],
 			"type" : "INTERNAL",
 			"value" : "1"
-		},
-		{
-			"name" : "PKG_CONFIG_ARGN",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "Arguments to supply to pkg-config"
-				}
-			],
-			"type" : "STRING",
-			"value" : ""
-		},
-		{
-			"name" : "PKG_CONFIG_EXECUTABLE",
-			"properties" : 
-			[
-				{
-					"name" : "ADVANCED",
-					"value" : "1"
-				},
-				{
-					"name" : "HELPSTRING",
-					"value" : "pkg-config executable"
-				}
-			],
-			"type" : "FILEPATH",
-			"value" : "PKG_CONFIG_EXECUTABLE-NOTFOUND"
-		},
-		{
-			"name" : "ProjetVoice_BINARY_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug"
-		},
-		{
-			"name" : "ProjetVoice_IS_TOP_LEVEL",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "ON"
-		},
-		{
-			"name" : "ProjetVoice_SOURCE_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "C:/Users/brahim/Music/projet"
-		},
-		{
-			"name" : "QSMTP_INCLUDE_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Path to a file."
-				}
-			],
-			"type" : "PATH",
-			"value" : "QSMTP_INCLUDE_DIR-NOTFOUND"
-		},
-		{
-			"name" : "QSMTP_LIBRARY",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Path to a library."
-				}
-			],
-			"type" : "FILEPATH",
-			"value" : "QSMTP_LIBRARY-NOTFOUND"
-		},
-		{
-			"name" : "QSmtp_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "The directory containing a CMake configuration file for QSmtp."
-				}
-			],
-			"type" : "PATH",
-			"value" : "QSmtp_DIR-NOTFOUND"
 		},
 		{
 			"name" : "QT_ADDITIONAL_HOST_PACKAGES_PREFIX_PATH",
@@ -2752,42 +2392,6 @@
 			],
 			"type" : "INTERNAL",
 			"value" : "OFF"
-		},
-		{
-			"name" : "QT_FEATURE_cups",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Qt feature: cups (from target Qt6::PrintSupport)"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "OFF"
-		},
-		{
-			"name" : "QT_FEATURE_cupsjobwidget",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Qt feature: cupsjobwidget (from target Qt6::PrintSupport)"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "OFF"
-		},
-		{
-			"name" : "QT_FEATURE_cupspassworddialog",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Qt feature: cupspassworddialog (from target Qt6::PrintSupport)"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "ON"
 		},
 		{
 			"name" : "QT_FEATURE_cursor",
@@ -5154,54 +4758,6 @@
 			"value" : "ON"
 		},
 		{
-			"name" : "QT_FEATURE_printdialog",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Qt feature: printdialog (from target Qt6::PrintSupport)"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "ON"
-		},
-		{
-			"name" : "QT_FEATURE_printer",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Qt feature: printer (from target Qt6::PrintSupport)"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "ON"
-		},
-		{
-			"name" : "QT_FEATURE_printpreviewdialog",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Qt feature: printpreviewdialog (from target Qt6::PrintSupport)"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "ON"
-		},
-		{
-			"name" : "QT_FEATURE_printpreviewwidget",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Qt feature: printpreviewwidget (from target Qt6::PrintSupport)"
-				}
-			],
-			"type" : "INTERNAL",
-			"value" : "ON"
-		},
-		{
 			"name" : "QT_FEATURE_printsupport",
 			"properties" : 
 			[
@@ -7242,18 +6798,6 @@
 			"value" : "C:/Qt/6.7.3/mingw_64/bin/qmake.exe"
 		},
 		{
-			"name" : "Qt5_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "The directory containing a CMake configuration file for Qt5."
-				}
-			],
-			"type" : "PATH",
-			"value" : "Qt5_DIR-NOTFOUND"
-		},
-		{
 			"name" : "Qt6Charts_DIR",
 			"properties" : 
 			[
@@ -7326,18 +6870,6 @@
 			"value" : "C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Gui"
 		},
 		{
-			"name" : "Qt6MultimediaWidgets_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "The directory containing a CMake configuration file for Qt6MultimediaWidgets."
-				}
-			],
-			"type" : "PATH",
-			"value" : "C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6MultimediaWidgets"
-		},
-		{
 			"name" : "Qt6Multimedia_DIR",
 			"properties" : 
 			[
@@ -7386,18 +6918,6 @@
 			"value" : "C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6OpenGL"
 		},
 		{
-			"name" : "Qt6PrintSupport_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "The directory containing a CMake configuration file for Qt6PrintSupport."
-				}
-			],
-			"type" : "PATH",
-			"value" : "C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6PrintSupport"
-		},
-		{
 			"name" : "Qt6SerialPort_DIR",
 			"properties" : 
 			[
@@ -7420,18 +6940,6 @@
 			],
 			"type" : "PATH",
 			"value" : "C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Sql"
-		},
-		{
-			"name" : "Qt6Svg_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "The directory containing a CMake configuration file for Qt6Svg."
-				}
-			],
-			"type" : "PATH",
-			"value" : "C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6Svg"
 		},
 		{
 			"name" : "Qt6TextToSpeech_DIR",
@@ -7492,54 +7000,6 @@
 			],
 			"type" : "PATH",
 			"value" : "C:/Qt/6.7.3/mingw_64/lib/cmake/Qt6"
-		},
-		{
-			"name" : "QtSMTP_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "The directory containing a CMake configuration file for QtSMTP."
-				}
-			],
-			"type" : "PATH",
-			"value" : "QtSMTP_DIR-NOTFOUND"
-		},
-		{
-			"name" : "SendEmailWithQt_BINARY_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug"
-		},
-		{
-			"name" : "SendEmailWithQt_IS_TOP_LEVEL",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "ON"
-		},
-		{
-			"name" : "SendEmailWithQt_SOURCE_DIR",
-			"properties" : 
-			[
-				{
-					"name" : "HELPSTRING",
-					"value" : "Value Computed by CMake"
-				}
-			],
-			"type" : "STATIC",
-			"value" : "C:/Users/brahim/Music/projet"
 		},
 		{
 			"name" : "Vulkan_GLSLANG_VALIDATOR_EXECUTABLE",

@@ -751,29 +751,6 @@ QLineEdit::placeholder {
        <string>trier</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="temp">
-      <property name="geometry">
-       <rect>
-        <x>710</x>
-        <y>10</y>
-        <width>71</width>
-        <height>31</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">	background-color: rgb(189, 211, 232);
-    border: 2px solid #0A2472; /* Bordure bleu nuit */
-    border-radius: 5px; /* Coins arrondis */
-    color: rgb(0, 0, 127); /* Texte en blanc */
-    font-size: 14px; /* Taille de police */
-    padding: 5px; /* Espacement interne */
-    font-weight: bold; /* Texte en gras */
-    transition: background-color 0.3s ease; /* Transition douce pour le hover */</string>
-      </property>
-      <property name="text">
-       <string>temp</string>
-      </property>
-     </widget>
     </widget>
     <widget class="QWidget" name="nav" native="true">
      <property name="geometry">

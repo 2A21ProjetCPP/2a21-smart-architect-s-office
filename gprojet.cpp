@@ -54,12 +54,11 @@ GProjet::GProjet(QWidget *parent)
     connect(ui->recherches, &QPushButton::clicked, this, &GProjet::rechercherProjet);
     connect(ui->stat, &QPushButton::clicked, this, &GProjet::afficherStatistiques);
     connect(ui->voice, &QPushButton::clicked, this, &GProjet::on_voice_clicked);
-   // connect(ui->mail, &QPushButton::clicked, this, &GProjet::envoyerParEmail);
+    // connect(ui->mail, &QPushButton::clicked, this, &GProjet::envoyerParEmail);
 
     speech = new QTextToSpeech(this);
     // Configuration de l'interface
     setWindowTitle("Serial Monitor");
-    resize(400, 250);
 
     // Style des éléments UI
     ui->labelTemperature->setStyleSheet("font-size: 14px; margin-left: 20px;");
@@ -625,53 +624,13 @@ void GProjet::trierParId()
 }
 
 
+
 /*void GProjet::readData()
 {
     static QByteArray dataBuffer;
     dataBuffer.append(arduino->readAll());
 
-    while(dataBuffer.contains('\n')) {
-        int lineEnd = dataBuffer.indexOf('\n');
-        QByteArray line = dataBuffer.left(lineEnd).trimmed();
-        dataBuffer.remove(0, lineEnd + 1);
-
-        QString data = QString::fromUtf8(line);
-        qDebug() << "Données reçues:" << data;
-
-        // Parsing des données au format "Humidité: XX.XX %    Température: XX.XX °C"
-        QStringList parts = data.split('\t');
-        if(parts.size() >= 2) {
-            QString humidityStr = parts[0].replace("Humidité: ", "").replace(" %", "");
-            QString tempStr = parts[1].replace("Température: ", "").replace(" °C", "");
-
-            bool ok1, ok2;
-            float humidity = humidityStr.toFloat(&ok1);
-            float temperature = tempStr.toFloat(&ok2);
-
-            if(ok1 && ok2) {
-                // Mise à jour de l'interface
-                ui->labelHumidity->setText(QString("- Humidité: %1 %").arg(humidity, 0, 'f', 2));
-                ui->labelTemperature->setText(QString("- Température: %1 °C").arg(temperature, 0, 'f', 2));
-
-                if(temperature > 30.0) {
-                    ui->labelStatus->setText("Projet en pause (Trop chaud)");
-                    ui->labelStatus->setStyleSheet("color: red;");
-                } else {
-                    ui->labelStatus->setText("Projet en marche");
-                    ui->labelStatus->setStyleSheet("color: green;");
-                }
-            }
-        }
-    }
-}
-*/
-
-void GProjet::readData()
-{
-    static QByteArray dataBuffer;
-    dataBuffer.append(arduino->readAll());
-
-    while(dataBuffer.contains('\n')) {
+    while (dataBuffer.contains('\n')) {
         int lineEnd = dataBuffer.indexOf('\n');
         QByteArray line = dataBuffer.left(lineEnd).trimmed();
         dataBuffer.remove(0, lineEnd + 1);
@@ -681,7 +640,7 @@ void GProjet::readData()
 
         // Parsing des données
         QStringList parts = data.split('\t');
-        if(parts.size() >= 2) {
+        if (parts.size() >= 2) {
             QString humidityStr = parts[0].replace("Humidité: ", "").replace(" %", "");
             QString tempStr = parts[1].replace("Température: ", "").replace(" °C", "");
 
@@ -689,63 +648,129 @@ void GProjet::readData()
             float humidity = humidityStr.toFloat(&ok1);
             float temperature = tempStr.toFloat(&ok2);
 
-            if(ok1 && ok2) {
-                // Mise à jour de l'interface
+            if (ok1 && ok2) {
+                // Mise à jour interface
                 ui->labelHumidity->setText(QString("Humidité: %1%").arg(humidity, 0, 'f', 1));
                 ui->labelTemperature->setText(QString("Température: %1°C").arg(temperature, 0, 'f', 1));
 
                 QSqlDatabase db = QSqlDatabase::database();
-                if(!db.isOpen()) {
+                if (!db.isOpen()) {
                     qDebug() << "Base de données non connectée";
                     return;
                 }
 
-                if(temperature > 30.0) {
+                if (temperature > 30.0) {
                     ui->labelStatus->setText("⚠️ Projets en cours mis en pause (T>30°C)");
                     ui->labelStatus->setStyleSheet("color: red; font-weight: bold;");
 
-                    // Vérification avant mise à jour
+                    // Vérification s'il y a des projets "En cours"
                     QSqlQuery checkQuery;
-                    if(!checkQuery.exec("SELECT COUNT(*) FROM PROJETARCHI.PROJET WHERE STATUE = 'En cours'")) {
+                    if (!checkQuery.exec("SELECT COUNT(*) FROM PROJETARCHI.PROJET WHERE UPPER(STATUE) = 'EN COURS'")) {
                         qDebug() << "Erreur vérification:" << checkQuery.lastError().text();
                         return;
                     }
                     checkQuery.next();
-                    int projectsEnCours = checkQuery.value(0).toInt();
+                    int count = checkQuery.value(0).toInt();
 
-                    if(projectsEnCours > 0) {
+                    if (count > 0) {
                         QSqlQuery updateQuery;
                         updateQuery.prepare("UPDATE PROJETARCHI.PROJET SET STATUE = 'En pause' "
-                                            "WHERE STATUE = 'En cours'");
+                                            "WHERE UPPER(STATUE) = 'EN COURS'");
 
-                        if(!updateQuery.exec()) {
+                        if (!updateQuery.exec()) {
                             qDebug() << "Erreur mise à jour:" << updateQuery.lastError().text();
                             QMessageBox::critical(this, "Erreur",
                                                   "Échec de la mise en pause:\n" + updateQuery.lastError().text());
                         } else {
-                            int affected = updateQuery.numRowsAffected();
-                            qDebug() << "Projets mis en pause:" << affected;
-
-                            // Vérification après mise à jour
-                            QSqlQuery verifyQuery;
-                            verifyQuery.exec("SELECT COUNT(*) FROM PROJETARCHI.PROJET WHERE STATUE = 'En pause'");
-                            verifyQuery.next();
-                            qDebug() << "Projets en pause après update:" << verifyQuery.value(0).toInt();
-
-                            P.afficher(ui); // Rafraîchir l'affichage
+                            qDebug() << "Projets mis en pause:" << updateQuery.numRowsAffected();
+                            P.afficher(ui); // Mettre à jour l'affichage
                         }
                     }
-                }
-                else if(temperature <= 28.0) { // Seuil bas pour éviter les oscillations
+                } else if (temperature <= 28.0) {
                     ui->labelStatus->setText("Projets en marche");
                     ui->labelStatus->setStyleSheet("color: green;");
 
                     QSqlQuery reactivateQuery;
                     reactivateQuery.prepare("UPDATE PROJETARCHI.PROJET SET STATUE = 'En cours' "
-                                            "WHERE STATUE = 'En pause'");
+                                            "WHERE UPPER(STATUE) = 'EN PAUSE'");
 
-                    if(!reactivateQuery.exec()) {
+                    if (!reactivateQuery.exec()) {
                         qDebug() << "Erreur réactivation:" << reactivateQuery.lastError().text();
+                        QMessageBox::critical(this, "Erreur",
+                                              "Échec de la réactivation:\n" + reactivateQuery.lastError().text());
+                    } else {
+                        qDebug() << "Projets réactivés:" << reactivateQuery.numRowsAffected();
+                        P.afficher(ui); // Mise à jour interface
+                    }
+                }
+            }
+        }
+    }
+}
+*/
+void GProjet::readData()
+{
+    static QByteArray dataBuffer;
+    dataBuffer.append(arduino->readAll());
+
+    while (dataBuffer.contains('\n')) {
+        int lineEnd = dataBuffer.indexOf('\n');
+        QByteArray line = dataBuffer.left(lineEnd).trimmed();
+        dataBuffer.remove(0, lineEnd + 1);
+
+        QString data = QString::fromUtf8(line);
+        qDebug() << "Données reçues:" << data;
+
+        // Parsing
+        QStringList parts = data.split('\t');
+        if (parts.size() >= 2) {
+            QString humidityStr = parts[0].replace("Humidité: ", "").replace(" %", "");
+            QString tempStr = parts[1].replace("Température: ", "").replace(" °C", "");
+
+            bool ok1, ok2;
+            float humidity = humidityStr.toFloat(&ok1);
+            float temperature = tempStr.toFloat(&ok2);
+
+            if (ok1 && ok2) {
+                // Interface update
+                ui->labelHumidity->setText(QString("Humidité: %1%").arg(humidity, 0, 'f', 1));
+                ui->labelTemperature->setText(QString("Température: %1°C").arg(temperature, 0, 'f', 1));
+
+                QSqlDatabase db = QSqlDatabase::database();
+                if (!db.isOpen()) {
+                    qDebug() << "Base de données non connectée";
+                    return;
+                }
+
+                if (temperature > 30.0) {
+                    ui->labelStatus->setText("⚠️ Projets en cours mis en pause (T>30°C)");
+                    ui->labelStatus->setStyleSheet("color: red; font-weight: bold;");
+
+                    QSqlQuery updateQuery;
+                    updateQuery.prepare("UPDATE PROJETARCHI.PROJET SET STATUE = 'En pause' "
+                                        "WHERE UPPER(STATUE) = 'EN COURS'");
+
+                    if (!updateQuery.exec()) {
+                        qDebug() << "Erreur mise en pause:" << updateQuery.lastError().text();
+                        QMessageBox::critical(this, "Erreur",
+                                              "Échec de la mise en pause:\n" + updateQuery.lastError().text());
+                    } else {
+                        qDebug() << "Projets mis en pause:" << updateQuery.numRowsAffected();
+                        P.afficher(ui);
+                    }
+
+                } else if (temperature <= 30.0) {
+                    ui->labelStatus->setText("✅ Projets en marche");
+                    ui->labelStatus->setStyleSheet("color: green;");
+
+                    QSqlQuery reactivateQuery;
+                    reactivateQuery.prepare("UPDATE PROJETARCHI.PROJET SET STATUE = 'En cours' "
+                                            "WHERE UPPER(STATUE) = 'EN PAUSE'");
+
+                    if (!reactivateQuery.exec()) {
+                        qDebug() << "Erreur réactivation:" << reactivateQuery.lastError().text();
+                        QMessageBox::critical(this, "Erreur",
+                                              "Échec de la réactivation:\n" + reactivateQuery.lastError().text());
                     } else {
                         qDebug() << "Projets réactivés:" << reactivateQuery.numRowsAffected();
                         P.afficher(ui);

@@ -44,6 +44,7 @@ public:
         QDate dateFin;
         double budget;
         std::string statut;
+
     };
 
 #endif // RESSOURCE_H

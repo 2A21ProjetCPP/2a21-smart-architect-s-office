@@ -73,7 +73,7 @@ private:
     void stopRecording();
     QString recognizeSpeech(const QByteArray &audioData);
     // Membres pour la communication série
-    QSerialPort *arduino;
+   QSerialPort *arduino;
     static const quint16 arduino_vendor_id = 0x2341; // VID Arduino (ajuster si nécessaire)
     static const quint16 arduino_product_id = 0x0043; // PID Arduino (ajuster si nécessaire)
     QString arduino_port_name;

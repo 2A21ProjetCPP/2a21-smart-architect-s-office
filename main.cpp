@@ -1,5 +1,6 @@
 #include "projet.h"
 #include "gprojet.h"
+#include "arduino.h"
 #include <QApplication>
 #include <QMessageBox>
 #include "connection.h"

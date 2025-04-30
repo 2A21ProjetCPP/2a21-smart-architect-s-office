@@ -43,7 +43,9 @@ set(PROJECT_SOURCES
 
 # Create the Executable
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
-    qt_add_executable(projet MANUAL_FINALIZATION ${PROJECT_SOURCES})
+    qt_add_executable(projet MANUAL_FINALIZATION ${PROJECT_SOURCES}
+        arduino.h
+        arduino.cpp)
 else()
     add_executable(projet ${PROJECT_SOURCES})
 endif()
