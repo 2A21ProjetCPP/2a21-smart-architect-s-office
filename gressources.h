@@ -12,6 +12,10 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QVBoxLayout>
+#include <QMainWindow>
+#include <QSerialPort>
+#include <QSqlDatabase>
+#include "arduino.h"
 
 
 QT_BEGIN_NAMESPACE
@@ -38,6 +42,13 @@ public:
     void processAPIResponse(const QByteArray &response);
     ~GRessources();
     void expandRow(int row);
+    Arduino arduino;
+    QSqlDatabase db;
+
+    void initializeArduino();
+    bool initializeDatabase();
+    void logRFIDEvent(const QString &uid);
+    void updateLCD(const QString &line1, const QString &line2);
 private slots:
     void on_ADDButton_clicked();
     void on_RefreshButton_clicked();
@@ -45,6 +56,8 @@ private slots:
     void on_pushButtonSort_clicked();
     void on_pushButtonSearch_clicked();
     void on_sendMessage_clicked();
+    void onReadRFID();
+    void onSendDataClicked();
 
 private:
     QPlainTextEdit *chatHistory = nullptr;

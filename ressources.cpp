@@ -71,10 +71,11 @@ void Ressource::ajout(Ui::GRessources *ui)
     QString type = ui->lineEditType->text();
     QString prix = ui->lineEditPrix->text();
     QString quantite = ui->lineEditQuantity->text();
+    QString idFournisseur = ui->lineEditIDf->text(); // Retrieve IDFOURNISSEUR from the new lineEdit field
 
     // Validate inputs: Check for empty fields
-    if (type.isEmpty() || prix.isEmpty() || quantite.isEmpty()) {
-        QMessageBox::warning(nullptr, "Empty Fields", "Please fill in all the fields!");
+    if (type.isEmpty() || prix.isEmpty() || quantite.isEmpty() || idFournisseur.isEmpty()) {
+        QMessageBox::warning(nullptr, "Empty Fields", "Please fill in all the fields, including IDFOURNISSEUR!");
         return;
     }
 
@@ -100,7 +101,7 @@ void Ressource::ajout(Ui::GRessources *ui)
     QMap<QChar, QString> transformationDict = {
         {'1', "9"}, {'2', "7"}, {'3', "4"}, {'4', "1"},
         {'5', "3"}, {'6', "0"}, {'7', "5"}, {'8', "2"},
-        {'9', "8"} , {'0', "1"}
+        {'9', "8"}, {'0', "1"}
     };
 
     // Transform PRIX and QUANTITE
@@ -128,14 +129,16 @@ void Ressource::ajout(Ui::GRessources *ui)
     qDebug() << "Encrypted TYPE:" << encryptedType;
     qDebug() << "Original PRIX:" << prix << ", Transformed PRIX:" << transformedPrix;
     qDebug() << "Original QUANTITE:" << quantite << ", Transformed QUANTITE:" << transformedQuantite;
+    qDebug() << "IDFOURNISSEUR:" << idFournisseur;
 
     // Open the database connection
     Connection c;
     QSqlQuery Query_Insert_Data(c.dbase);
-    Query_Insert_Data.prepare("INSERT INTO RESSOURCES (TYPE, QUANTITE, PRIX) VALUES (:TYPE, :QUANTITE, :PRIX)");
+    Query_Insert_Data.prepare("INSERT INTO RESSOURCES (TYPE, QUANTITE, PRIX, IDFOURNISSEURS) VALUES (:TYPE, :QUANTITE, :PRIX, :IDFOURNISSEURS)");
     Query_Insert_Data.bindValue(":TYPE", QString(encryptedType));          // Insert encrypted type
     Query_Insert_Data.bindValue(":QUANTITE", transformedQuantite);        // Insert transformed quantity
     Query_Insert_Data.bindValue(":PRIX", transformedPrix);                // Insert transformed price
+    Query_Insert_Data.bindValue(":IDFOURNISSEURS", idFournisseur);        // Insert plain IDFOURNISSEUR
 
     if (!Query_Insert_Data.exec()) {
         QMessageBox::critical(nullptr, "Insert Error", "Failed to insert resource: " + Query_Insert_Data.lastError().text());
@@ -147,6 +150,7 @@ void Ressource::ajout(Ui::GRessources *ui)
     ui->lineEditPrix->clear();
     ui->lineEditQuantity->clear();
     ui->lineEditType->clear();
+    ui->lineEditIDf->clear(); // Clear the IDFOURNISSEUR field
 
     c.dbase.close();
 }
@@ -161,9 +165,8 @@ void Ressource::afficher(Ui::GRessources *ui)
 
     Connection c;
 
-
     QSqlQuery query(c.dbase);
-    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX FROM RESSOURCES");
+    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX, IDFOURNISSEURS FROM RESSOURCES"); // Added: IDFOURNISSEURS column
 
     if (query.exec()) {
         ui->tableView->setRowCount(0);
@@ -198,17 +201,22 @@ void Ressource::afficher(Ui::GRessources *ui)
                 }
             }
 
+            // Retrieve IDFOURNISSEUR
+            QString idFournisseur = query.value("IDFOURNISSEURS").toString(); // Added: Fetch IDFOURNISSEUR
+
             // Debugging decrypted and reversed values
             qDebug() << "ID:" << id << ", Decrypted TYPE:" << decryptedType
                      << ", Original QUANTITE:" << originalQuantite
-                     << ", Original PRIX:" << originalPrix;
+                     << ", Original PRIX:" << originalPrix
+                     << ", IDFOURNISSEUR:" << idFournisseur;
 
             // Display values in the UI table
             ui->tableView->insertRow(row);
-            ui->tableView->setItem(row, 0, new QTableWidgetItem(id));
-            ui->tableView->setItem(row, 1, new QTableWidgetItem(decryptedType));     // Show decrypted type
-            ui->tableView->setItem(row, 3, new QTableWidgetItem(originalQuantite));  // Show original quantity
-            ui->tableView->setItem(row, 2, new QTableWidgetItem(originalPrix));      // Show original price
+            ui->tableView->setItem(row, 0, new QTableWidgetItem(id));                // Display ID
+            ui->tableView->setItem(row, 1, new QTableWidgetItem(decryptedType));     // Display decrypted TYPE
+            ui->tableView->setItem(row, 2, new QTableWidgetItem(originalPrix));      // Display original PRIX
+            ui->tableView->setItem(row, 3, new QTableWidgetItem(originalQuantite));  // Display original QUANTITE
+            ui->tableView->setItem(row, 4, new QTableWidgetItem(idFournisseur));     // Added: Display IDFOURNISSEUR
 
             row++;
         }
@@ -225,12 +233,13 @@ void Ressource::tri(Ui::GRessources *ui)
         {"8", '9'}, {"6", '0'} // Corrected to ensure unique reverse mapping
     };
 
+
     Connection c; // Database connection instance
 
     QSqlQuery query(c.dbase);
 
     // Query to fetch all data without sorting
-    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX FROM RESSOURCES");
+    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX, IDFOURNISSEURS FROM RESSOURCES"); // Include IDFOURNISSEURS in query
 
     if (!query.exec()) {
         qDebug() << "SQL Query Failed:" << query.lastError().text();
@@ -243,8 +252,9 @@ void Ressource::tri(Ui::GRessources *ui)
     struct DecryptedRow {
         QString id;
         QString decryptedType;
-        double originalPrice; // For numeric sorting
+        double originalPrice;     // For numeric sorting
         QString originalQuantity;
+        QString idFournisseur;   // Added: IDFOURNISSEUR field
     };
 
     QVector<DecryptedRow> decryptedRows;
@@ -255,6 +265,7 @@ void Ressource::tri(Ui::GRessources *ui)
         QString encryptedType = query.value("TYPE").toString();
         QString transformedQuantity = query.value("QUANTITE").toString();
         QString transformedPrice = query.value("PRIX").toString();
+        QString idFournisseur = query.value("IDFOURNISSEURS").toString(); // Fetch IDFOURNISSEUR
 
         // Step 1: Decrypt TYPE (Base64 decoding)
         QString decryptedType = QByteArray::fromBase64(encryptedType.toUtf8());
@@ -288,7 +299,7 @@ void Ressource::tri(Ui::GRessources *ui)
         qDebug() << "Original Price:" << originalPrice;
 
         // Add decrypted row to the vector
-        decryptedRows.append({id, decryptedType, originalPrice, originalQuantity});
+        decryptedRows.append({id, decryptedType, originalPrice, originalQuantity, idFournisseur});
     }
 
     // Step 4: Sort decrypted rows by originalPrice in ascending order
@@ -306,16 +317,18 @@ void Ressource::tri(Ui::GRessources *ui)
         ui->tableView->setItem(row, 1, new QTableWidgetItem(decryptedRow.decryptedType));    // Decrypted Type
         ui->tableView->setItem(row, 2, new QTableWidgetItem(QString::number(decryptedRow.originalPrice, 'f', 2))); // Original Price
         ui->tableView->setItem(row, 3, new QTableWidgetItem(decryptedRow.originalQuantity)); // Original Quantity
+        ui->tableView->setItem(row, 4, new QTableWidgetItem(decryptedRow.idFournisseur));    // Added: IDFOURNISSEUR
 
         row++;
     }
 
     c.dbase.close(); // Close the database connection
-}bool Ressource::update(QString newPrice, QString newQuantity, QString newType, QString id)
+}
+bool Ressource::update(QString newPrice, QString newQuantity, QString newType, QString id, QString newIDFournisseur)
 {
     // Validate inputs: Ensure they are not empty
-    if (newPrice.isEmpty() || newQuantity.isEmpty() || newType.isEmpty() || id.isEmpty()) {
-        qDebug() << "Validation Error: One or more fields are empty!";
+    if (newPrice.isEmpty() || newQuantity.isEmpty() || newType.isEmpty() || id.isEmpty() || newIDFournisseur.isEmpty()) {
+        qDebug() << "Validation Error: One or more fields are empty, including IDFOURNISSEUR!";
         return false;
     }
 
@@ -370,14 +383,16 @@ void Ressource::tri(Ui::GRessources *ui)
     qDebug() << "Encrypted TYPE:" << encryptedType;
     qDebug() << "Original PRIX:" << newPrice << ", Transformed PRIX:" << transformedPrix;
     qDebug() << "Original QUANTITE:" << newQuantity << ", Transformed QUANTITE:" << transformedQuantite;
+    qDebug() << "IDFOURNISSEUR:" << newIDFournisseur;
 
     // Prepare and execute the SQL query
     QSqlQuery query;
-    query.prepare("UPDATE RESSOURCES SET PRIX = :PRIX, QUANTITE = :QUANTITE, TYPE = :TYPE WHERE ID = :ID");
-    query.bindValue(":PRIX", transformedPrix);           // Transformed price
-    query.bindValue(":QUANTITE", transformedQuantite);   // Transformed quantity
-    query.bindValue(":TYPE", QString(encryptedType));    // Encrypted type
-    query.bindValue(":ID", id);                          // Resource ID
+    query.prepare("UPDATE RESSOURCES SET PRIX = :PRIX, QUANTITE = :QUANTITE, TYPE = :TYPE, IDFOURNISSEURS = :IDFOURNISSEURS WHERE ID = :ID");
+    query.bindValue(":PRIX", transformedPrix);              // Transformed price
+    query.bindValue(":QUANTITE", transformedQuantite);      // Transformed quantity
+    query.bindValue(":TYPE", QString(encryptedType));       // Encrypted type
+    query.bindValue(":IDFOURNISSEURS", newIDFournisseur);   // New IDFOURNISSEUR
+    query.bindValue(":ID", id);                             // Resource ID
 
     // Execute the query and check for errors
     if (!query.exec()) {
@@ -407,7 +422,7 @@ void Ressource::search(Ui::GRessources *ui)
     Connection c;
 
     QSqlQuery query(c.dbase);
-    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX FROM RESSOURCES WHERE TYPE = :type");
+    query.prepare("SELECT ID, TYPE, QUANTITE, PRIX, IDFOURNISSEURS FROM RESSOURCES WHERE TYPE = :type"); // Include IDFOURNISSEURS in query
     query.bindValue(":type", QString(encryptedSearchType)); // Search by encrypted type
 
     if (query.exec()) {
@@ -419,6 +434,7 @@ void Ressource::search(Ui::GRessources *ui)
             QString encryptedType = query.value("TYPE").toString();
             QString transformedQuantite = query.value("QUANTITE").toString();
             QString transformedPrix = query.value("PRIX").toString();
+            QString idFournisseur = query.value("IDFOURNISSEURS").toString(); // Fetch IDFOURNISSEUR
 
             // Decrypt the TYPE field
             QString decryptedType = QByteArray::fromBase64(encryptedType.toUtf8());
@@ -448,14 +464,16 @@ void Ressource::search(Ui::GRessources *ui)
             // Debugging reversed and decrypted values
             qDebug() << "ID:" << id << ", Decrypted TYPE:" << decryptedType
                      << ", Original QUANTITE:" << originalQuantite
-                     << ", Original PRIX:" << originalPrix;
+                     << ", Original PRIX:" << originalPrix
+                     << ", IDFOURNISSEUR:" << idFournisseur;
 
             // Display the results in the UI table
             ui->tableView->insertRow(row);
-            ui->tableView->setItem(row, 0, new QTableWidgetItem(id));
-            ui->tableView->setItem(row, 1, new QTableWidgetItem(decryptedType));
-            ui->tableView->setItem(row, 2, new QTableWidgetItem(originalPrix));      // Show original price
-            ui->tableView->setItem(row, 3, new QTableWidgetItem(originalQuantite));  // Show original quantity
+            ui->tableView->setItem(row, 0, new QTableWidgetItem(id));                // Show ID
+            ui->tableView->setItem(row, 1, new QTableWidgetItem(decryptedType));     // Show decrypted TYPE
+            ui->tableView->setItem(row, 2, new QTableWidgetItem(originalPrix));      // Show original PRIX
+            ui->tableView->setItem(row, 3, new QTableWidgetItem(originalQuantite));  // Show original QUANTITE
+            ui->tableView->setItem(row, 4, new QTableWidgetItem(idFournisseur));     // Added: Show IDFOURNISSEUR
 
             row++;
         }
@@ -465,7 +483,6 @@ void Ressource::search(Ui::GRessources *ui)
 
     c.dbase.close();
 }
-
 void Ressource::generatePDF(Ui::GRessources *ui)
 {
     // Step 1: Prompt user to choose save location
@@ -488,14 +505,15 @@ void Ressource::generatePDF(Ui::GRessources *ui)
     int startY = margin + titleHeight + extraSpacing;
     int tableWidth = pdfWriter.width() - 2 * margin;
     int rowHeight = 70;
-    int colWidth = tableWidth / 4; // 4 columns (ID, Type, Quantity, Price)
+    int numColumns = ui->tableView->columnCount() - 2; // Exclude first and last columns
+    int colWidth = tableWidth / numColumns; // Adjust column width based on remaining columns
 
     // **Draw Title**
     painter.setFont(QFont("Arial", 20, QFont::Bold));
     painter.drawText(QRect(margin, margin, tableWidth, titleHeight), Qt::AlignCenter, "RESOURCE LIST");
 
     // Step 2: Check if tableWidget has data
-    if (ui->tableView->rowCount() == 0 || ui->tableView->columnCount() == 0) {
+    if (ui->tableView->rowCount() == 0 || ui->tableView->columnCount() < 2) { // Ensure valid table structure
         QMessageBox::warning(nullptr, "Export Failed", "No data available in the table.");
         return;
     }
@@ -505,8 +523,8 @@ void Ressource::generatePDF(Ui::GRessources *ui)
     painter.setBrush(QColor(255, 180, 62)); // Header background color
     painter.setFont(QFont("Arial", 14, QFont::Medium));
 
-    for (int col = 0; col < ui->tableView->columnCount(); ++col) {
-        QRect rect(startX + col * colWidth, startY, colWidth, rowHeight);
+    for (int col = 1; col < ui->tableView->columnCount() - 1; ++col) { // Exclude first and last columns
+        QRect rect(startX + (col - 1) * colWidth, startY, colWidth, rowHeight); // Adjust position
         painter.drawRect(rect);
         painter.setPen(Qt::white); // White text on colored header
         painter.drawText(rect.adjusted(5, 5, -5, -5), Qt::AlignCenter, ui->tableView->horizontalHeaderItem(col)->text().toUpper());
@@ -520,10 +538,10 @@ void Ressource::generatePDF(Ui::GRessources *ui)
     for (int row = 0; row < ui->tableView->rowCount(); ++row) {
         painter.setBrush(row % 2 == 0 ? QColor(220, 220, 220) : QColor(255, 255, 255)); // Alternating row colors
 
-        for (int col = 0; col < ui->tableView->columnCount(); ++col) {
-            QRect rect(startX + col * colWidth, startY + row * rowHeight, colWidth, rowHeight);
+        for (int col = 1; col < ui->tableView->columnCount() - 1; ++col) { // Exclude first and last columns
+            QRect rect(startX + (col - 1) * colWidth, startY + row * rowHeight, colWidth, rowHeight); // Adjust position
             painter.drawRect(rect);
-            QString cellText = ui->tableView->item(row, col) ? ui->tableView->item(row, col)->text() : "";
+            QString cellText = ui->tableView->item(row, col) ? ui->tableView->item(row, col)->text() : ""; // Get cell text
             painter.drawText(rect.adjusted(5, 5, -5, -5), Qt::AlignCenter | Qt::TextWordWrap, cellText);
         }
     }

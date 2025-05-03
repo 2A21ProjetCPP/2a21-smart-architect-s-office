@@ -11,6 +11,27 @@
 #include <QGraphicsOpacityEffect>
 #include <QCompleter>
 #include <QStringList>
+#include <QMovie>
+#include <QPixmap>
+#include <QMessageBox>
+#include <QDebug>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QDate>
+#include <QRegularExpression>
+bool GRessources::initializeDatabase()
+{
+    db = QSqlDatabase::addDatabase("QODBC");
+    db.setDatabaseName("projetarchi");
+    db.setUserName("projetarchi");
+    db.setPassword("123456");
+
+    if (!db.open()) {
+        ui->statusLabel->setText("Database connection failed");
+        return false;
+    }
+    return true;
+}
 
 QStringList extractDataFromTable(QTableWidget *table) {
     QStringList data;
@@ -58,10 +79,23 @@ GRessources::GRessources(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::GRessources), R() , networkManager(new QNetworkAccessManager(this))
 {
     ui->setupUi(this);
+    setWindowTitle("RFID System Control");
+    ui->statusLabel->setText("Initializing system...");
+
+    // Initialize systems
+    initializeArduino();
+    initializeDatabase();
+
+    // Connect signals
+    connect(ui->sendButton_4, &QPushButton::clicked, this, &GRessources::onSendDataClicked);
+    if (arduino.getserial()->isOpen()) {
+        connect(arduino.getserial(), &QSerialPort::readyRead, this, &GRessources::onReadRFID);
+    }
 
     // Initialize chat components
     setupChatUI();
     // Connect UI buttons and signals
+
     connect(ui->tableView, &QTableWidget::itemChanged, this, &GRessources::onTableDataChanged);
     connect(ui->tableView, &QTableView::doubleClicked, this, &GRessources::onRowDoubleClicked);
     connect(ui->tableView, &QTableWidget::cellClicked, this, &GRessources::onTableRowSelected);
@@ -241,12 +275,17 @@ void GRessources::on_sendMessage_clicked()
 
     selectedRow = row;
 
+    // Retrieve values from the selected row
     QString price = ui->tableView->item(row, 2)->text();
     QString quantity = ui->tableView->item(row, 3)->text();
     QString type = ui->tableView->item(row, 1)->text();
+    QString idFournisseur = ui->tableView->item(row, 4)->text(); // Added: Retrieve IDFOURNISSEUR from column 4
+
+    // Set the values in the UI fields
     ui->lineEditPrix->setText(price);
     ui->lineEditQuantity->setText(quantity);
     ui->lineEditType->setText(type);
+    ui->lineEditIDf->setText(idFournisseur); // Added: Set IDFOURNISSEUR in its corresponding field
 }
 
 GRessources::~GRessources()
@@ -323,7 +362,7 @@ void GRessources::on_RefreshButton_clicked()
         for (int col = 0; col < ui->tableView->columnCount(); ++col) {
             QTableWidgetItem *item = ui->tableView->item(newRow, col);
             if (item) {
-                item->setBackground(Qt::yellow); // Highlight color
+                item->setBackground(QColorConstants::Svg::orange); // Highlight color
             }
         }
 
@@ -392,13 +431,19 @@ void GRessources::on_UPDATEButton_clicked()
         QMessageBox::warning(this, "Erreur de sélection", "Veuillez sélectionner une ligne d'abord !");
         return;
     }
+
+    // Retrieve inputs
     QString newType = ui->lineEditType->text();
     QString newPrice = ui->lineEditPrix->text();
     QString newQuantity = ui->lineEditQuantity->text();
-    if (newType.isEmpty() || newPrice.isEmpty() || newQuantity.isEmpty()) {
-        QMessageBox::warning(this, "Champs vides", "Veuillez remplir tous les champs !");
+    QString newIDFournisseur = ui->lineEditIDf->text(); // Added: Retrieve IDFOURNISSEUR
+
+    // Validate inputs
+    if (newType.isEmpty() || newPrice.isEmpty() || newQuantity.isEmpty() || newIDFournisseur.isEmpty()) {
+        QMessageBox::warning(this, "Champs vides", "Veuillez remplir tous les champs, y compris IDFOURNISSEUR !");
         return;
     }
+
     double priceValue = newPrice.toDouble();
     int quantityValue = newQuantity.toInt();
 
@@ -406,15 +451,26 @@ void GRessources::on_UPDATEButton_clicked()
         QMessageBox::warning(this, "Valeurs invalides", "Le prix et la quantité doivent être des nombres positifs !");
         return;
     }
+
+    // Get selected resource ID
     QString id = ui->tableView->item(selectedRow, 0)->text();
+
+    // Update table view
     ui->tableView->setItem(selectedRow, 1, new QTableWidgetItem(newType));
     ui->tableView->setItem(selectedRow, 2, new QTableWidgetItem(newPrice));
     ui->tableView->setItem(selectedRow, 3, new QTableWidgetItem(newQuantity));
-    bool success = R.update(newPrice, newQuantity, newType, id);
+    ui->tableView->setItem(selectedRow, 4, new QTableWidgetItem(newIDFournisseur)); // Added: Update IDFOURNISSEUR in the table
+
+    // Call update function with all fields
+    bool success = R.update(newPrice, newQuantity, newType, id, newIDFournisseur); // Added: Pass newIDFournisseur
+
     if (success) {
+        // Optional: Show success message (if desired)
+        qDebug() << "Update successful!";
     } else {
         QMessageBox::critical(this, "Erreur", "Échec de la mise à jour des données !");
     }
+
     // Step 2: Get the new row (assuming it is the last row)
     int newRow = ui->tableView->rowCount() - 1; // Last row after adding
 
@@ -447,9 +503,7 @@ void GRessources::on_UPDATEButton_clicked()
             }
         });
     }
-}
-
-// Sorting Resources
+}// Sorting Resources
 void GRessources::on_pushButtonSort_clicked()
 {
     ui->tableView->clearContents();
@@ -523,3 +577,99 @@ void GRessources::on_pushButtonSearch_clicked()
         });
     }
 }
+void GRessources::initializeArduino()
+{
+    int ret = arduino.connect_arduino();
+    if (ret == 0) {
+        ui->statusLabel->setText("Arduino connected");
+        ui->connectionStatus_4->setText("Connected");
+    } else {
+        ui->statusLabel->setText("Arduino connection failed");
+        ui->connectionStatus_4->setText("Disconnected");
+    }
+}
+
+
+void GRessources::onReadRFID()
+{
+    if(!arduino.getserial()->canReadLine()) return;
+
+    QByteArray data = arduino.getserial()->readLine();
+    QString uid = QString(data).trimmed();
+
+    // Validate UID format (adjust regex according to your UID format)
+    QRegularExpression uidRegex("^[0-9A-F]{8}$"); // Example for 8-character hex UIDs
+    if(!uidRegex.match(uid).hasMatch()) {
+        qDebug() << "Invalid UID format:" << uid;
+        return;
+    }
+
+    static QString lastUID;
+    if(uid == lastUID) {
+        qDebug() << "Duplicate UID ignored:" << uid;
+        return;
+    }
+
+    lastUID = uid;
+    qDebug() << "Valid UID scanned:" << uid;
+
+    // Process the UID
+    ui->rfidUID_4->setText(uid);
+
+    // NEW: Look up supplier information
+    QSqlQuery query;
+    query.prepare("SELECT NOM FROM FOURNISSEURS1 WHERE ID = :uid");
+    query.bindValue(":uid", uid);
+
+    QString supplierName = "Nom inconnu"; // Default value
+
+    if(query.exec() && query.next()) {
+        supplierName = query.value(0).toString();
+        qDebug() << "Found supplier:" << supplierName;
+    } else {
+        qDebug() << "Supplier not found or error:" << query.lastError().text();
+    }
+
+    // Log the RFID event
+    logRFIDEvent(uid);
+
+    // Send data to Arduino for LCD display
+    QString currentDate = QDate::currentDate().toString("yyyy-MM-dd");
+    arduino.write_to_arduino(currentDate.toUtf8() + "\n");
+    arduino.write_to_arduino(supplierName.toUtf8() + "\n");
+
+    updateLCD("UID: " + uid, "Fournisseur: " + supplierName);
+}
+void GRessources::logRFIDEvent(const QString &uid)
+{
+    QSqlQuery query;
+    query.prepare("INSERT INTO CHANTIER_LIVRAISON (IDCHANTIER, DATE_L) "
+                  "VALUES (:id, TO_DATE(:date, 'YYYY-MM-DD'))");
+    query.bindValue(":id", uid);
+    query.bindValue(":date", QDate::currentDate().toString("yyyy-MM-dd"));
+
+    if(query.exec()) {
+        qDebug() << "UID inserted successfully:" << uid;
+    } else {
+        qDebug() << "Database error:" << query.lastError().text();
+    }
+}
+
+void GRessources::onSendDataClicked()
+{
+    QString customMessage = ui->customMessageEdit_4->text();
+    if (!customMessage.isEmpty()) {
+        arduino.write_to_arduino(customMessage.toUtf8() + "\n");
+        updateLCD("Custom Message:", customMessage);
+    }
+}
+
+void GRessources::updateLCD(const QString &line1, const QString &line2)
+{
+    ui->lcdLine1_4->setText(line1);
+    ui->lcdLine2_4->setText(line2);
+    ui->statusLabel->setText("LCD updated");
+}
+
+
+

@@ -24,8 +24,7 @@ public:
     void search(Ui::GRessources *ui);
     void generatePDF(Ui::GRessources *ui);
     void generateStatistics(Ui::GRessources *ui);
-
-    bool update(QString newPrice , QString newQuantity , QString newType , QString id);
+    bool update(QString newPrice, QString newQuantity, QString newType, QString id, QString newIDFournisseur);
 private:
     int ID;
     int Quantity;

@@ -13,6 +13,8 @@ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql)
 find_package(Qt6 REQUIRED COMPONENTS Charts Widgets)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network)
+find_package(Qt6 REQUIRED COMPONENTS SerialPort)
+
 
 set(PROJECT_SOURCES
         main.cpp
@@ -28,6 +30,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         Ressource.qrc
         ressources.h ressources.cpp
         connection.h connection.cpp
+        arduino.h arduino.cpp
 
     )
 # Define target properties for Android with Qt 6 as:
@@ -51,6 +54,7 @@ endif()
 target_link_libraries(Gressources PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql)
 target_link_libraries(Gressources PRIVATE Qt6::Charts Qt6::Widgets)
 target_link_libraries(Gressources PRIVATE Qt6::Core Qt6::Network Qt6::Widgets)
+target_link_libraries(Gressources PRIVATE Qt6::SerialPort)
 
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
