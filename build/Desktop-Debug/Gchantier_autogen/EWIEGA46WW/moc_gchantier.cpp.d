@@ -429,6 +429,12 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qtprintsupport-config.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qtprintsupportexports.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qtprintsupportglobal.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtSerialPort/QSerialPort \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtSerialPort/QSerialPortInfo \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtSerialPort/qserialport.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtSerialPort/qserialportglobal.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtSerialPort/qserialportinfo.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtSerialPort/qtserialportexports.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/QSqlDatabase \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/QSqlError \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/QSqlQuery \
@@ -498,6 +504,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qtwidgetsexports.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qwidget.h \
+  /home/khalil/projects/study/Gchantier/arduino.h \
   /home/khalil/projects/study/Gchantier/chantier.h \
   /home/khalil/projects/study/Gchantier/connexion.h \
   /usr/include/GL/gl.h \

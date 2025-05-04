@@ -77,3 +77,18 @@ void Arduino::write_to_arduino( QByteArray d)
         qDebug() << "Couldn't write to serial!";
     }
 }
+
+bool Arduino::checkID(QString id)
+{
+    QSqlQuery check;
+    check.prepare("SELECT ID FROM PROJETARCHI.EMPLOYEE WHERE ID = :id");
+    check.bindValue(":id", id);
+
+    if (check.exec()) {
+        if (check.next()) {
+            return true;
+        }
+    }
+    return false;
+}
+

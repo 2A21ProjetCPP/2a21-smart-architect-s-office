@@ -17,6 +17,7 @@
 #include<Qt3DExtras/QOrbitCameraController>
 #include "connexion.h"
 #include "chantier.h"
+#include "arduino.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class Gchantier; }
@@ -47,6 +48,8 @@ private slots:
     void on_pushButton_11_clicked();
     void on_GenerateButton_clicked();
 
+    void on_testID_clicked();
+
 private:
     Ui::Gchantier *ui;
     Chantier *chantier;
@@ -66,6 +69,7 @@ private:
     QWidget *container;
     Qt3DCore::QEntity *rootEntity;
     Qt3DRender::QMesh *mesh;
+    Arduino arduino;
 };
 
 #endif // GCHANTIER_H

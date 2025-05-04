@@ -6,9 +6,8 @@ Gchantier::Gchantier(QWidget *parent)
 {
     ui->setupUi(this);
 
-    view = new Qt3DExtras::Qt3DWindow();
+    /*view = new Qt3DExtras::Qt3DWindow();
     container = QWidget::createWindowContainer(view);
-    container->resize(ui->modelWidget->width() * 2, ui->modelWidget->height() * 2);
     container->show();
 
 
@@ -40,10 +39,10 @@ Gchantier::Gchantier(QWidget *parent)
     material->setDiffuse(Qt::white);
     meshEntity->addComponent(material);
 
-    view->setRootEntity(rootEntity);
+    view->setRootEntity(rootEntity);*/
 
-    connection = new Connection();
-    connection->createconnect();
+    /*connection = new Connection();
+    connection->createconnect();*/
 
 
 
@@ -101,6 +100,21 @@ Gchantier::Gchantier(QWidget *parent)
     connect(ui->ConfirmTask, &QPushButton::clicked, this, &Gchantier::on_ConfirmTask_clicked);
     connect(ui->todoTable, &QTableView::doubleClicked, this, &Gchantier::on_todoTable_doubleClicked);
     connect(ui->GenerateButton, &QPushButton::clicked, this, &Gchantier::on_GenerateButton_clicked);
+
+    int ret = arduino.connect_arduino();
+
+    switch (ret) {
+    case 0:
+        qDebug() << "Arduino connected.";
+        connect(arduino.getserial(), &QSerialPort::readyRead, this, &Gchantier::on_testID_clicked);
+        break;
+    case 1:
+        qDebug() << "Arduino port available but cannot be opened.";
+        break;
+    case -1:
+        qDebug() << "Arduino not available.";
+        break;
+    }
 
 }
 
@@ -409,4 +423,16 @@ void Gchantier::on_GenerateButton_clicked()
     QString outputPath = QCoreApplication::applicationDirPath() + "/output.obj";
     mesh->setSource(QUrl());
     mesh->setSource(QUrl::fromLocalFile(outputPath));
+}
+
+void Gchantier::on_testID_clicked()
+{
+    QString id = ui->leArduino->text();
+
+    if (arduino.checkID(id)) {
+        QByteArray data = id.toUtf8();
+        arduino.write_to_arduino(data);
+    } else {
+        qDebug() << "ID not found in database.";
+    }
 }
