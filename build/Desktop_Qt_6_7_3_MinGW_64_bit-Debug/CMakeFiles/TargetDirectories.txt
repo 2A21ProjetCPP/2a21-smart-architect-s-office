@@ -3,3 +3,8 @@ C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/CMakeFile
 C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/CMakeFiles/rebuild_cache.dir
 C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/CMakeFiles/projet_autogen_timestamp_deps.dir
 C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/CMakeFiles/projet_autogen.dir
+C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/SmtpClient-for-Qt/SmtpClient-for-Qt/src/CMakeFiles/SmtpClient.dir
+C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/SmtpClient-for-Qt/SmtpClient-for-Qt/src/CMakeFiles/edit_cache.dir
+C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/SmtpClient-for-Qt/SmtpClient-for-Qt/src/CMakeFiles/rebuild_cache.dir
+C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/SmtpClient-for-Qt/SmtpClient-for-Qt/src/CMakeFiles/SmtpClient_autogen_timestamp_deps.dir
+C:/Users/brahim/Music/projet/build/Desktop_Qt_6_7_3_MinGW_64_bit-Debug/SmtpClient-for-Qt/SmtpClient-for-Qt/src/CMakeFiles/SmtpClient_autogen.dir

@@ -292,6 +292,7 @@
 #define __SIZEOF_INT__ 4
 #define __DEC32_MAX_EXP__ 97
 #define __INT_FAST8_MAX__ 0x7f
+#define QT_NETWORKAUTH_LIB 1
 #define __FLT128_MAX__ 1.18973149535723176508575932662800702e+4932F128
 #define __INTPTR_MAX__ 0x7fffffffffffffffLL
 #define __cpp_sized_deallocation 201309L

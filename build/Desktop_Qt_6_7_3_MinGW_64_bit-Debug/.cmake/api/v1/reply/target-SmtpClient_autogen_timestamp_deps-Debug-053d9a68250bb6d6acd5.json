@@ -1,0 +1,27 @@
+{
+	"backtrace" : 0,
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : 
+		[
+			"SmtpClient-for-Qt/SmtpClient-for-Qt/src/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			}
+		]
+	},
+	"id" : "SmtpClient_autogen_timestamp_deps::@7ba636756aca62bd2095",
+	"isGeneratorProvided" : true,
+	"name" : "SmtpClient_autogen_timestamp_deps",
+	"paths" : 
+	{
+		"build" : "SmtpClient-for-Qt/SmtpClient-for-Qt/src",
+		"source" : "SmtpClient-for-Qt/SmtpClient-for-Qt/src"
+	},
+	"sources" : [],
+	"type" : "UTILITY"
+}

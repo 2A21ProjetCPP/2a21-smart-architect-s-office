@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "SmtpClient-for-Qt/SmtpClient-for-Qt/src",
+		"source" : "SmtpClient-for-Qt/SmtpClient-for-Qt/src"
+	}
+}

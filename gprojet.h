@@ -55,7 +55,7 @@ private slots:
     void trierParId();
     void rechercherProjet();
     void afficherStatistiques();
-    // void envoyerParEmail();
+     void envoyerParEmail();
     // Audio and Speech processing slots
     void on_voice_clicked();
     void processAudioBuffer();
