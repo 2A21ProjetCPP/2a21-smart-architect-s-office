@@ -46,7 +46,7 @@ else()
     endif()
 endif()
 #include_directories("C:/opencv/build/include")
-target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Charts Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::SerialPort Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::3DCore Qt${QT_VERSION_MAJOR}::3DRender Qt${QT_VERSION_MAJOR}::3DExtras Qt6::Network)
+target_link_libraries(Gemployee PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Charts Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::SerialPort Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::3DCore Qt${QT_VERSION_MAJOR}::3DRender Qt${QT_VERSION_MAJOR}::3DExtras Qt${QT_VERSION_MAJOR}::Network)
 # optimized "C:/opencv/build/x64/vc16/lib/opencv_world4110.lib" debug     "C:/opencv/build/x64/vc16/lib/opencv_world4110d.lib" zidha target_link_libraries
 
 if(${QT_VERSION} VERSION_LESS 6.1.0)

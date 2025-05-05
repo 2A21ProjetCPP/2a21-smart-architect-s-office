@@ -40,16 +40,11 @@ void Chantier::create(const QString &name, const QString &localisation, const QS
     }
 }
 
-
-QSqlTableModel* Chantier::displayTable() {
-    QSqlTableModel* model = new QSqlTableModel();
-    model->setTable("EMPLOYEE");
-    model->setEditStrategy(QSqlTableModel::OnFieldChange);
-    model->select();
-
-
-    return model;
+void Chantier::displayTable()
+{
+    displayModel->setQuery("SELECT ID, NAME, LOCALISATION, DESCRIPTION, PRIORITY, BLUEPRINT,IDPROJET FROM PROJETARCHI.CHANTIERS");
 }
+
 
 void Chantier::deleteRow(int id)
 {

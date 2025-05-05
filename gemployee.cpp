@@ -14,7 +14,9 @@
 
 Gemployee::Gemployee(QWidget *parent)
     : QMainWindow(parent)
-    , ui(new Ui::Gemployee), em("", "", "", "", "", "", "", "",imageData, "", "")
+    , ui(new Ui::Gemployee)
+    , em("", "", "", "", "", "", "", "", imageData, "", "")
+    , networkManager(new QNetworkAccessManager(this))
 {
 
     ui->setupUi(this);
@@ -97,8 +99,10 @@ Gemployee::Gemployee(QWidget *parent)
     // meshEntity->addComponent(material);
 
     // view->setRootEntity(rootEntity);
-    model = chantier->displayTable();
-
+    model = new QSqlTableModel(this);
+    model->setTable("PROJETARCHI.CHANTIERS");
+    model->setEditStrategy(QSqlTableModel::OnManualSubmit);
+    model->select();
 
     displayModel = new QSqlQueryModel(this);
 
@@ -117,10 +121,8 @@ Gemployee::Gemployee(QWidget *parent)
     ui->chantierTable->setSortingEnabled(true);
     ui->chantierTable->horizontalHeader()->setSectionsClickable(true);
     ui->chantierTable->horizontalHeader()->setSortIndicatorShown(true);
-    /*if (displayModel->columnCount() > 5) {
-        ui->chantierTable->setItemDelegateForColumn(5, new Chantier::ImageDelegate(ui->chantierTable));
-        ui->chantierTable->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Stretch);
-    }*/
+    ui->chantierTable->setItemDelegateForColumn(5, new Chantier::ImageDelegate(ui->chantierTable));
+    ui->chantierTable->horizontalHeader()->setSectionResizeMode(5, QHeaderView::Stretch);
     ui->chantierTable->horizontalHeader()->setMinimumSectionSize(300);
     ui->chantierTable->verticalHeader()->setDefaultSectionSize(200);
 
@@ -136,7 +138,7 @@ Gemployee::Gemployee(QWidget *parent)
     isUpdateMode = false;
     updateId = -1;
 
-    chantier->initPieChart(ui->chartContainer);
+    chantier->initPieChart(ui->chartContainer_2);
 
     connect(ui->addImage, &QPushButton::clicked, this, &Gemployee::on_addImage_clicked);
     connect(ui->confirmButton_5, &QPushButton::clicked, this, &Gemployee::on_confirmButton_5_clicked);
@@ -952,7 +954,7 @@ void Gemployee::on_sendMessage_clicked()
     }
 
     // Gemini API endpoint and API key
-    QString apiUrl = "https://generativelanguage.googleapis.com/v1beta/model1s/gemini-2.0-flash:generateContent";
+    QString apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
     QString apiKey = "AIzaSyBR3vgOrKX0-AHb6rdZYlWTKp6zQxbVTsw"; // Replace with your actual API key
 
     // Build URL with query parameter for API key

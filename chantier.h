@@ -28,7 +28,7 @@ class Chantier : public QObject
 {
     Q_OBJECT
 
-public:
+private:
     int id, ProjectID;
     QString name, localisation, description, blueprint, priority;
     QSqlTableModel *model;
@@ -58,7 +58,6 @@ public:
     QPixmap getBlueprintPixmap(const QModelIndex &index) const;
     void initPieChart(QWidget *chartContainer);
     void updatePieChart();
-    QSqlTableModel* displayTable();
 
     class ImageDelegate : public QStyledItemDelegate {
     public:
@@ -94,7 +93,7 @@ public:
 
 public slots:
     void create(const QString &name, const QString &localisation, const QString &description, const QString &priority, const QByteArray &blueprintData, const int &idprojet);
-
+    void displayTable();
     void search(const QString &text);
     void deleteRow(int id);
     void update(int id, const QString &name, const QString &localisation, const QString &description, const QString &priority, const QByteArray &blueprintData);

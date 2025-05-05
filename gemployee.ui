@@ -2736,8 +2736,8 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
                        <rect>
                         <x>0</x>
                         <y>0</y>
-                        <width>1661</width>
-                        <height>1212</height>
+                        <width>1649</width>
+                        <height>1218</height>
                        </rect>
                       </property>
                       <layout class="QVBoxLayout" name="verticalLayout_13">
