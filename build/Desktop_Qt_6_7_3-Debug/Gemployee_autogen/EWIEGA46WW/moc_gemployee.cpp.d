@@ -50,6 +50,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QStringList \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QTimer \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QUrl \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QUrlQuery \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QVariant \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QtCore \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QtCoreDepends \
@@ -507,8 +508,10 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/qwidget.h \
   /home/khalil/projects/study/integration/arduino.h \
   /home/khalil/projects/study/integration/chantier.h \
+  /home/khalil/projects/study/integration/clients.h \
   /home/khalil/projects/study/integration/employee.h \
   /home/khalil/projects/study/integration/ressources.h \
+  /home/khalil/projects/study/integration/smssender.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
@@ -577,6 +580,7 @@
   /usr/include/bits/waitflags.h \
   /usr/include/bits/waitstatus.h \
   /usr/include/bits/wchar.h \
+  /usr/include/bits/wctype-wchar.h \
   /usr/include/bits/wordsize.h \
   /usr/include/bits/xopen_lim.h \
   /usr/include/c++/14/algorithm \
@@ -593,6 +597,8 @@
   /usr/include/c++/14/bits/atomic_base.h \
   /usr/include/c++/14/bits/atomic_futex.h \
   /usr/include/c++/14/bits/atomic_lockfree_defines.h \
+  /usr/include/c++/14/bits/basic_ios.h \
+  /usr/include/c++/14/bits/basic_ios.tcc \
   /usr/include/c++/14/bits/basic_string.h \
   /usr/include/c++/14/bits/basic_string.tcc \
   /usr/include/c++/14/bits/char_traits.h \
@@ -614,9 +620,12 @@
   /usr/include/c++/14/bits/hashtable_policy.h \
   /usr/include/c++/14/bits/invoke.h \
   /usr/include/c++/14/bits/ios_base.h \
+  /usr/include/c++/14/bits/istream.tcc \
   /usr/include/c++/14/bits/list.tcc \
   /usr/include/c++/14/bits/locale_classes.h \
   /usr/include/c++/14/bits/locale_classes.tcc \
+  /usr/include/c++/14/bits/locale_facets.h \
+  /usr/include/c++/14/bits/locale_facets.tcc \
   /usr/include/c++/14/bits/localefwd.h \
   /usr/include/c++/14/bits/memory_resource.h \
   /usr/include/c++/14/bits/memoryfwd.h \
@@ -624,6 +633,7 @@
   /usr/include/c++/14/bits/nested_exception.h \
   /usr/include/c++/14/bits/new_allocator.h \
   /usr/include/c++/14/bits/node_handle.h \
+  /usr/include/c++/14/bits/ostream.tcc \
   /usr/include/c++/14/bits/ostream_insert.h \
   /usr/include/c++/14/bits/parse_numbers.h \
   /usr/include/c++/14/bits/postypes.h \
@@ -693,6 +703,7 @@
   /usr/include/c++/14/cstring \
   /usr/include/c++/14/ctime \
   /usr/include/c++/14/cwchar \
+  /usr/include/c++/14/cwctype \
   /usr/include/c++/14/debug/assertions.h \
   /usr/include/c++/14/debug/debug.h \
   /usr/include/c++/14/exception \
@@ -707,7 +718,10 @@
   /usr/include/c++/14/functional \
   /usr/include/c++/14/future \
   /usr/include/c++/14/initializer_list \
+  /usr/include/c++/14/ios \
   /usr/include/c++/14/iosfwd \
+  /usr/include/c++/14/iostream \
+  /usr/include/c++/14/istream \
   /usr/include/c++/14/iterator \
   /usr/include/c++/14/limits \
   /usr/include/c++/14/list \
@@ -717,6 +731,7 @@
   /usr/include/c++/14/new \
   /usr/include/c++/14/numeric \
   /usr/include/c++/14/optional \
+  /usr/include/c++/14/ostream \
   /usr/include/c++/14/pstl/execution_defs.h \
   /usr/include/c++/14/pstl/glue_numeric_defs.h \
   /usr/include/c++/14/random \
@@ -750,6 +765,8 @@
   /usr/include/c++/14/x86_64-redhat-linux/bits/c++config.h \
   /usr/include/c++/14/x86_64-redhat-linux/bits/c++locale.h \
   /usr/include/c++/14/x86_64-redhat-linux/bits/cpu_defines.h \
+  /usr/include/c++/14/x86_64-redhat-linux/bits/ctype_base.h \
+  /usr/include/c++/14/x86_64-redhat-linux/bits/ctype_inline.h \
   /usr/include/c++/14/x86_64-redhat-linux/bits/error_constants.h \
   /usr/include/c++/14/x86_64-redhat-linux/bits/gthr-default.h \
   /usr/include/c++/14/x86_64-redhat-linux/bits/gthr.h \
@@ -779,6 +796,7 @@
   /usr/include/sys/types.h \
   /usr/include/time.h \
   /usr/include/wchar.h \
+  /usr/include/wctype.h \
   /usr/lib/gcc/x86_64-redhat-linux/14/include/adxintrin.h \
   /usr/lib/gcc/x86_64-redhat-linux/14/include/amxbf16intrin.h \
   /usr/lib/gcc/x86_64-redhat-linux/14/include/amxcomplexintrin.h \

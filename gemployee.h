@@ -5,7 +5,8 @@
 #include "arduino.h"
 #include "employee.h"
 #include "chantier.h"
-
+#include "clients.h"
+#include "smssender.h"
 #include <QMainWindow>
 #include <QTextEdit>
 #include <QPlainTextEdit>
@@ -82,6 +83,7 @@ public:
     bool initializeDatabase();
     void logRFIDEvent(const QString &uid);
     void updateLCD(const QString &line1, const QString &line2);
+    int id;
 
 private slots:
     void on_confirmButton_3_clicked();
@@ -120,6 +122,7 @@ private slots:
     void on_goPage2_clicked();
     //void on_GenerateButton_clicked();
     void on_goToEmployee_clicked();
+    void on_clientsButton_clicked();
     void on_constructionSiteButton_clicked();
 
     void on_resourcesButton_clicked();
@@ -132,6 +135,30 @@ private slots:
     void on_sendMessage_clicked();
     void onReadRFID();
     void onSendDataClicked();
+
+    void on_ajouter_clicked();
+
+    void on_pushbutton_update_clicked();
+
+    void on_pushbutton_delete_clicked();
+
+    void on_tabc_activated(const QModelIndex &index);
+
+    void on_lineEdit_6_textChanged(const QString &arg1);
+
+    void on_pushButton_10_clicked();
+
+    void on_STAT_clicked();
+
+    void on_comboBox_2_currentIndexChanged(int index);
+
+    void on_pushButton_TRI1_2_clicked();
+    void chargerListeProjets();
+
+    //void verifierEtAfficherRessourcesEpuisees();
+
+    //void on_pushButton_verifRessources_clicked();
+
 
 private:
     Ui::Gemployee *ui;
@@ -157,6 +184,9 @@ private:
     QNetworkAccessManager *networkManager;
     QSqlTableModel *modell;
     void setupChatUI();
+    Clients c;
+    SmsSender sender;
+    QByteArray data;
 
 public slots:
     void onRowDoubleClicked(const QModelIndex &index);

@@ -22,6 +22,9 @@ set(PROJECT_SOURCES
         icons.qrc
 	ressources.cpp
 	ressources.h
+        clients.cpp
+        clients.h
+        smssender.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)

@@ -634,6 +634,12 @@
 			null
 		],
 		[
+			"/home/khalil/projects/study/integration/clients.h",
+			"MU",
+			"EWIEGA46WW/moc_clients.cpp",
+			null
+		],
+		[
 			"/home/khalil/projects/study/integration/connection.h",
 			"MU",
 			"EWIEGA46WW/moc_connection.cpp",
@@ -655,6 +661,12 @@
 			"/home/khalil/projects/study/integration/ressources.h",
 			"MU",
 			"EWIEGA46WW/moc_ressources.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/smssender.h",
+			"MU",
+			"EWIEGA46WW/moc_smssender.cpp",
 			null
 		]
 	],
@@ -749,6 +761,7 @@
 	[
 		[ "/home/khalil/projects/study/integration/arduino.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/chantier.cpp", "MU", null ],
+		[ "/home/khalil/projects/study/integration/clients.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/connection.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/employee.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/gemployee.cpp", "MU", null ],
