@@ -1,9 +1,0 @@
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/Gemployee.dir
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/edit_cache.dir
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/rebuild_cache.dir
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/list_install_components.dir
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/install.dir
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/install/local.dir
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/install/strip.dir
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/Gemployee_autogen_timestamp_deps.dir
-/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/Gemployee_autogen.dir

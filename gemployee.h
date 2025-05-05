@@ -1,28 +1,54 @@
 #ifndef GEMPLOYEE_H
 #define GEMPLOYEE_H
 
-#include <QMainWindow>
+#include "ressources.h"
+#include "arduino.h"
 #include "employee.h"
 #include "chantier.h"
+
+#include <QMainWindow>
+#include <QTextEdit>
+#include <QPlainTextEdit>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QVBoxLayout>
+#include <QSerialPort>
+#include <QSqlDatabase>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QSqlTableModel>
+#include <QSqlQueryModel>
+#include <QSortFilterProxyModel>
 #include <QHeaderView>
 #include <QMessageBox>
-#include <QSqlQuery>
 #include <QPixmap>
 #include <QBuffer>
-#include <QDebug>
-#include <QSqlTableModel>
-#include <QSqlError>
-#include <QSortFilterProxyModel>
 #include <QFileDialog>
-#include <QSqlQueryModel>
 #include <QProcess>
-#include <Qt3DCore/QEntity>
-#include <Qt3DRender/QCamera>
-#include <Qt3DRender/QPointLight>
-#include <Qt3DRender/QMesh>
-#include <Qt3DExtras/QPhongMaterial>
-#include <Qt3DExtras/Qt3DWindow>
-#include<Qt3DExtras/QOrbitCameraController>
+#include <QTimer>
+#include <QDebug>
+#include <QPropertyAnimation>
+#include <QTableWidget>
+#include <QTableWidgetItem>
+#include <QGraphicsOpacityEffect>
+#include <QCompleter>
+#include <QStringList>
+#include <QMovie>
+#include <QDate>
+#include <QRegularExpression>
+
+//#include <Qt3DCore/QEntity>
+//#include <Qt3DRender/QCamera>
+//#include <Qt3DRender/QPointLight>
+//#include <Qt3DRender/QMesh>
+//#include <Qt3DExtras/QPhongMaterial>
+//#include <Qt3DExtras/Qt3DWindow>
+//#include<Qt3DExtras/QOrbitCameraController>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -38,6 +64,24 @@ public:
     bool ajouter(int id);
     Gemployee(QWidget *parent = nullptr);
     ~Gemployee();
+    void setupAutoComplete();
+    void onTableDataChanged();
+    Ressource R;
+    QString apiKey;
+    int selectedRow = -1;
+    void onRowDoubleClicked1(const QModelIndex &index);
+    void onTableRowSelected(int row, int column);
+    void checkAPIStatus();
+    void handleAPIError(int statusCode, const QByteArray &response);
+    void processAPIResponse(const QByteArray &response);
+    void expandRow(int row);
+    Arduino arduino;
+    QSqlDatabase db;
+
+    void initializeArduino();
+    bool initializeDatabase();
+    void logRFIDEvent(const QString &uid);
+    void updateLCD(const QString &line1, const QString &line2);
 
 private slots:
     void on_confirmButton_3_clicked();
@@ -74,9 +118,20 @@ private slots:
     void on_addPromptImage_clicked();
     void on_goPage1_clicked();
     void on_goPage2_clicked();
-    void on_GenerateButton_clicked();
+    //void on_GenerateButton_clicked();
     void on_goToEmployee_clicked();
     void on_constructionSiteButton_clicked();
+
+    void on_resourcesButton_clicked();
+
+    void on_ADDButton_clicked();
+    void on_RefreshButton_clicked();
+    void on_UPDATEButton_clicked();
+    void on_pushButtonSort_clicked();
+    void on_pushButtonSearch_clicked();
+    void on_sendMessage_clicked();
+    void onReadRFID();
+    void onSendDataClicked();
 
 private:
     Ui::Gemployee *ui;
@@ -94,10 +149,14 @@ private:
     bool isTaskUpdateMode;
     int taskUpdateId;
     QString promptImagePath;
-    Qt3DExtras::Qt3DWindow *view;
+    //Qt3DExtras::Qt3DWindow *view;
     QWidget *container;
-    Qt3DCore::QEntity *rootEntity;
-    Qt3DRender::QMesh *mesh;
+    //Qt3DCore::QEntity *rootEntity;
+    //Qt3DRender::QMesh *mesh;
+    QPlainTextEdit *chatHistory = nullptr;
+    QNetworkAccessManager *networkManager;
+    QSqlTableModel *modell;
+    void setupChatUI();
 
 public slots:
     void onRowDoubleClicked(const QModelIndex &index);

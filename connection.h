@@ -8,6 +8,7 @@ class Connection
 {
 public:
     Connection();
+    QSqlDatabase dbase;
     bool createconnect();
 };
 
