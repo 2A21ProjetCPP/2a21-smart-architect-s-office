@@ -28,6 +28,7 @@ set(PROJECT_SOURCES
         fournisseurs.cpp
         fournisseurs.h
         qrcode.h
+        qrcode.cpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)

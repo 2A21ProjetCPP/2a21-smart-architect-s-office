@@ -82,16 +82,16 @@ QByteArray Arduino::read_from_arduino()
 }
 
 
-void Arduino::write_to_arduino( QByteArray d)
-
+void Arduino::write_to_arduino(QByteArray d)
 {
-
-    if(serial->isWritable()){
+    if (serial->isWritable()) {
         serial->write(d);  // envoyer des donnés vers Arduino
-    }else{
+        qDebug() << "Sending to Arduino:" << d;
+    } else {
         qDebug() << "Couldn't write to serial!";
     }
 }
+
 
 bool Arduino::checkID(QString id)
 {

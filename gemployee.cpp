@@ -69,7 +69,7 @@ Gemployee::Gemployee(QWidget *parent)
     // 🔽 Appel de la méthode pour remplir la comboBox des projets
     chargerListeProjets();
 
-    //connect(ui->pushButton_11, &QPushButton::clicked, this , &Gemployee::on_pushButton_verifRessources_clicked);
+    connect(ui->pushButton_11, &QPushButton::clicked, this , &Gemployee::on_pushButton_verifRessources_clicked);
 
 
     connect(ui->employeeList, &QTableView::doubleClicked, this, &Gemployee::onRowDoubleClicked);
@@ -191,7 +191,7 @@ Gemployee::Gemployee(QWidget *parent)
     connect(ui->AddTask, &QPushButton::clicked, this, &Gemployee::on_AddTask_clicked);
     connect(ui->ConfirmTask, &QPushButton::clicked, this, &Gemployee::on_ConfirmTask_clicked);
     connect(ui->todoTable, &QTableView::doubleClicked, this, &Gemployee::on_todoTable_doubleClicked);
-    //connect(ui->GenerateButton, &QPushButton::clicked, this, &Gemployee::on_GenerateButton_clicked);
+    connect(ui->GenerateButton, &QPushButton::clicked, this, &Gemployee::on_GenerateButton_clicked);
     connect(ui->tableView, &QTableWidget::itemChanged, this, &Gemployee::onTableDataChanged);
     connect(ui->tableView, &QTableView::doubleClicked, this, &Gemployee::onRowDoubleClicked1);
     connect(ui->tableView, &QTableWidget::cellClicked, this, &Gemployee::onTableRowSelected);
@@ -1753,32 +1753,33 @@ void Gemployee::on_pushButton_TRI1_2_clicked()
 }
 
 
-// void Gemployee::verifierEtAfficherRessourcesEpuisees()
-// {
-//     Clients c;
-//     QStringList ids = c.verifierQuantiteZero();
+void Gemployee::verifierEtAfficherRessourcesEpuisees()
+{
+    Clients c;
+    QStringList ids = c.verifierQuantiteZero();
 
-//     if (!ids.isEmpty()) {
-//         QString message = "Les ressources suivantes ont une quantité nulle :\n";
-//         for (const QString& id : ids) {
-//             message += "• ID " + id + "\n";
-//         }
+    if (!ids.isEmpty()) {
+        QString message = "Les ressources suivantes ont une quantité nulle :\n";
+        for (const QString& id : ids) {
+            message += "• ID " + id + "\n";
+        }
 
-//         // 🔴 Envoyer "1" à Arduino (buzzer ON)
-//         A.write_to_arduino("1");
+        // 🔴 Envoyer "1" à Arduino (buzzer ON)
+        myArduino.write_to_arduino(QByteArray("1"));
 
-//         QMessageBox::warning(this, "Quantité épuisée", message);
-//     } else {
-//         qDebug() << "✅ Toutes les ressources ont une quantité > 0.";
+        QMessageBox::warning(this, "Quantité épuisée", message);
+    } else {
+        qDebug() << "✅ Toutes les ressources ont une quantité > 0.";
 
-//         // 🟢 Envoyer "0" à Arduino (buzzer OFF)
-//         A.write_to_arduino("0");
-//     }
-// }
-// void Gemployee::on_pushButton_verifRessources_clicked()
-// {
-//     verifierEtAfficherRessourcesEpuisees();
-// }
+        // 🟢 Envoyer "0" à Arduino (buzzer OFF)
+        myArduino.write_to_arduino(QByteArray("0"));
+    }
+}
+
+void Gemployee::on_pushButton_verifRessources_clicked()
+{
+    verifierEtAfficherRessourcesEpuisees();
+}
 
 
 // ajouter
@@ -1940,7 +1941,7 @@ void Gemployee::on_push_Button_add_6_clicked()
 }
 
 // qr code
-/*void Gemployee::on__clicked()
+void Gemployee::on_push_Button_add_7_clicked()
 {
     int tabeq = ui->tabf_2->currentIndex().row();
     if (tabeq < 0) {
@@ -1977,7 +1978,7 @@ void Gemployee::on_push_Button_add_6_clicked()
 
     im = im.scaled(150, 150);
     ui->qr_2->setPixmap(QPixmap::fromImage(im));
-}*/
+}
 
 // text to speech
 void Gemployee::on_push_Button_add_8_clicked()

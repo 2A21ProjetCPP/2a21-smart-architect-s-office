@@ -1050,6 +1050,7 @@ Gemployee_autogen/timestamp: \
 	/home/khalil/projects/study/integration/gemployee.h \
 	/home/khalil/projects/study/integration/icons.qrc \
 	/home/khalil/projects/study/integration/main.cpp \
+	/home/khalil/projects/study/integration/qrcode.cpp \
 	/home/khalil/projects/study/integration/qrcode.h \
 	/home/khalil/projects/study/integration/resources.qrc \
 	/home/khalil/projects/study/integration/ressources.cpp \

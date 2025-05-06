@@ -209,7 +209,7 @@ QPushButton:focus{
                  <string/>
                 </property>
                 <property name="pixmap">
-                 <pixmap>:/icons/Assets/logo.png</pixmap>
+                 <pixmap resource="icons.qrc">:/icons/Assets/logo.png</pixmap>
                 </property>
                 <property name="scaledContents">
                  <bool>true</bool>
@@ -244,7 +244,7 @@ QPushButton:focus{
                  <string>Projects</string>
                 </property>
                 <property name="icon">
-                 <iconset>
+                 <iconset resource="icons.qrc">
                   <normaloff>:/icons/Assets/projectlogo.png</normaloff>:/icons/Assets/projectlogo.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -264,7 +264,7 @@ QPushButton:focus{
                  <string>Clients</string>
                 </property>
                 <property name="icon">
-                 <iconset>
+                 <iconset resource="icons.qrc">
                   <normaloff>:/icons/Assets/clientslogo.png</normaloff>:/icons/Assets/clientslogo.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -284,7 +284,7 @@ QPushButton:focus{
                  <string>Employees</string>
                 </property>
                 <property name="icon">
-                 <iconset>
+                 <iconset resource="icons.qrc">
                   <normaloff>:/icons/Assets/employeeslogo.png</normaloff>:/icons/Assets/employeeslogo.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -304,7 +304,7 @@ QPushButton:focus{
                  <string>Construction Site</string>
                 </property>
                 <property name="icon">
-                 <iconset>
+                 <iconset resource="icons.qrc">
                   <normaloff>:/icons/Assets/planlogo.png</normaloff>:/icons/Assets/planlogo.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -324,7 +324,7 @@ QPushButton:focus{
                  <string>Resources</string>
                 </property>
                 <property name="icon">
-                 <iconset>
+                 <iconset resource="icons.qrc">
                   <normaloff>:/icons/Assets/ressourceslogo.png</normaloff>:/icons/Assets/ressourceslogo.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -344,7 +344,7 @@ QPushButton:focus{
                  <string>Providers</string>
                 </property>
                 <property name="icon">
-                 <iconset>
+                 <iconset resource="icons.qrc">
                   <normaloff>:/icons/Assets/providerlogo.png</normaloff>:/icons/Assets/providerlogo.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -383,7 +383,7 @@ QPushButton:focus{
                  <string>Logout</string>
                 </property>
                 <property name="icon">
-                 <iconset>
+                 <iconset resource="icons.qrc">
                   <normaloff>:/icons/Assets/logoutlogo.png</normaloff>:/icons/Assets/logoutlogo.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -532,7 +532,7 @@ border: none;</string>
                                <string/>
                               </property>
                               <property name="icon">
-                               <iconset>
+                               <iconset resource="resources.qrc">
                                 <normaloff>:/icons/Assets/image.png</normaloff>:/icons/Assets/image.png</iconset>
                               </property>
                               <property name="iconSize">
@@ -855,7 +855,7 @@ border:none</string>
                          <string/>
                         </property>
                         <property name="icon">
-                         <iconset>
+                         <iconset resource="icons.qrc">
                           <normaloff>:/icons/Assets/sort.png</normaloff>:/icons/Assets/sort.png</iconset>
                         </property>
                         <property name="iconSize">
@@ -885,7 +885,7 @@ border:none</string>
                          <string/>
                         </property>
                         <property name="icon">
-                         <iconset>
+                         <iconset resource="icons.qrc">
                           <normaloff>:/icons/Assets/pdf.png</normaloff>:/icons/Assets/pdf.png</iconset>
                         </property>
                         <property name="iconSize">
@@ -910,7 +910,7 @@ border:none</string>
                          <string/>
                         </property>
                         <property name="icon">
-                         <iconset>
+                         <iconset resource="resources.qrc">
                           <normaloff>:/icons/Assets/chart.png</normaloff>:/icons/Assets/chart.png</iconset>
                         </property>
                         <property name="iconSize">
@@ -968,7 +968,7 @@ border:none;
                       <string/>
                      </property>
                      <property name="icon">
-                      <iconset>
+                      <iconset resource="icons.qrc">
                        <normaloff>:/icons/Assets/back.png</normaloff>:/icons/Assets/back.png</iconset>
                      </property>
                      <property name="iconSize">
@@ -1527,7 +1527,7 @@ border:none</string>
                     <string/>
                    </property>
                    <property name="icon">
-                    <iconset>
+                    <iconset resource="icons.qrc">
                      <normaloff>:/icons/Assets/pdf.png</normaloff>:/icons/Assets/pdf.png</iconset>
                    </property>
                    <property name="iconSize">
@@ -1613,7 +1613,7 @@ QPushButton#STAT:disabled {
                     </rect>
                    </property>
                   </widget>
-                  <widget class="QPushButton" name="pushButton_12">
+                  <widget class="QPushButton" name="pushButton_verifRessources">
                    <property name="geometry">
                     <rect>
                      <x>1360</x>
@@ -1695,7 +1695,7 @@ border:none;
                         <string/>
                        </property>
                        <property name="icon">
-                        <iconset>
+                        <iconset resource="icons.qrc">
                          <normaloff>:/icons/Assets/1-active.svg</normaloff>:/icons/Assets/1-active.svg</iconset>
                        </property>
                        <property name="iconSize">
@@ -1712,7 +1712,7 @@ border:none;
                         <string/>
                        </property>
                        <property name="icon">
-                        <iconset>
+                        <iconset resource="icons.qrc">
                          <normaloff>:/icons/Assets/2-inactive.svg</normaloff>:/icons/Assets/2-inactive.svg</iconset>
                        </property>
                        <property name="iconSize">
@@ -1977,7 +1977,7 @@ color:black;
                               <string/>
                              </property>
                              <property name="icon">
-                              <iconset>
+                              <iconset resource="icons.qrc">
                                <normaloff>:/icons/Assets/add-image.png</normaloff>:/icons/Assets/add-image.png</iconset>
                              </property>
                              <property name="iconSize">
@@ -2238,7 +2238,7 @@ border:none;
                            <string/>
                           </property>
                           <property name="icon">
-                           <iconset>
+                           <iconset resource="icons.qrc">
                             <normaloff>:/icons/Assets/search.png</normaloff>:/icons/Assets/search.png</iconset>
                           </property>
                           <property name="iconSize">
@@ -2277,7 +2277,7 @@ border:none;
                            <string/>
                           </property>
                           <property name="icon">
-                           <iconset>
+                           <iconset resource="icons.qrc">
                             <normaloff>:/icons/Assets/pdf.png</normaloff>:/icons/Assets/pdf.png</iconset>
                           </property>
                           <property name="iconSize">
@@ -2316,7 +2316,7 @@ border:none;
                            <string/>
                           </property>
                           <property name="icon">
-                           <iconset>
+                           <iconset resource="icons.qrc">
                             <normaloff>:/icons/Assets/sort.png</normaloff>:/icons/Assets/sort.png</iconset>
                           </property>
                           <property name="iconSize">
@@ -2482,7 +2482,7 @@ color:black;
                               <string/>
                              </property>
                              <property name="icon">
-                              <iconset>
+                              <iconset resource="icons.qrc">
                                <normaloff>:/icons/Assets/add-image.png</normaloff>:/icons/Assets/add-image.png</iconset>
                              </property>
                              <property name="iconSize">
@@ -2512,7 +2512,7 @@ color:black;
                               <string/>
                              </property>
                              <property name="icon">
-                              <iconset>
+                              <iconset resource="icons.qrc">
                                <normaloff>:/icons/Assets/1-inactive.svg</normaloff>:/icons/Assets/1-inactive.svg</iconset>
                              </property>
                              <property name="iconSize">
@@ -2529,7 +2529,7 @@ color:black;
                               <string/>
                              </property>
                              <property name="icon">
-                              <iconset>
+                              <iconset resource="icons.qrc">
                                <normaloff>:/icons/Assets/2-ative.svg</normaloff>:/icons/Assets/2-ative.svg</iconset>
                              </property>
                              <property name="iconSize">
@@ -4871,7 +4871,7 @@ min-height:50px;
                       <string/>
                      </property>
                      <property name="icon">
-                      <iconset resource="../emna/assets/assets.qrc">
+                      <iconset>
                        <normaloff>:/accountlogo.png</normaloff>:/accountlogo.png</iconset>
                      </property>
                      <property name="iconSize">
@@ -5152,7 +5152,7 @@ background-color: rgb(255, 255, 255);</string>
                       <string/>
                      </property>
                      <property name="icon">
-                      <iconset resource="../emna/assets/assets.qrc">
+                      <iconset>
                        <normaloff>:/Screenshot 2025-02-19 160237.png</normaloff>:/Screenshot 2025-02-19 160237.png</iconset>
                      </property>
                      <property name="iconSize">
@@ -5323,7 +5323,7 @@ min-height:50px;
                     <string/>
                    </property>
                    <property name="pixmap">
-                    <pixmap>:/icons/Assets/logo.png</pixmap>
+                    <pixmap resource="icons.qrc">:/icons/Assets/logo.png</pixmap>
                    </property>
                    <property name="scaledContents">
                     <bool>true</bool>
@@ -5417,7 +5417,7 @@ QLineEdit:focus {
                         <string/>
                        </property>
                        <property name="pixmap">
-                        <pixmap>:/icons/Assets/user.png</pixmap>
+                        <pixmap resource="resources.qrc">:/icons/Assets/user.png</pixmap>
                        </property>
                        <property name="scaledContents">
                         <bool>true</bool>
@@ -5643,7 +5643,7 @@ QPushButton#login:disabled {
                         <string/>
                        </property>
                        <property name="pixmap">
-                        <pixmap>:/icons/Assets/lock.png</pixmap>
+                        <pixmap resource="resources.qrc">:/icons/Assets/lock.png</pixmap>
                        </property>
                        <property name="scaledContents">
                         <bool>true</bool>
@@ -5683,7 +5683,7 @@ border:none</string>
                      <string/>
                     </property>
                     <property name="icon">
-                     <iconset>
+                     <iconset resource="resources.qrc">
                       <normaloff>:/icons/Assets/faceId.png</normaloff>:/icons/Assets/faceId.png</iconset>
                     </property>
                     <property name="iconSize">
@@ -5816,7 +5816,7 @@ border:none</string>
                         <string/>
                        </property>
                        <property name="pixmap">
-                        <pixmap>:/icons/Assets/user.png</pixmap>
+                        <pixmap resource="resources.qrc">:/icons/Assets/user.png</pixmap>
                        </property>
                        <property name="scaledContents">
                         <bool>true</bool>
@@ -5890,7 +5890,7 @@ border:none</string>
                         <string/>
                        </property>
                        <property name="pixmap">
-                        <pixmap>:/icons/Assets/cin.png</pixmap>
+                        <pixmap resource="resources.qrc">:/icons/Assets/cin.png</pixmap>
                        </property>
                        <property name="scaledContents">
                         <bool>true</bool>
@@ -5964,7 +5964,7 @@ border:none</string>
                         <string/>
                        </property>
                        <property name="pixmap">
-                        <pixmap>:/icons/Assets/tel.png</pixmap>
+                        <pixmap resource="resources.qrc">:/icons/Assets/tel.png</pixmap>
                        </property>
                        <property name="scaledContents">
                         <bool>true</bool>
@@ -6216,6 +6216,9 @@ QPushButton:disabled {
   <tabstop>login</tabstop>
   <tabstop>forgot</tabstop>
  </tabstops>
- <resources/>
+ <resources>
+  <include location="icons.qrc"/>
+  <include location="resources.qrc"/>
+ </resources>
  <connections/>
 </ui>

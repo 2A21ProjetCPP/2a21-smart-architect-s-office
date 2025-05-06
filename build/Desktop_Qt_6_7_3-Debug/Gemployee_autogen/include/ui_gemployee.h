@@ -137,7 +137,7 @@ public:
     QPushButton *STAT;
     QComboBox *comboBox_2;
     QTableView *tableView_2;
-    QPushButton *pushButton_12;
+    QPushButton *pushButton_verifRessources;
     QWidget *page_12;
     QWidget *chantierP1;
     QVBoxLayout *verticalLayout_8;
@@ -1248,10 +1248,10 @@ public:
         tableView_2 = new QTableView(page_11);
         tableView_2->setObjectName("tableView_2");
         tableView_2->setGeometry(QRect(720, 520, 471, 281));
-        pushButton_12 = new QPushButton(page_11);
-        pushButton_12->setObjectName("pushButton_12");
-        pushButton_12->setGeometry(QRect(1360, 520, 171, 61));
-        pushButton_12->setStyleSheet(QString::fromUtf8("QPushButton {\n"
+        pushButton_verifRessources = new QPushButton(page_11);
+        pushButton_verifRessources->setObjectName("pushButton_verifRessources");
+        pushButton_verifRessources->setGeometry(QRect(1360, 520, 171, 61));
+        pushButton_verifRessources->setStyleSheet(QString::fromUtf8("QPushButton {\n"
 "    background-color: #FFB43E;\n"
 "    color: white;\n"
 "    font: bold 14px \"Segoe UI\";\n"
@@ -3874,7 +3874,7 @@ public:
         comboBox_2->setItemText(1, QCoreApplication::translate("Gemployee", "Last name", nullptr));
         comboBox_2->setItemText(2, QCoreApplication::translate("Gemployee", "ID", nullptr));
 
-        pushButton_12->setText(QCoreApplication::translate("Gemployee", "verifi\303\251 source", nullptr));
+        pushButton_verifRessources->setText(QCoreApplication::translate("Gemployee", "verifi\303\251 source", nullptr));
         pushButton_41->setText(QString());
         goPage2->setText(QString());
         groupBox->setTitle(QCoreApplication::translate("Gemployee", "Add ConstructionSite", nullptr));

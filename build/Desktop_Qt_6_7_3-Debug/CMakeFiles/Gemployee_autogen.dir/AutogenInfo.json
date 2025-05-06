@@ -827,6 +827,7 @@
 		],
 		[ "/home/khalil/projects/study/integration/gemployee.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/main.cpp", "MU", null ],
+		[ "/home/khalil/projects/study/integration/qrcode.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/ressources.cpp", "MU", null ]
 	],
 	"UIC_OPTIONS" : [],

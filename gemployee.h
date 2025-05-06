@@ -173,15 +173,15 @@ private slots:
 
     void on_push_Button_add_6_clicked();
 
-    //void on_push_Button_add_7_clicked();
+    void on_push_Button_add_7_clicked();
 
     void on_push_Button_add_8_clicked();
 
     //void on_searchAndDisplayOnLCDButton_2_clicked();
 
-    //void verifierEtAfficherRessourcesEpuisees();
+    void verifierEtAfficherRessourcesEpuisees();
 
-    //void on_pushButton_verifRessources_clicked();
+    void on_pushButton_verifRessources_clicked();
     void checkArduinoData();
     void showAccessGranted();
     void showAccessDenied();
