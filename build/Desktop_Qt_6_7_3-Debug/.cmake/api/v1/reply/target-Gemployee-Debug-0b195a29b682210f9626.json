@@ -45,6 +45,10 @@
 			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentConfig.cmake",
 			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreDependencies.cmake",
 			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt63DCore/Qt63DCoreConfig.cmake",
+			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaVersionlessTargets.cmake",
+			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaConfig.cmake",
+			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechDependencies.cmake",
+			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechConfig.cmake",
 			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsTargets.cmake",
 			"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake",
 			"/usr/share/cmake/Modules/FindOpenGL.cmake",
@@ -61,7 +65,7 @@
 			{
 				"command" : 3,
 				"file" : 1,
-				"line" : 31,
+				"line" : 34,
 				"parent" : 0
 			},
 			{
@@ -85,13 +89,13 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 67,
+				"line" : 70,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 52,
+				"line" : 55,
 				"parent" : 0
 			},
 			{
@@ -311,116 +315,174 @@
 				"parent" : 8
 			},
 			{
-				"file" : 20,
+				"file" : 22,
 				"parent" : 47
 			},
 			{
 				"command" : 7,
-				"file" : 20,
-				"line" : 55,
+				"file" : 22,
+				"line" : 43,
 				"parent" : 48
 			},
 			{
-				"file" : 19,
+				"file" : 21,
 				"parent" : 49
+			},
+			{
+				"command" : 10,
+				"file" : 21,
+				"line" : 42,
+				"parent" : 50
+			},
+			{
+				"command" : 9,
+				"file" : 5,
+				"line" : 111,
+				"parent" : 51
+			},
+			{
+				"command" : 8,
+				"file" : 4,
+				"line" : 76,
+				"parent" : 52
+			},
+			{
+				"file" : 20,
+				"parent" : 53
+			},
+			{
+				"command" : 7,
+				"file" : 20,
+				"line" : 60,
+				"parent" : 54
+			},
+			{
+				"file" : 19,
+				"parent" : 55
 			},
 			{
 				"command" : 6,
 				"file" : 19,
 				"line" : 61,
-				"parent" : 50
+				"parent" : 56
+			},
+			{
+				"command" : 8,
+				"file" : 8,
+				"line" : 169,
+				"parent" : 8
+			},
+			{
+				"file" : 24,
+				"parent" : 58
+			},
+			{
+				"command" : 7,
+				"file" : 24,
+				"line" : 55,
+				"parent" : 59
+			},
+			{
+				"file" : 23,
+				"parent" : 60
+			},
+			{
+				"command" : 6,
+				"file" : 23,
+				"line" : 61,
+				"parent" : 61
+			},
+			{
+				"command" : 7,
+				"file" : 24,
+				"line" : 43,
+				"parent" : 59
+			},
+			{
+				"file" : 29,
+				"parent" : 63
+			},
+			{
+				"command" : 10,
+				"file" : 29,
+				"line" : 42,
+				"parent" : 64
+			},
+			{
+				"command" : 9,
+				"file" : 5,
+				"line" : 111,
+				"parent" : 65
+			},
+			{
+				"command" : 8,
+				"file" : 4,
+				"line" : 76,
+				"parent" : 66
+			},
+			{
+				"file" : 28,
+				"parent" : 67
+			},
+			{
+				"command" : 7,
+				"file" : 28,
+				"line" : 43,
+				"parent" : 68
+			},
+			{
+				"file" : 27,
+				"parent" : 69
+			},
+			{
+				"command" : 12,
+				"file" : 27,
+				"line" : 33,
+				"parent" : 70
+			},
+			{
+				"command" : 9,
+				"file" : 5,
+				"line" : 36,
+				"parent" : 71
+			},
+			{
+				"command" : 8,
+				"file" : 4,
+				"line" : 76,
+				"parent" : 72
+			},
+			{
+				"file" : 26,
+				"parent" : 73
+			},
+			{
+				"command" : 8,
+				"file" : 26,
+				"line" : 13,
+				"parent" : 74
+			},
+			{
+				"file" : 25,
+				"parent" : 75
+			},
+			{
+				"command" : 11,
+				"file" : 25,
+				"line" : 712,
+				"parent" : 76
+			},
+			{
+				"command" : 6,
+				"file" : 25,
+				"line" : 710,
+				"parent" : 76
 			},
 			{
 				"command" : 5,
 				"file" : 0,
 				"line" : 576,
 				"parent" : 2
-			},
-			{
-				"command" : 7,
-				"file" : 20,
-				"line" : 43,
-				"parent" : 48
-			},
-			{
-				"file" : 25,
-				"parent" : 53
-			},
-			{
-				"command" : 10,
-				"file" : 25,
-				"line" : 42,
-				"parent" : 54
-			},
-			{
-				"command" : 9,
-				"file" : 5,
-				"line" : 111,
-				"parent" : 55
-			},
-			{
-				"command" : 8,
-				"file" : 4,
-				"line" : 76,
-				"parent" : 56
-			},
-			{
-				"file" : 24,
-				"parent" : 57
-			},
-			{
-				"command" : 7,
-				"file" : 24,
-				"line" : 43,
-				"parent" : 58
-			},
-			{
-				"file" : 23,
-				"parent" : 59
-			},
-			{
-				"command" : 12,
-				"file" : 23,
-				"line" : 33,
-				"parent" : 60
-			},
-			{
-				"command" : 9,
-				"file" : 5,
-				"line" : 36,
-				"parent" : 61
-			},
-			{
-				"command" : 8,
-				"file" : 4,
-				"line" : 76,
-				"parent" : 62
-			},
-			{
-				"file" : 22,
-				"parent" : 63
-			},
-			{
-				"command" : 8,
-				"file" : 22,
-				"line" : 13,
-				"parent" : 64
-			},
-			{
-				"file" : 21,
-				"parent" : 65
-			},
-			{
-				"command" : 11,
-				"file" : 21,
-				"line" : 712,
-				"parent" : 66
-			},
-			{
-				"command" : 6,
-				"file" : 21,
-				"line" : 710,
-				"parent" : 66
 			}
 		]
 	},
@@ -433,7 +495,7 @@
 					"fragment" : "-DQT_QML_DEBUG -g -std=gnu++17 -fdiagnostics-color=always"
 				},
 				{
-					"backtrace" : 52,
+					"backtrace" : 79,
 					"fragment" : "-fPIC"
 				}
 			],
@@ -468,12 +530,16 @@
 					"define" : "QT_CONCURRENT_LIB"
 				},
 				{
-					"backtrace" : 52,
+					"backtrace" : 79,
 					"define" : "QT_CORE_LIB"
 				},
 				{
 					"backtrace" : 6,
 					"define" : "QT_GUI_LIB"
+				},
+				{
+					"backtrace" : 6,
+					"define" : "QT_MULTIMEDIA_LIB"
 				},
 				{
 					"backtrace" : 6,
@@ -501,6 +567,10 @@
 				},
 				{
 					"backtrace" : 6,
+					"define" : "QT_TEXTTOSPEECH_LIB"
+				},
+				{
+					"backtrace" : 6,
 					"define" : "QT_WIDGETS_LIB"
 				}
 			],
@@ -511,17 +581,17 @@
 					"path" : "/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/Gemployee_autogen/include"
 				},
 				{
-					"backtrace" : 52,
+					"backtrace" : 79,
 					"isSystem" : true,
 					"path" : "/home/khalil/Qt/6.7.3/gcc_64/include/QtCore"
 				},
 				{
-					"backtrace" : 52,
+					"backtrace" : 79,
 					"isSystem" : true,
 					"path" : "/home/khalil/Qt/6.7.3/gcc_64/include"
 				},
 				{
-					"backtrace" : 52,
+					"backtrace" : 79,
 					"isSystem" : true,
 					"path" : "/home/khalil/Qt/6.7.3/gcc_64/mkspecs/linux-g++"
 				},
@@ -599,6 +669,16 @@
 					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "/home/khalil/Qt/6.7.3/gcc_64/include/Qt3DLogic"
+				},
+				{
+					"backtrace" : 6,
+					"isSystem" : true,
+					"path" : "/home/khalil/Qt/6.7.3/gcc_64/include/QtTextToSpeech"
+				},
+				{
+					"backtrace" : 6,
+					"isSystem" : true,
+					"path" : "/home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia"
 				}
 			],
 			"language" : "CXX",
@@ -606,8 +686,8 @@
 			{
 				"backtraces" : 
 				[
-					52,
-					52
+					79,
+					79
 				],
 				"standard" : "17"
 			},
@@ -619,11 +699,12 @@
 				6,
 				8,
 				10,
-				14,
-				16,
+				13,
+				17,
 				19,
 				22,
-				23
+				25,
+				26
 			]
 		}
 	],
@@ -694,6 +775,11 @@
 				"role" : "libraries"
 			},
 			{
+				"backtrace" : 6,
+				"fragment" : "/home/khalil/Qt/6.7.3/gcc_64/lib/libQt6TextToSpeech.so.6.7.3",
+				"role" : "libraries"
+			},
+			{
 				"backtrace" : 19,
 				"fragment" : "/home/khalil/Qt/6.7.3/gcc_64/lib/libQt6OpenGLWidgets.so.6.7.3",
 				"role" : "libraries"
@@ -734,28 +820,33 @@
 				"role" : "libraries"
 			},
 			{
+				"backtrace" : 57,
+				"fragment" : "/home/khalil/Qt/6.7.3/gcc_64/lib/libQt6Multimedia.so.6.7.3",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 62,
+				"fragment" : "/home/khalil/Qt/6.7.3/gcc_64/lib/libQt6Gui.so.6.7.3",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 77,
+				"fragment" : "/usr/lib64/libGLX.so",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 78,
+				"fragment" : "/usr/lib64/libOpenGL.so",
+				"role" : "libraries"
+			},
+			{
 				"backtrace" : 6,
 				"fragment" : "/home/khalil/Qt/6.7.3/gcc_64/lib/libQt6Network.so.6.7.3",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 51,
-				"fragment" : "/home/khalil/Qt/6.7.3/gcc_64/lib/libQt6Gui.so.6.7.3",
-				"role" : "libraries"
-			},
-			{
-				"backtrace" : 52,
+				"backtrace" : 79,
 				"fragment" : "/home/khalil/Qt/6.7.3/gcc_64/lib/libQt6Core.so.6.7.3",
-				"role" : "libraries"
-			},
-			{
-				"backtrace" : 67,
-				"fragment" : "/usr/lib64/libGLX.so",
-				"role" : "libraries"
-			},
-			{
-				"backtrace" : 68,
-				"fragment" : "/usr/lib64/libOpenGL.so",
 				"role" : "libraries"
 			}
 		],
@@ -780,11 +871,12 @@
 				6,
 				8,
 				10,
-				14,
-				16,
+				13,
+				17,
 				19,
 				22,
-				23
+				25,
+				26
 			]
 		},
 		{
@@ -796,10 +888,12 @@
 				9,
 				11,
 				12,
-				13,
+				14,
 				15,
+				16,
 				18,
-				20
+				21,
+				23
 			]
 		},
 		{
@@ -814,23 +908,23 @@
 			"sourceIndexes" : 
 			[
 				7,
-				17
+				20
 			]
 		},
 		{
 			"name" : "",
 			"sourceIndexes" : 
 			[
-				21
+				24
 			]
 		},
 		{
 			"name" : "CMake Rules",
 			"sourceIndexes" : 
 			[
-				24,
-				25,
-				26
+				27,
+				28,
+				29
 			]
 		}
 	],
@@ -906,6 +1000,22 @@
 		{
 			"backtrace" : 4,
 			"path" : "smssender.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "fournisseurs.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "fournisseurs.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"path" : "qrcode.h",
 			"sourceGroupIndex" : 1
 		},
 		{

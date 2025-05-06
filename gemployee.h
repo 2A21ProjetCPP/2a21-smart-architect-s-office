@@ -1,6 +1,7 @@
 #ifndef GEMPLOYEE_H
 #define GEMPLOYEE_H
 
+#include "fournisseurs.h"
 #include "ressources.h"
 #include "arduino.h"
 #include "employee.h"
@@ -154,10 +155,36 @@ private slots:
 
     void on_pushButton_TRI1_2_clicked();
     void chargerListeProjets();
+    void resetNavButtonStyles();
+    void on_projectButton_clicked();
+    void on_providersButton_clicked();
+
+    void on_push_Button_add_5_clicked();
+
+    void on_pushButton_c_4_clicked();
+
+    void on_pushButton_c_3_clicked();
+
+    void on_tabf_2_activated(const QModelIndex &index);
+
+    void on_lineEdit_9_textChanged(const QString &arg1);
+
+    void on_comboBox_4_currentIndexChanged(int index);
+
+    void on_push_Button_add_6_clicked();
+
+    //void on_push_Button_add_7_clicked();
+
+    void on_push_Button_add_8_clicked();
+
+    //void on_searchAndDisplayOnLCDButton_2_clicked();
 
     //void verifierEtAfficherRessourcesEpuisees();
 
     //void on_pushButton_verifRessources_clicked();
+    void checkArduinoData();
+    void showAccessGranted();
+    void showAccessDenied();
 
 
 private:
@@ -187,6 +214,7 @@ private:
     Clients c;
     SmsSender sender;
     QByteArray data;
+    Fournisseurs f;
 
 public slots:
     void onRowDoubleClicked(const QModelIndex &index);

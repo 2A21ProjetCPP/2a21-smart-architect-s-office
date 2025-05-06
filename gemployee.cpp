@@ -2,11 +2,13 @@
 #include "./ui_gemployee.h"
 #include "smssender.h"
 #include "arduino.h"
+#include "qrcode.h"
 
 #include <QBuffer>
 #include <QChart>
 #include <QChartView>
 #include <QDate>
+#include <QDateTime>
 #include <QDebug>
 #include <QDesktopServices>
 #include <QFileDialog>
@@ -26,6 +28,8 @@
 #include <QSqlQueryModel>
 #include <QSqlRecord>
 #include <QStringList>
+#include <QSystemTrayIcon>
+#include <QTextToSpeech>
 #include <QUrl>
 
 #include <QtCharts/QBarCategoryAxis>
@@ -33,9 +37,11 @@
 #include <QtCharts/QBarSet>
 #include <QtCharts/QValueAxis>
 
+Arduino myArduino;
 // #include <opencv2/opencv.hpp>
 
-
+using namespace qrcodegen;
+using namespace std;
 
 Gemployee::Gemployee(QWidget *parent)
     : QMainWindow(parent)
@@ -63,13 +69,6 @@ Gemployee::Gemployee(QWidget *parent)
     // 🔽 Appel de la méthode pour remplir la comboBox des projets
     chargerListeProjets();
 
-    // contrôle des entrées
-    ui->numeroc->setValidator(new QIntValidator(0, 999999, this));
-    // Champs de texte
-    QRegularExpression rx("[a-zA-Z]+");
-    QValidator *validator = new QRegularExpressionValidator(rx, this);
-    ui->fnc->setValidator(validator);
-    ui->lnc->setValidator(validator);
     //connect(ui->pushButton_11, &QPushButton::clicked, this , &Gemployee::on_pushButton_verifRessources_clicked);
 
 
@@ -212,7 +211,36 @@ Gemployee::Gemployee(QWidget *parent)
 
     QTimer::singleShot(100, [this]() { R.generateStatistics(ui); });
     QTimer::singleShot(100, [this]() { R.afficher(ui); });
+    ui->main->setCurrentIndex(0);
+    ui->goToEmployee->setStyleSheet("background-color: #929292;");
 
+    // contrôle des entrées
+    ui->numeroc->setValidator(new QIntValidator(0, 999999, this));
+    // Champs de texte
+    QRegularExpression rx("[a-zA-Z]+");
+    QValidator *validator = new QRegularExpressionValidator(rx, this);
+    ui->fnc->setValidator(validator);
+    ui->lnc->setValidator(validator);
+    ui->tabf_2->setModel(f.afficher());
+    // contrôle des entrées
+    ui->numerof_2->setValidator(new QIntValidator(0, 99999999, this));
+    // Champs de texte
+    ui->namef_2->setValidator(validator);
+
+    int ret = myArduino.connect_arduino();
+    switch (ret) {
+    case (0):
+        qDebug() << "Arduino connected.";
+        break;
+    case (1):
+        qDebug() << "Arduino port is available but cannot be opened.";
+        break;
+    case (-1):
+        qDebug() << "Arduino not available.";
+    }
+    connect(myArduino.getserial(), &QSerialPort::readyRead, this, &Gemployee::checkArduinoData);
+    connect(&myArduino, &Arduino::accessGranted, this, &Gemployee::showAccessGranted);
+    connect(&myArduino, &Arduino::accessDenied, this, &Gemployee::showAccessDenied);
 
 }
 
@@ -1753,26 +1781,309 @@ void Gemployee::on_pushButton_TRI1_2_clicked()
 // }
 
 
+// ajouter
+void Gemployee::on_push_Button_add_5_clicked()
+{
+    QString name = ui->namef_2->text().trimmed();
+    QString adress = ui->adressef_2->text().trimmed();
+    QString email = ui->mailf_2->text().trimmed();
+    int phone = ui->numerof_2->text().toUInt();
 
+    if (name.isEmpty() || adress.isEmpty() || email.isEmpty() || phone == 0) {
+        QMessageBox::warning(this, "Champ vide", "Veuillez remplir tous les champs avant d'ajouter.");
+        return;
+    }
+    // Vérification du format de l'email
+    QRegularExpression emailFormat(R"(^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)");
+    if (!emailFormat.match(email).hasMatch()) {
+        QMessageBox::warning(this, "Email invalide", "Veuillez entrer une adresse email valide !");
+        return;
+    }
+    Fournisseurs f(name, adress, email, phone);
+    bool test = f.ajouter();
+    if (test) {
+        QMessageBox::information(nullptr, QObject::tr("ok"),
+                                 QObject::tr("Fournisseur ajouté\nClick to cancel"), QMessageBox::Cancel);
+        ui->namef_2->clear();
+        ui->adressef_2->clear();
+        ui->numerof_2->clear();
+        ui->mailf_2->clear();
+        ui->tabf_2->setModel(f.afficher());
+    } else {
+        QMessageBox::critical(nullptr, QObject::tr("not ok"), QObject::tr("Ajout non effectué"), QMessageBox::Cancel);
+    }
+}
+
+// supprimer
+void Gemployee::on_pushButton_c_4_clicked()
+{
+    if (id == 0) {
+        QMessageBox::warning(this, "Champ vide", "Veuillez entrer un ID valide.");
+        return;
+    }
+
+    bool test = f.supprimer(id);
+    if (test) {
+        QMessageBox::information(nullptr, QObject::tr("ok"),
+                                 QObject::tr("Fournisseur supprimé\nClick to cancel"), QMessageBox::Cancel);
+        ui->namef_2->clear();
+        ui->adressef_2->clear();
+        ui->numerof_2->clear();
+        ui->mailf_2->clear();
+        ui->tabf_2->setModel(f.afficher());
+    } else {
+        QMessageBox::critical(nullptr, QObject::tr("not ok"),
+                              QObject::tr("Suppression non effectuée"), QMessageBox::Cancel);
+    }
+}
+
+// modifier
+void Gemployee::on_pushButton_c_3_clicked()
+{
+    QString name = ui->namef_2->text().trimmed();
+    QString adress = ui->adressef_2->text().trimmed();
+    QString email = ui->mailf_2->text().trimmed();
+    int phone = ui->numerof_2->text().toUInt();
+
+    if (id == 0 || name.isEmpty() || adress.isEmpty() || email.isEmpty() || phone == 0) {
+        QMessageBox::warning(this, "Champ vide", "Veuillez remplir tous les champs avant de modifier.");
+        return;
+    }
+    // Vérification du format de l'email
+    QRegularExpression emailFormat(R"(^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)");
+    if (!emailFormat.match(email).hasMatch()) {
+        QMessageBox::warning(this, "Email invalide", "Veuillez entrer une adresse email valide !");
+        return;
+    }
+    bool test = f.modifier(id, name, adress, email, phone);
+    if (test) {
+        QMessageBox::information(nullptr, QObject::tr("ok"),
+                                 QObject::tr("Modifié\nClick to cancel"), QMessageBox::Cancel);
+        ui->namef_2->clear();
+        ui->adressef_2->clear();
+        ui->numerof_2->clear();
+        ui->mailf_2->clear();
+        ui->tabf_2->setModel(f.afficher());
+    } else {
+        QMessageBox::critical(nullptr, QObject::tr("not ok"),
+                              QObject::tr("Modification non effectuée"), QMessageBox::Cancel);
+    }
+}
+
+// remplissage auto
+void Gemployee::on_tabf_2_activated(const QModelIndex &index)
+{
+    QString val = ui->tabf_2->model()->data(index).toString();
+    int idInt = val.toInt();
+
+    Fournisseurs f;
+    QVariantMap fournisseur = f.getFournisseurParID(idInt);
+
+    if (!fournisseur.isEmpty()) {
+        id = fournisseur["id"].toInt();
+        ui->namef_2->setText(fournisseur["nom"].toString());
+        ui->adressef_2->setText(fournisseur["adresse"].toString());
+        ui->mailf_2->setText(fournisseur["email"].toString());
+        ui->numerof_2->setText(fournisseur["tel"].toString());
+    }
+}
+
+void Gemployee::on_comboBox_4_currentIndexChanged(int index)
+{
+    if (index == 0) {
+        ui->tabf_2->setModel(f.trierParId());
+    }
+    if (index == 1) {
+        ui->tabf_2->setModel(f.trierParNom());
+    }
+    if (index == 2) {
+        ui->tabf_2->setModel(f.trierParPhone());
+    }
+}
+// recherche
+void Gemployee::on_lineEdit_9_textChanged(const QString &arg1)
+{
+    Fournisseurs f;
+    QSqlQueryModel* model = f.rechercherFournisseurs(arg1);
+
+    if (model) {
+        ui->tabf_2->setModel(model);
+    } else {
+        QMessageBox::critical(this, "Recherche", "Aucun résultat trouvé.");
+        ui->lineEdit_9->clear();
+    }
+}
+
+// ¨PDF
+void Gemployee::on_push_Button_add_6_clicked()
+{
+    QString dir = QFileDialog::getExistingDirectory(this, tr("Choisir un dossier"),
+                                                    "/home",
+                                                    QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks);
+    if (dir.isEmpty())
+        return;
+
+    QString filePath = dir + "/PdfList.pdf";
+    Fournisseurs fournisseur;
+    QString errorMsg;
+
+    if (!fournisseur.exportListeFournisseursPDF(filePath, errorMsg)) {
+        QMessageBox::critical(this, "Erreur PDF", "Échec lors de la génération du PDF :\n" + errorMsg);
+        return;
+    }
+
+    int reponse = QMessageBox::question(this, "Générer PDF", "<PDF enregistré>... Voulez-vous l'afficher ?",
+                                        QMessageBox::Yes | QMessageBox::No);
+    if (reponse == QMessageBox::Yes) {
+        QDesktopServices::openUrl(QUrl::fromLocalFile(filePath));
+    }
+}
+
+// qr code
+/*void Gemployee::on__clicked()
+{
+    int tabeq = ui->tabf_2->currentIndex().row();
+    if (tabeq < 0) {
+        QMessageBox::warning(this, "QR Code", "Veuillez sélectionner un fournisseur dans le tableau.");
+        return;
+    }
+
+    QVariant idd = ui->tabf_2->model()->data(ui->tabf_2->model()->index(tabeq, 0));
+    QString id = idd.toString();
+
+    Fournisseurs fournisseur;
+    QString nom, adresse, email, tel, errorMsg;
+
+    if (!fournisseur.getFournisseurById(id, nom, adresse, email, tel, errorMsg)) {
+        QMessageBox::critical(this, "Erreur", errorMsg);
+        return;
+    }
+
+    QString qrText = "CODE:\t" + id +
+                     "\nNOM:\t" + nom +
+                     "\nadresse:\t" + adresse +
+                     "\nemail:\t" + email +
+                     "\ntel:\t" + tel;
+
+    QrCode qr = QrCode::encodeText(qrText.toUtf8().constData(), QrCode::Ecc::HIGH);
+
+    QImage im(qr.getSize(), qr.getSize(), QImage::Format_RGB888);
+    for (int y = 0; y < qr.getSize(); y++) {
+        for (int x = 0; x < qr.getSize(); x++) {
+            int color = qr.getModule(x, y);
+            im.setPixel(x, y, color == 0 ? qRgb(254, 254, 254) : qRgb(0, 0, 0));
+        }
+    }
+
+    im = im.scaled(150, 150);
+    ui->qr_2->setPixmap(QPixmap::fromImage(im));
+}*/
+
+// text to speech
+void Gemployee::on_push_Button_add_8_clicked()
+{
+    QTextToSpeech *speech = new QTextToSpeech(this);
+    speech->setLocale(QLocale::English);
+    speech->setVoice(speech->availableVoices().first());
+    speech->say("Hello everyone , " + ui->namef_2->text() + "is required in administration");
+}
+
+
+
+
+// ------------------------------------------------------------- ARDUINO ----------------------------------------------------------------//
+
+
+/*void Gemployee::on_searchAndDisplayOnLCDButton_2_clicked()
+{
+    QString idText = ui->lineEdit_search_LCD_2->text();
+    int id = idText.toInt();
+
+    Fournisseurs fournisseur;
+    QString nom, time, errorMsg;
+
+    if (fournisseur.checkInFournisseur(id, nom, time, errorMsg)) {
+        // Tout s'est bien passé
+        QString fullMessage = nom + " est arrive\n" + time;
+        A.write_to_arduino(fullMessage.toUtf8() + "\n");
+        qDebug() << "Check-in réussi pour" << nom;
+    } else {
+        // Erreur ou fournisseur introuvable
+        QString message = "Erreur : " + errorMsg;
+        A.write_to_arduino(message.toUtf8() + "\n");
+        QMessageBox::warning(this, "Erreur", errorMsg);
+        qDebug() << "Échec du check-in :" << errorMsg;
+    }
+}*/
+
+void Gemployee::checkArduinoData()
+{
+    myArduino.read_from_arduino();
+}
+void Gemployee::showAccessGranted()
+{
+    QMessageBox::information(this, "Access", "Access Granted!");
+    QString id = "1";
+    QByteArray data = id.toUtf8();
+    myArduino.write_to_arduino(data);
+}
+
+void Gemployee::showAccessDenied()
+{
+    QMessageBox::critical(this, "Access", "Access Denied!");
+}
+
+
+void Gemployee::resetNavButtonStyles() {
+    QString defaultStyle = "background-color: none;";
+    ui->goToEmployee->setStyleSheet(defaultStyle);
+    ui->constructionSiteButton->setStyleSheet(defaultStyle);
+    ui->resourcesButton->setStyleSheet(defaultStyle);
+    ui->clientsButton->setStyleSheet(defaultStyle);
+    ui->providersButton->setStyleSheet(defaultStyle);
+    ui->projectButton->setStyleSheet(defaultStyle);
+}
 
 
 void Gemployee::on_goToEmployee_clicked()
 {
     ui->main->setCurrentIndex(0);
+    resetNavButtonStyles();
+    ui->goToEmployee->setStyleSheet("background-color: #929292;");
 }
-
 
 void Gemployee::on_constructionSiteButton_clicked()
 {
     ui->main->setCurrentIndex(2);
+    resetNavButtonStyles();
+    ui->constructionSiteButton->setStyleSheet("background-color: #929292;");
 }
 
 void Gemployee::on_resourcesButton_clicked()
 {
     ui->main->setCurrentIndex(4);
+    resetNavButtonStyles();
+    ui->resourcesButton->setStyleSheet("background-color: #929292;");
 }
 
-void Gemployee::on_clientsButton_clicked(){
+void Gemployee::on_clientsButton_clicked()
+{
     ui->main->setCurrentIndex(1);
-};
+    resetNavButtonStyles();
+    ui->clientsButton->setStyleSheet("background-color: #929292;");
+}
+void Gemployee::on_projectButton_clicked()
+{
+    ui->main->setCurrentIndex(5);
+    resetNavButtonStyles();
+    ui->projectButton->setStyleSheet("background-color: #929292;");
+}
+void Gemployee::on_providersButton_clicked()
+{
+    ui->main->setCurrentIndex(6);
+    resetNavButtonStyles();
+    ui->providersButton->setStyleSheet("background-color: #929292;");
+}
+
+;
 

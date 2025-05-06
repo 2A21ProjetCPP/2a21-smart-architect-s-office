@@ -886,6 +886,23 @@ Gemployee_autogen/timestamp: \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsTargets-relwithdebinfo.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsTargets.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaAdditionalTargetInfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaConfig.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaConfigVersion.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaConfigVersionImpl.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaDependencies.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaPlugins.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaTargets-relwithdebinfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaTargets.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6MultimediaVersionlessTargets.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginAdditionalTargetInfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginConfig.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginTargets-relwithdebinfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6QFFmpegMediaPluginTargets.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6QGstreamerMediaPluginAdditionalTargetInfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6QGstreamerMediaPluginConfig.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6QGstreamerMediaPluginTargets-relwithdebinfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Multimedia/Qt6QGstreamerMediaPluginTargets.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake \
@@ -977,6 +994,23 @@ Gemployee_autogen/timestamp: \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Sql/Qt6SqlTargets-relwithdebinfo.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Sql/Qt6SqlTargets.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Sql/Qt6SqlVersionlessTargets.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechMockPluginAdditionalTargetInfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechMockPluginConfig.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechMockPluginTargets-relwithdebinfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechMockPluginTargets.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSpeechdPluginAdditionalTargetInfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSpeechdPluginConfig.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSpeechdPluginTargets-relwithdebinfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSpeechdPluginTargets.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechAdditionalTargetInfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechConfig.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechConfigVersion.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechConfigVersionImpl.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechDependencies.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechPlugins.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechTargets-relwithdebinfo.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechTargets.cmake \
+	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6TextToSpeechVersionlessTargets.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake \
 	/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake \
@@ -1010,10 +1044,13 @@ Gemployee_autogen/timestamp: \
 	/home/khalil/projects/study/integration/connection.h \
 	/home/khalil/projects/study/integration/employee.cpp \
 	/home/khalil/projects/study/integration/employee.h \
+	/home/khalil/projects/study/integration/fournisseurs.cpp \
+	/home/khalil/projects/study/integration/fournisseurs.h \
 	/home/khalil/projects/study/integration/gemployee.cpp \
 	/home/khalil/projects/study/integration/gemployee.h \
 	/home/khalil/projects/study/integration/icons.qrc \
 	/home/khalil/projects/study/integration/main.cpp \
+	/home/khalil/projects/study/integration/qrcode.h \
 	/home/khalil/projects/study/integration/resources.qrc \
 	/home/khalil/projects/study/integration/ressources.cpp \
 	/home/khalil/projects/study/integration/ressources.h \
@@ -1408,79 +1445,22 @@ Gemployee_autogen/timestamp: \
 	/usr/lib/gcc/x86_64-redhat-linux/14/include/xsaveoptintrin.h \
 	/usr/lib/gcc/x86_64-redhat-linux/14/include/xsavesintrin.h \
 	/usr/lib/gcc/x86_64-redhat-linux/14/include/xtestintrin.h \
-	/usr/share/cmake/Modules/CMakeCXXCompiler.cmake.in \
-	/usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp \
 	/usr/share/cmake/Modules/CMakeCXXInformation.cmake \
 	/usr/share/cmake/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake \
 	/usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake \
-	/usr/share/cmake/Modules/CMakeCompilerIdDetection.cmake \
-	/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake \
-	/usr/share/cmake/Modules/CMakeDetermineCompiler.cmake \
-	/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake \
-	/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake \
-	/usr/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake \
-	/usr/share/cmake/Modules/CMakeDetermineSystem.cmake \
-	/usr/share/cmake/Modules/CMakeFindBinUtils.cmake \
 	/usr/share/cmake/Modules/CMakeFindDependencyMacro.cmake \
 	/usr/share/cmake/Modules/CMakeGenericSystem.cmake \
 	/usr/share/cmake/Modules/CMakeInitializeConfigs.cmake \
 	/usr/share/cmake/Modules/CMakeLanguageInformation.cmake \
-	/usr/share/cmake/Modules/CMakeNinjaFindMake.cmake \
-	/usr/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake \
-	/usr/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake \
-	/usr/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake \
-	/usr/share/cmake/Modules/CMakeSystem.cmake.in \
 	/usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake \
 	/usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake \
-	/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake \
-	/usr/share/cmake/Modules/CMakeTestCompilerCommon.cmake \
 	/usr/share/cmake/Modules/CheckCXXCompilerFlag.cmake \
 	/usr/share/cmake/Modules/CheckCXXSourceCompiles.cmake \
 	/usr/share/cmake/Modules/CheckIncludeFileCXX.cmake \
 	/usr/share/cmake/Modules/CheckLibraryExists.cmake \
-	/usr/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake \
 	/usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
-	/usr/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake \
-	/usr/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake \
 	/usr/share/cmake/Modules/Compiler/GNU-CXX.cmake \
-	/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake \
 	/usr/share/cmake/Modules/Compiler/GNU.cmake \
-	/usr/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake \
-	/usr/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake \
-	/usr/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake \
 	/usr/share/cmake/Modules/FeatureSummary.cmake \
 	/usr/share/cmake/Modules/FindCups.cmake \
 	/usr/share/cmake/Modules/FindOpenGL.cmake \
@@ -1490,13 +1470,10 @@ Gemployee_autogen/timestamp: \
 	/usr/share/cmake/Modules/FindThreads.cmake \
 	/usr/share/cmake/Modules/FindVulkan.cmake \
 	/usr/share/cmake/Modules/GNUInstallDirs.cmake \
-	/usr/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake \
 	/usr/share/cmake/Modules/Internal/CheckCompilerFlag.cmake \
 	/usr/share/cmake/Modules/Internal/CheckFlagCommonConfig.cmake \
 	/usr/share/cmake/Modules/Internal/CheckSourceCompiles.cmake \
-	/usr/share/cmake/Modules/Internal/FeatureTesting.cmake \
 	/usr/share/cmake/Modules/MacroAddFileDependencies.cmake \
-	/usr/share/cmake/Modules/Platform/Linux-Determine-CXX.cmake \
 	/usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake \
 	/usr/share/cmake/Modules/Platform/Linux-GNU.cmake \
 	/usr/share/cmake/Modules/Platform/Linux-Initialize.cmake \

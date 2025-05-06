@@ -571,6 +571,7 @@
   /home/khalil/projects/study/integration/chantier.h \
   /home/khalil/projects/study/integration/clients.h \
   /home/khalil/projects/study/integration/employee.h \
+  /home/khalil/projects/study/integration/fournisseurs.h \
   /home/khalil/projects/study/integration/ressources.h \
   /home/khalil/projects/study/integration/smssender.h \
   /usr/include/GL/gl.h \

@@ -1,12 +1,11 @@
 #include "arduino.h"
 
-Arduino::Arduino()
-{
-    data="";
-    arduino_port_name="";
-    arduino_is_available=false;
-    serial=new QSerialPort;
-}
+Arduino::Arduino(QObject *parent)
+    : QObject(parent),
+    serial(new QSerialPort),
+    arduino_port_name(""),
+    arduino_is_available(false),
+    data(""){}
 
 QString Arduino::getarduino_port_name()
 {
@@ -59,11 +58,27 @@ int Arduino::close_arduino()
 
 QByteArray Arduino::read_from_arduino()
 {
-    if(serial->isReadable()){
-        data=serial->readAll(); //récupérer les données reçues
+    if (serial->isReadable()) {
+        QByteArray newData = serial->readAll();
+        serialBuffer.append(newData);
 
-        return data;
+        if (serialBuffer.contains('\n')) {
+            QString code = QString::fromUtf8(serialBuffer).trimmed();
+
+            serialBuffer.clear();
+
+            if (!code.isEmpty()) {
+                if (checkEmployeeCode(code)) {
+                    emit accessGranted();
+                } else {
+                    emit accessDenied();
+                }
+            }
+
+            return newData;
+        }
     }
+    return QByteArray();
 }
 
 
@@ -91,4 +106,16 @@ bool Arduino::checkID(QString id)
     }
     return false;
 }
+bool Arduino::checkEmployeeCode(const QString &code)
+{
+    QSqlQuery query;
 
+    query.prepare("SELECT * FROM employee WHERE id = :code");
+    query.bindValue(":code", code);
+
+    if (query.exec() && query.next()) {
+        return true;
+    }
+
+    return false;
+}
