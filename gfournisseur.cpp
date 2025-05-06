@@ -1,5 +1,5 @@
-#include "mainwindow.h"
-#include "ui_mainwindow.h"
+#include "gfournisseur.h"
+#include "ui_gfournisseur.h"
 #include <QMessageBox>
 #include <QIntValidator>
 #include <QRegularExpressionValidator>
@@ -13,7 +13,10 @@
 #include <QUrl>
 #include <QPixmap>
 #include <QTextToSpeech>
+#include <QDateTime>
 #include "qrcode.h"
+#include <QSqlQuery>
+#include <QSqlError>
 
 using namespace qrcodegen;
 using namespace std;
@@ -32,6 +35,8 @@ MainWindow::MainWindow(QWidget *parent)
     QRegularExpression rx("[a-zA-Z]+");
     QValidator *validator = new QRegularExpressionValidator(rx, this);
     ui->namef->setValidator(validator);
+    A.connect_arduino();
+
 }
 
 MainWindow::~MainWindow()
@@ -132,19 +137,20 @@ void MainWindow::on_pushButton_c_clicked()
 void MainWindow::on_tabf_activated(const QModelIndex &index)
 {
     QString val = ui->tabf->model()->data(index).toString();
-    QSqlQuery qry;
-    qry.prepare("SELECT * FROM fournisseurs WHERE id =" + val );
+    int idInt = val.toInt();
 
-    if (qry.exec()) {
-        while (qry.next()) {
-            id=(qry.value(0).toInt());
-            ui->namef->setText(qry.value(1).toString());
-            ui->adressef->setText(qry.value(2).toString());
-            ui->mailf->setText(qry.value(3).toString());
-            ui->numerof->setText(qry.value(4).toString());
-        }
+    Fournisseurs f;
+    QVariantMap fournisseur = f.getFournisseurParID(idInt);
+
+    if (!fournisseur.isEmpty()) {
+        id = fournisseur["id"].toInt();
+        ui->namef->setText(fournisseur["nom"].toString());
+        ui->adressef->setText(fournisseur["adresse"].toString());
+        ui->mailf->setText(fournisseur["email"].toString());
+        ui->numerof->setText(fournisseur["tel"].toString());
     }
 }
+
 
 void MainWindow::on_pushButton_16_clicked()
 {
@@ -172,119 +178,82 @@ void MainWindow::on_comboBox_currentIndexChanged(int index)
 // recherche
 void MainWindow::on_lineEdit_8_textChanged(const QString &arg1)
 {
-    QSqlQueryModel *model= new QSqlQueryModel();
-    QSqlQuery   *query= new QSqlQuery();
-    query->prepare("SELECT * FROM FOURNISSEURS WHERE ID  LIKE'"+arg1+"%' or NOM  LIKE'"+arg1+"%' or EMAIL  LIKE'"+arg1+"%' or TEL LIKE'"+arg1+"%'");
-    query->exec();
-    if (query->next()) {
-        model->setQuery(*query);
+    Fournisseurs f;
+    QSqlQueryModel* model = f.rechercherFournisseurs(arg1);
+
+    if (model) {
         ui->tabf->setModel(model);
+    } else {
+        QMessageBox::critical(this, "Recherche", "Aucun résultat trouvé.");
+        ui->lineEdit_8->clear();
     }
-    else {
-        QMessageBox::critical(nullptr, QObject::tr("SEARCH"),
-                              QObject::tr("NO MATCH FOUND !!\n"
-                                          "Click Cancel to exit."), QMessageBox::Cancel);
-        ui->lineEdit_8->clear();}
 }
+
 // ¨PDF
 void MainWindow::on_push_Button_add_2_clicked()
 {
-    QString dir = QFileDialog::getExistingDirectory(this, tr("Open Directory"),
+    QString dir = QFileDialog::getExistingDirectory(this, tr("Choisir un dossier"),
                                                     "/home",
-                                                    QFileDialog::ShowDirsOnly
-                                                        | QFileDialog::DontResolveSymlinks);
-    qDebug()<<dir;
-    QPdfWriter pdf(dir+"/PdfList.pdf");
-    QPainter painter(&pdf);
-    int i = 4000;
+                                                    QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks);
+    if (dir.isEmpty())
+        return;
 
-    painter.drawPixmap(QRect(100,100,2500,2500),QPixmap("C:/maquette.png"));
-    painter.drawText(900,650,"MAQUETTE PLUS");
-    painter.setPen(Qt::red);
-    painter.setFont(QFont("Time New Roman", 25));
-    painter.drawText(3000,1400,"Fournissuer list");
-    painter.setPen(Qt::black);
-    painter.setFont(QFont("Time New Roman", 15));
-    painter.drawRect(100,100,9400,2500); //
-    painter.drawRect(100,3000,9400,500);
-    painter.setFont(QFont("Time New Roman", 9));
-    painter.drawText(300,3300,"ID");
-    painter.drawText(2000,3300,"Nom");
-    painter.drawText(4000,3300,"ADRESSE");
-    painter.drawText(5600,3300,"EMAIL");
-    painter.drawText(7000,3300,"Tel");
-    painter.drawRect(100,3000,9400,10700);
-    QTextDocument previewDoc;
-    QString pdflist = QDate::currentDate().toString("'data_'MM_dd_yyyy'.txt'");
-    QTextCursor cursor(&previewDoc);
-    QSqlQuery query;
-    query.prepare("select * from FOURNISSEURS");
-    query.exec();
-    while (query.next())
-    {
-        painter.drawText(300,i,query.value(0).toString());
-        painter.drawText(2000,i,query.value(1).toString());
-        painter.drawText(4000,i,query.value(2).toString());
-        painter.drawText(5600,i,query.value(3).toString());
-        painter.drawText(7000,i,query.value(4).toString());
-        i = i +500;
-    }
-    int reponse = QMessageBox::question(this, "Générer PDF", "<PDF Enregistré>...Vous Voulez Affichez Le PDF ?",
-                                        QMessageBox::Yes|QMessageBox::No);
-    if (reponse == QMessageBox::Yes)
-    {
-        QDesktopServices::openUrl(QUrl::fromLocalFile(dir+"/PdfList.pdf"));
+    QString filePath = dir + "/PdfList.pdf";
+    Fournisseurs fournisseur;
+    QString errorMsg;
 
-        painter.end();
-    }
-    else
-    {
-        painter.end();
+    if (!fournisseur.exportListeFournisseursPDF(filePath, errorMsg)) {
+        QMessageBox::critical(this, "Erreur PDF", "Échec lors de la génération du PDF :\n" + errorMsg);
+        return;
     }
 
+    int reponse = QMessageBox::question(this, "Générer PDF", "<PDF enregistré>... Voulez-vous l'afficher ?",
+                                        QMessageBox::Yes | QMessageBox::No);
+    if (reponse == QMessageBox::Yes) {
+        QDesktopServices::openUrl(QUrl::fromLocalFile(filePath));
+    }
 }
+
 // qr code
 void MainWindow::on_push_Button_add_3_clicked()
 {
-    int tabeq=ui->tabf->currentIndex().row();
-    QVariant idd=ui->tabf->model()->data(ui->tabf->model()->index(tabeq,0));
-    QString id=idd.toString();
-    // QString code=idd.toSTring();
-    QSqlQuery qry;
-    qry.prepare("select * from FOURNISSEURS where ID=:code");
-    qry.bindValue(":code",id);
-    qry.exec();
-
-    QString nom,adresse,email,tel;//attributs
-
-    while(qry.next()){
-
-        id=qry.value(0).toString();
-        nom=qry.value(1).toString();
-        adresse=qry.value(2).toString();
-        email=qry.value(3).toString();
-        tel=qry.value(4).toString();
+    int tabeq = ui->tabf->currentIndex().row();
+    if (tabeq < 0) {
+        QMessageBox::warning(this, "QR Code", "Veuillez sélectionner un fournisseur dans le tableau.");
+        return;
     }
-    id=QString(id);
-    id="CODE:\t" +id+ "NOM\t:" +nom+ "adresse:\t" +adresse+ "email:\t" +email+ "tel:\t" +tel;
-    QrCode qr = QrCode::encodeText(id.toUtf8().constData(), QrCode::Ecc::HIGH);
 
-    // Read the black & white pixels
-    QImage im(qr.getSize(),qr.getSize(), QImage::Format_RGB888);
+    QVariant idd = ui->tabf->model()->data(ui->tabf->model()->index(tabeq, 0));
+    QString id = idd.toString();
+
+    Fournisseurs fournisseur;
+    QString nom, adresse, email, tel, errorMsg;
+
+    if (!fournisseur.getFournisseurById(id, nom, adresse, email, tel, errorMsg)) {
+        QMessageBox::critical(this, "Erreur", errorMsg);
+        return;
+    }
+
+    QString qrText = "CODE:\t" + id +
+                     "\nNOM:\t" + nom +
+                     "\nadresse:\t" + adresse +
+                     "\nemail:\t" + email +
+                     "\ntel:\t" + tel;
+
+    QrCode qr = QrCode::encodeText(qrText.toUtf8().constData(), QrCode::Ecc::HIGH);
+
+    QImage im(qr.getSize(), qr.getSize(), QImage::Format_RGB888);
     for (int y = 0; y < qr.getSize(); y++) {
         for (int x = 0; x < qr.getSize(); x++) {
-            int color = qr.getModule(x, y);  // 0 for white, 1 for black
-
-            // You need to modify this part
-            if(color==0)
-                im.setPixel(x, y,qRgb(254, 254, 254));
-            else
-                im.setPixel(x, y,qRgb(0, 0, 0));
+            int color = qr.getModule(x, y);
+            im.setPixel(x, y, color == 0 ? qRgb(254, 254, 254) : qRgb(0, 0, 0));
         }
     }
-    im=im.scaled(200,200);
+
+    im = im.scaled(150, 150);
     ui->qr->setPixmap(QPixmap::fromImage(im));
 }
+
 // text to speech
 void MainWindow::on_push_Button_add_4_clicked()
 {
@@ -294,3 +263,30 @@ void MainWindow::on_push_Button_add_4_clicked()
     speech->say("Hello everyone , " + ui->namef->text() + "is required in administration");
 }
 
+
+
+
+// ------------------------------------------------------------- ARDUINO ----------------------------------------------------------------//
+
+
+void MainWindow::on_searchAndDisplayOnLCDButton_clicked()
+{
+    QString idText = ui->lineEdit_search_LCD->text();
+    int id = idText.toInt();
+
+    Fournisseurs fournisseur;
+    QString nom, time, errorMsg;
+
+    if (fournisseur.checkInFournisseur(id, nom, time, errorMsg)) {
+        // Tout s'est bien passé
+        QString fullMessage = nom + " est arrive\n" + time;
+        A.write_to_arduino(fullMessage.toUtf8() + "\n");
+        qDebug() << "Check-in réussi pour" << nom;
+    } else {
+        // Erreur ou fournisseur introuvable
+        QString message = "Erreur : " + errorMsg;
+        A.write_to_arduino(message.toUtf8() + "\n");
+        QMessageBox::warning(this, "Erreur", errorMsg);
+        qDebug() << "Échec du check-in :" << errorMsg;
+    }
+}

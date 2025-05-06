@@ -31,6 +31,12 @@ public:
     QSqlQueryModel *trierParId();
     QSqlQueryModel *trierParNom();
     QSqlQueryModel *trierParPhone();
+    bool checkInFournisseur(int id, QString &nom, QString &time, QString &errorMsg);
+    bool getFournisseurById(const QString &id, QString &nom, QString &adresse, QString &email, QString &tel, QString &errorMsg);
+    bool exportListeFournisseursPDF(const QString &filePath, QString &errorMsg);
+    QSqlQueryModel* rechercherFournisseurs(const QString &critere);
+    QVariantMap getFournisseurParID(int id);
+
 
 private:
     int id;

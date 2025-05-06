@@ -1,8 +1,9 @@
-#ifndef MAINWINDOW_H
-#define MAINWINDOW_H
+#ifndef GFOURNISSEUR_H
+#define GFOURNISSEUR_H
 
 #include <QMainWindow>
 #include "fournisseurs.h"
+#include "arduino.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -39,8 +40,11 @@ private slots:
 
     void on_push_Button_add_4_clicked();
 
+    void on_searchAndDisplayOnLCDButton_clicked();
+
 private:
     Fournisseurs f;
     Ui::MainWindow *ui;
+    Arduino A;
 };
-#endif // MAINWINDOW_H
+#endif // GFOURNISSEUR_H
