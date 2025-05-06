@@ -1,5 +1,43 @@
 /home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/Gemployee_autogen/EWIEGA46WW/moc_gemployee.cpp: /home/khalil/projects/study/integration/gemployee.h \
   /home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/Gemployee_autogen/moc_predefs.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/QEntity \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qattribute.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qboundingvolume.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qbuffer.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qcomponent.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qentity.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qgeometry.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qgeometryview.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qnode.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qnodeid.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qt3dcore-config.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qt3dcore_global.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DCore/qtransform.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/QOrbitCameraController \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/QPhongMaterial \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/Qt3DWindow \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qabstractcameracontroller.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qorbitcameracontroller.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qphongmaterial.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qt3dextras_global.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DExtras/qt3dwindow.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/QCamera \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/QMesh \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/QPointLight \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qabstractlight.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qabstracttexture.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qcamera.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qcameralens.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qeffect.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qgeometryrenderer.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qmaterial.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qmesh.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qpointlight.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qrenderapi.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qt3drender-config.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qt3drender_global.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qtextureimagedata.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/Qt3DRender/qtexturewrapmode.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCharts/QAbstractAxis \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCharts/QAbstractSeries \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCharts/QChart \
@@ -25,9 +63,11 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QDeadlineTimer \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QDebug \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QElapsedTimer \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QEvent \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QFile \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QFlags \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QHash \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QHashFunctions \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QIODevice \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QJsonArray \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QJsonDocument \
@@ -42,7 +82,9 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QPropertyAnimation \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QRect \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QRegularExpression \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QScopedPointer \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QSharedDataPointer \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QSharedPointer \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QSize \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QSizeF \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/QSortFilterProxyModel \
@@ -314,16 +356,22 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/qxptype_traits.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtCore/qyieldcpu.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QBrush \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QColor \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QFont \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QImage \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QMatrix4x4 \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QMovie \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QPainter \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QPdfWriter \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QPen \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QPixmap \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QQuaternion \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QStandardItemModel \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QTextDocument \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QTextTable \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QTransform \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QVector3D \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/QWindow \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qabstracttextdocumentlayout.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qaction.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qbitmap.h \
@@ -336,6 +384,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qfontdatabase.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qfontinfo.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qfontmetrics.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qgenericmatrix.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qglyphrun.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qguiapplication.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qguiapplication_platform.h \
@@ -346,7 +395,10 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qinputdevice.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qinputmethod.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qkeysequence.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qmatrix4x4.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qmovie.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qopengl.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qopenglext.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpagedpaintdevice.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpagelayout.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpageranges.h \
@@ -362,6 +414,7 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpixmap.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpointingdevice.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qpolygon.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qquaternion.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qrawfont.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qregion.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qrgb.h \
@@ -369,6 +422,8 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qscreen.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qscreen_platform.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qstandarditemmodel.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qsurface.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qsurfaceformat.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextcursor.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextdocument.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtextformat.h \
@@ -382,7 +437,10 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qtransform.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qvalidator.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qvector2d.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qvector3d.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qvector4d.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qvectornd.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qwindow.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qwindowdefs.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtNetwork/QNetworkAccessManager \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtNetwork/QNetworkReply \
@@ -404,6 +462,9 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtNetwork/qtnetwork-config.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtNetwork/qtnetworkexports.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtNetwork/qtnetworkglobal.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtOpenGL/qopengltexture.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtOpenGL/qtopenglexports.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtOpenGL/qtopenglglobal.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/QPrinter \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qprinter.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtPrintSupport/qtprintsupport-config.h \
@@ -512,6 +573,7 @@
   /home/khalil/projects/study/integration/employee.h \
   /home/khalil/projects/study/integration/ressources.h \
   /home/khalil/projects/study/integration/smssender.h \
+  /usr/include/GL/gl.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
@@ -779,6 +841,7 @@
   /usr/include/features.h \
   /usr/include/gnu/stubs-64.h \
   /usr/include/gnu/stubs.h \
+  /usr/include/inttypes.h \
   /usr/include/limits.h \
   /usr/include/linux/errno.h \
   /usr/include/linux/limits.h \

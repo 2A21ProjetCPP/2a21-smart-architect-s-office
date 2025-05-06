@@ -43,13 +43,13 @@
 #include <QDate>
 #include <QRegularExpression>
 
-//#include <Qt3DCore/QEntity>
-//#include <Qt3DRender/QCamera>
-//#include <Qt3DRender/QPointLight>
-//#include <Qt3DRender/QMesh>
-//#include <Qt3DExtras/QPhongMaterial>
-//#include <Qt3DExtras/Qt3DWindow>
-//#include<Qt3DExtras/QOrbitCameraController>
+#include <Qt3DCore/QEntity>
+#include <Qt3DRender/QCamera>
+#include <Qt3DRender/QPointLight>
+#include <Qt3DRender/QMesh>
+#include <Qt3DExtras/QPhongMaterial>
+#include <Qt3DExtras/Qt3DWindow>
+#include<Qt3DExtras/QOrbitCameraController>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -120,7 +120,7 @@ private slots:
     void on_addPromptImage_clicked();
     void on_goPage1_clicked();
     void on_goPage2_clicked();
-    //void on_GenerateButton_clicked();
+    void on_GenerateButton_clicked();
     void on_goToEmployee_clicked();
     void on_clientsButton_clicked();
     void on_constructionSiteButton_clicked();
@@ -176,10 +176,10 @@ private:
     bool isTaskUpdateMode;
     int taskUpdateId;
     QString promptImagePath;
-    //Qt3DExtras::Qt3DWindow *view;
+    Qt3DExtras::Qt3DWindow *view;
     QWidget *container;
-    //Qt3DCore::QEntity *rootEntity;
-    //Qt3DRender::QMesh *mesh;
+    Qt3DCore::QEntity *rootEntity;
+    Qt3DRender::QMesh *mesh;
     QPlainTextEdit *chatHistory = nullptr;
     QNetworkAccessManager *networkManager;
     QSqlTableModel *modell;

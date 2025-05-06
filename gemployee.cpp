@@ -106,40 +106,40 @@ Gemployee::Gemployee(QWidget *parent)
         "Quelle est votre chanson préférée ?"
     });
 
-    //view = new Qt3DExtras::Qt3DWindow();
-    //container = QWidget::createWindowContainer(view);
-    //container->show();
+    view = new Qt3DExtras::Qt3DWindow();
+    container = QWidget::createWindowContainer(view);
+    container->show();
 
 
-    // rootEntity = new Qt3DCore::QEntity();
+    rootEntity = new Qt3DCore::QEntity();
 
-    // Qt3DRender::QCamera *camera = view->camera();
-    // camera->lens()->setPerspectiveProjection(45.0f, 16.0f/9.0f, 0.1f, 1000.0f);
-    // camera->setPosition(QVector3D(0, 0, 40.0f));
-    // camera->setViewCenter(QVector3D(0, 0, 0));
+    Qt3DRender::QCamera *camera = view->camera();
+    camera->lens()->setPerspectiveProjection(45.0f, 16.0f/9.0f, 0.1f, 1000.0f);
+    camera->setPosition(QVector3D(0, 0, 40.0f));
+    camera->setViewCenter(QVector3D(0, 0, 0));
 
-    // Qt3DExtras::QOrbitCameraController *camController = new Qt3DExtras::QOrbitCameraController(rootEntity);
-    // camController->setLinearSpeed( 50.0f );
-    // camController->setLookSpeed( 180.0f );
-    // camController->setCamera(camera);
+    Qt3DExtras::QOrbitCameraController *camController = new Qt3DExtras::QOrbitCameraController(rootEntity);
+    camController->setLinearSpeed( 50.0f );
+    camController->setLookSpeed( 180.0f );
+    camController->setCamera(camera);
 
-    // Qt3DCore::QEntity *lightEntity = new Qt3DCore::QEntity(rootEntity);
-    // Qt3DRender::QPointLight *light = new Qt3DRender::QPointLight(lightEntity);
-    // light->setColor(Qt::white);
-    // light->setIntensity(1.0f);
-    // Qt3DCore::QTransform *lightTransform = new Qt3DCore::QTransform(lightEntity);
-    // lightTransform->setTranslation(QVector3D(0, 0, 40.0f));
-    // lightEntity->addComponent(light);
-    // lightEntity->addComponent(lightTransform);
+    Qt3DCore::QEntity *lightEntity = new Qt3DCore::QEntity(rootEntity);
+    Qt3DRender::QPointLight *light = new Qt3DRender::QPointLight(lightEntity);
+    light->setColor(Qt::white);
+    light->setIntensity(1.0f);
+    Qt3DCore::QTransform *lightTransform = new Qt3DCore::QTransform(lightEntity);
+    lightTransform->setTranslation(QVector3D(0, 0, 40.0f));
+    lightEntity->addComponent(light);
+    lightEntity->addComponent(lightTransform);
 
-    // mesh = new Qt3DRender::QMesh();
-    // Qt3DCore::QEntity *meshEntity = new Qt3DCore::QEntity(rootEntity);
-    // meshEntity->addComponent(mesh);
-    // Qt3DExtras::QPhongMaterial *material = new Qt3DExtras::QPhongMaterial(meshEntity);
-    // material->setDiffuse(Qt::white);
-    // meshEntity->addComponent(material);
+    mesh = new Qt3DRender::QMesh();
+    Qt3DCore::QEntity *meshEntity = new Qt3DCore::QEntity(rootEntity);
+    meshEntity->addComponent(mesh);
+    Qt3DExtras::QPhongMaterial *material = new Qt3DExtras::QPhongMaterial(meshEntity);
+    material->setDiffuse(Qt::white);
+    meshEntity->addComponent(material);
 
-    // view->setRootEntity(rootEntity);
+    view->setRootEntity(rootEntity);
     model = new QSqlTableModel(this);
     model->setTable("PROJETARCHI.CHANTIERS");
     model->setEditStrategy(QSqlTableModel::OnManualSubmit);
@@ -628,25 +628,25 @@ void Gemployee::on_addImage_clicked()
 
 void Gemployee::on_confirmButton_5_clicked()
 {
-    // if (ui->leName->text().isEmpty() || ui->leLocation->text().isEmpty() || ui->lePriority->text().isEmpty() || ui->leProjectId->text().isEmpty()) {
-    //     QMessageBox::warning(this, tr("input error"), tr("please fill all required fields"));
-    //     return;
-    // }
+    if (ui->leName->text().isEmpty() || ui->leLocation->text().isEmpty() || ui->lePriority->text().isEmpty() || ui->leProjectId->text().isEmpty()) {
+         QMessageBox::warning(this, tr("input error"), tr("please fill all required fields"));
+        return;
+    }
 
     QString priority = ui->lePriority->text().toLower();
-    // if (priority != "low" && priority != "medium" && priority != "high") {
-    //     QMessageBox::warning(this, tr("input error"), tr("priority must be 'low', 'medium', or 'high'"));
-    //     return;
-    // }
+    if (priority != "low" && priority != "medium" && priority != "high") {
+    QMessageBox::warning(this, tr("input error"), tr("priority must be 'low', 'medium', or 'high'"));
+    return;
+    }
 
-    // /*QByteArray imageData;
-    // if (!blueprintPath.isEmpty() && QFile::exists(blueprintPath)) {
-    //     QFile file(blueprintPath);
-    //     if (file.open(QIODevice::ReadOnly)) {
-    //         imageData = file.readAll();
-    //         file.close();
-    //     }
-    // }*/
+    QByteArray imageData;
+    if (!blueprintPath.isEmpty() && QFile::exists(blueprintPath)) {
+    QFile file(blueprintPath);
+    if (file.open(QIODevice::ReadOnly)) {
+        imageData = file.readAll();
+        file.close();
+        }
+    }
 
     if (isUpdateMode) {
         chantier->update(updateId, ui->leName->text(), ui->leLocation->text(), ui->teDescription->toPlainText(), priority, imageData);
@@ -842,37 +842,23 @@ void Gemployee::on_addPromptImage_clicked()
             QMessageBox::warning(this, tr("error"), tr("invalid image file selected."));
             return;
         }
-
-        const int maxSize = 512;
-        if (image.width() > maxSize || image.height() > maxSize) {
-            image = image.scaled(maxSize, maxSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            QString resizedPath = QCoreApplication::applicationDirPath() + "/resized_prompt.png";
-            if (!image.save(resizedPath, "PNG")) {
-                QMessageBox::warning(this, tr("error"), tr("failed to save resized image."));
-                return;
-            }
-            promptImagePath = resizedPath;
-            QMessageBox::information(this, tr("info"), tr("image resized to %1x%1 to optimize performance.").arg(maxSize));
-        } else {
-            promptImagePath = fileName;
-        }
-
+        promptImagePath = fileName;
         QPixmap pixmap = QPixmap::fromImage(image);
         ui->promptImage->setPixmap(pixmap.scaled(ui->promptImage->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
     }
 }
 
-// void Gemployee::on_GenerateButton_clicked()
-// {
-//     if (promptImagePath.isEmpty()) {
-//         QMessageBox::warning(this, tr("error"), tr("no image selected."));
-//         return;
-//     }
-//     //fix path for multiple displays
-//     QString outputPath = QCoreApplication::applicationDirPath() + "/output.obj";
-//     mesh->setSource(QUrl());
-//     mesh->setSource(QUrl::fromLocalFile(outputPath));
-// }
+void Gemployee::on_GenerateButton_clicked()
+{
+    if (promptImagePath.isEmpty()) {
+    QMessageBox::warning(this, tr("error"), tr("no image selected."));
+    return;
+}
+//fix path for multiple displays
+QString outputPath = QCoreApplication::applicationDirPath() + "/output.obj";
+mesh->setSource(QUrl());
+mesh->setSource(QUrl::fromLocalFile(outputPath));
+}
 
 bool Gemployee::initializeDatabase()
 {
