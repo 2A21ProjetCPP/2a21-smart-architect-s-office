@@ -97,7 +97,7 @@ public slots:
     void search(const QString &text);
     void deleteRow(int id);
     void update(int id, const QString &name, const QString &localisation, const QString &description, const QString &priority, const QByteArray &blueprintData);
-    void sortByPriority(Qt::SortOrder order);
+    void sortByPriority(bool order);
     void generatePdf();
 
     void createTask(int employeeId, int chantierId, const QString &taskName, const QString &status);

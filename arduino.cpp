@@ -16,6 +16,7 @@ QSerialPort *Arduino::getserial()
 {
     return serial;
 }
+
 int Arduino::connect_arduino()
 {   // recherche du port sur lequel la carte arduino identifée par  arduino_uno_vendor_id
     // est connectée
@@ -55,31 +56,37 @@ int Arduino::close_arduino()
 
 }
 
-
+QByteArray Arduino::read_from_arduino1()
+{
+    if(serial->isReadable()) {
+        data = serial->readAll();
+        return data;
+    }
+    return QByteArray();
+}
 QByteArray Arduino::read_from_arduino()
 {
     if (serial->isReadable()) {
         QByteArray newData = serial->readAll();
         serialBuffer.append(newData);
 
+        // Check if we've received a complete message (ending with newline)
         if (serialBuffer.contains('\n')) {
-            QString code = QString::fromUtf8(serialBuffer).trimmed();
+            // Convert the buffer to a QString, trimming the newline
+            QString data = QString::fromUtf8(serialBuffer).trimmed();
 
+            // Clear the buffer for the next read
             serialBuffer.clear();
 
-            if (!code.isEmpty()) {
-                if (checkEmployeeCode(code)) {
-                    emit accessGranted();
-                } else {
-                    emit accessDenied();
-                }
+            // Emit the dataReceived signal to notify the receiver (Gemployee)
+            if (!data.isEmpty()) {
+                emit dataReceived(data);
             }
-
-            return newData;
         }
     }
-    return QByteArray();
+    return QByteArray();  // Return an empty QByteArray (optional, depending on your logic)
 }
+
 
 
 void Arduino::write_to_arduino(QByteArray d)
@@ -90,6 +97,20 @@ void Arduino::write_to_arduino(QByteArray d)
     } else {
         qDebug() << "Couldn't write to serial!";
     }
+}
+
+bool Arduino::write_to_arduino1(QByteArray d)
+{
+    if(serial->isWritable()) {
+        qint64 bytesWritten = serial->write(d);
+        if(bytesWritten == -1) {
+            qDebug() << "Write error:" << serial->errorString();
+            return false;
+        }
+        return serial->waitForBytesWritten(1000);
+    }
+    qDebug() << "Serial port not writable";
+    return false;
 }
 
 

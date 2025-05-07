@@ -3407,8 +3407,8 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
                       <property name="geometry">
                        <rect>
                         <x>0</x>
-                        <y>0</y>
-                        <width>1218</width>
+                        <y>-176</y>
+                        <width>1649</width>
                         <height>1218</height>
                        </rect>
                       </property>

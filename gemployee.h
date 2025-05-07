@@ -146,7 +146,7 @@ private slots:
     void on_goToEmployee_clicked();
     void on_clientsButton_clicked();
     void on_constructionSiteButton_clicked();
-
+    void handleArduinoInput(const QString &input);
     void on_resourcesButton_clicked();
 
     void on_ADDButton_clicked();
@@ -155,7 +155,6 @@ private slots:
     void on_pushButtonSort_clicked();
     void on_pushButtonSearch_clicked();
     void on_sendMessage_clicked();
-    void onReadRFID();
     void onSendDataClicked();
 
     void on_ajouter_clicked();
@@ -283,6 +282,7 @@ public slots:
     void onRowDoubleClicked(const QModelIndex &index);
     void search(const QString &text);
     void showUi(bool show);
+    //void onReadRFID();
 
 };
 #endif // GEMPLOYEE_H

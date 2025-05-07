@@ -93,23 +93,11 @@ void Chantier::search(const QString &text)
     }
 }
 
-void Chantier::sortByPriority(Qt::SortOrder order)
+void Chantier::sortByPriority(bool ascending)
 {
-    QString caseStatement;
-
-    if (order == Qt::AscendingOrder) {
-        caseStatement = "CASE UPPER(PRIORITY) "
-                        "WHEN 'LOW' THEN 1 "
-                        "WHEN 'MEDIUM' THEN 2 "
-                        "WHEN 'HIGH' THEN 3 "
-                        "ELSE 0 END";
-    } else {
-        caseStatement = "CASE UPPER(PRIORITY) "
-                        "WHEN 'LOW' THEN 3 "
-                        "WHEN 'MEDIUM' THEN 2 "
-                        "WHEN 'HIGH' THEN 1 "
-                        "ELSE 0 END";
-    }
+    QString caseStatement = ascending
+                                ? "CASE UPPER(PRIORITY) WHEN 'LOW' THEN 1 WHEN 'MEDIUM' THEN 2 WHEN 'HIGH' THEN 3 ELSE 0 END"
+                                : "CASE UPPER(PRIORITY) WHEN 'LOW' THEN 3 WHEN 'MEDIUM' THEN 2 WHEN 'HIGH' THEN 1 ELSE 0 END";
 
     QString queryString = QString(
                               "SELECT ID, NAME, LOCALISATION, DESCRIPTION, PRIORITY, BLUEPRINT, IDPROJET "
@@ -117,12 +105,12 @@ void Chantier::sortByPriority(Qt::SortOrder order)
 
     displayModel->setQuery(queryString);
 
-    QSqlQuery query(model->database());
-    query.prepare(queryString);
-    if (!query.exec()) {
-        qDebug() << "failed to sort by priority:" << query.lastError().text();
+    if (displayModel->lastError().isValid()) {
+        qDebug() << "Query error:" << displayModel->lastError().text();
     }
 }
+
+
 
 void Chantier::generatePdf(){
     QString filename = QFileDialog::getSaveFileName(nullptr, tr("save pdf"), QDir::homePath(), tr("pdf files (*.pdf)"));

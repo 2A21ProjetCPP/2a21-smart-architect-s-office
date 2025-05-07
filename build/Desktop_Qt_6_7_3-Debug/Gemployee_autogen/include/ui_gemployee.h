@@ -2496,7 +2496,7 @@ public:
         scrollArea->setWidgetResizable(true);
         scrollAreaWidgetContents = new QWidget();
         scrollAreaWidgetContents->setObjectName("scrollAreaWidgetContents");
-        scrollAreaWidgetContents->setGeometry(QRect(0, 0, 1218, 1218));
+        scrollAreaWidgetContents->setGeometry(QRect(0, -176, 1649, 1218));
         verticalLayout_13 = new QVBoxLayout(scrollAreaWidgetContents);
         verticalLayout_13->setObjectName("verticalLayout_13");
         frame_2 = new QFrame(scrollAreaWidgetContents);

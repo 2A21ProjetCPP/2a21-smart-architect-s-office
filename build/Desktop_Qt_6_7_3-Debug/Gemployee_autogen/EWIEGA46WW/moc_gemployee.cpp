@@ -68,6 +68,8 @@ constexpr auto qt_meta_stringdata_CLASSGemployeeENDCLASS = QtMocHelpers::stringD
     "on_goToEmployee_clicked",
     "on_clientsButton_clicked",
     "on_constructionSiteButton_clicked",
+    "handleArduinoInput",
+    "input",
     "on_resourcesButton_clicked",
     "on_ADDButton_clicked",
     "on_RefreshButton_clicked",
@@ -75,7 +77,6 @@ constexpr auto qt_meta_stringdata_CLASSGemployeeENDCLASS = QtMocHelpers::stringD
     "on_pushButtonSort_clicked",
     "on_pushButtonSearch_clicked",
     "on_sendMessage_clicked",
-    "onReadRFID",
     "onSendDataClicked",
     "on_ajouter_clicked",
     "on_pushbutton_update_clicked",
@@ -169,57 +170,57 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSGemployeeENDCLASS[] = {
       28,    0,  507,    2, 0x08,   28 /* Private */,
       29,    0,  508,    2, 0x08,   29 /* Private */,
       30,    0,  509,    2, 0x08,   30 /* Private */,
-      31,    0,  510,    2, 0x08,   31 /* Private */,
-      32,    0,  511,    2, 0x08,   32 /* Private */,
-      33,    0,  512,    2, 0x08,   33 /* Private */,
-      34,    0,  513,    2, 0x08,   34 /* Private */,
-      35,    0,  514,    2, 0x08,   35 /* Private */,
-      36,    0,  515,    2, 0x08,   36 /* Private */,
-      37,    0,  516,    2, 0x08,   37 /* Private */,
-      38,    0,  517,    2, 0x08,   38 /* Private */,
-      39,    0,  518,    2, 0x08,   39 /* Private */,
-      40,    0,  519,    2, 0x08,   40 /* Private */,
-      41,    0,  520,    2, 0x08,   41 /* Private */,
-      42,    0,  521,    2, 0x08,   42 /* Private */,
-      43,    1,  522,    2, 0x08,   43 /* Private */,
-      44,    1,  525,    2, 0x08,   45 /* Private */,
-      46,    0,  528,    2, 0x08,   47 /* Private */,
-      47,    0,  529,    2, 0x08,   48 /* Private */,
-      48,    1,  530,    2, 0x08,   49 /* Private */,
-      49,    0,  533,    2, 0x08,   51 /* Private */,
-      50,    0,  534,    2, 0x08,   52 /* Private */,
-      51,    0,  535,    2, 0x08,   53 /* Private */,
-      52,    0,  536,    2, 0x08,   54 /* Private */,
-      53,    0,  537,    2, 0x08,   55 /* Private */,
-      54,    0,  538,    2, 0x08,   56 /* Private */,
-      55,    0,  539,    2, 0x08,   57 /* Private */,
-      56,    0,  540,    2, 0x08,   58 /* Private */,
-      57,    1,  541,    2, 0x08,   59 /* Private */,
-      58,    1,  544,    2, 0x08,   61 /* Private */,
-      59,    1,  547,    2, 0x08,   63 /* Private */,
-      60,    0,  550,    2, 0x08,   65 /* Private */,
-      61,    0,  551,    2, 0x08,   66 /* Private */,
-      62,    0,  552,    2, 0x08,   67 /* Private */,
-      63,    0,  553,    2, 0x08,   68 /* Private */,
-      64,    0,  554,    2, 0x08,   69 /* Private */,
-      65,    0,  555,    2, 0x08,   70 /* Private */,
-      66,    0,  556,    2, 0x08,   71 /* Private */,
-      67,    0,  557,    2, 0x08,   72 /* Private */,
-      68,    0,  558,    2, 0x08,   73 /* Private */,
-      69,    0,  559,    2, 0x08,   74 /* Private */,
-      70,    0,  560,    2, 0x08,   75 /* Private */,
-      71,    0,  561,    2, 0x08,   76 /* Private */,
-      72,    0,  562,    2, 0x08,   77 /* Private */,
-      73,    0,  563,    2, 0x08,   78 /* Private */,
-      74,    0,  564,    2, 0x08,   79 /* Private */,
-      75,    0,  565,    2, 0x08,   80 /* Private */,
-      76,    0,  566,    2, 0x08,   81 /* Private */,
-      77,    0,  567,    2, 0x08,   82 /* Private */,
-      78,    1,  568,    2, 0x08,   83 /* Private */,
-      79,    2,  571,    2, 0x08,   85 /* Private */,
-      82,    1,  576,    2, 0x0a,   88 /* Public */,
-      83,    1,  579,    2, 0x0a,   90 /* Public */,
-      84,    1,  582,    2, 0x0a,   92 /* Public */,
+      31,    1,  510,    2, 0x08,   31 /* Private */,
+      33,    0,  513,    2, 0x08,   33 /* Private */,
+      34,    0,  514,    2, 0x08,   34 /* Private */,
+      35,    0,  515,    2, 0x08,   35 /* Private */,
+      36,    0,  516,    2, 0x08,   36 /* Private */,
+      37,    0,  517,    2, 0x08,   37 /* Private */,
+      38,    0,  518,    2, 0x08,   38 /* Private */,
+      39,    0,  519,    2, 0x08,   39 /* Private */,
+      40,    0,  520,    2, 0x08,   40 /* Private */,
+      41,    0,  521,    2, 0x08,   41 /* Private */,
+      42,    0,  522,    2, 0x08,   42 /* Private */,
+      43,    0,  523,    2, 0x08,   43 /* Private */,
+      44,    1,  524,    2, 0x08,   44 /* Private */,
+      45,    1,  527,    2, 0x08,   46 /* Private */,
+      47,    0,  530,    2, 0x08,   48 /* Private */,
+      48,    0,  531,    2, 0x08,   49 /* Private */,
+      49,    1,  532,    2, 0x08,   50 /* Private */,
+      50,    0,  535,    2, 0x08,   52 /* Private */,
+      51,    0,  536,    2, 0x08,   53 /* Private */,
+      52,    0,  537,    2, 0x08,   54 /* Private */,
+      53,    0,  538,    2, 0x08,   55 /* Private */,
+      54,    0,  539,    2, 0x08,   56 /* Private */,
+      55,    0,  540,    2, 0x08,   57 /* Private */,
+      56,    0,  541,    2, 0x08,   58 /* Private */,
+      57,    0,  542,    2, 0x08,   59 /* Private */,
+      58,    1,  543,    2, 0x08,   60 /* Private */,
+      59,    1,  546,    2, 0x08,   62 /* Private */,
+      60,    1,  549,    2, 0x08,   64 /* Private */,
+      61,    0,  552,    2, 0x08,   66 /* Private */,
+      62,    0,  553,    2, 0x08,   67 /* Private */,
+      63,    0,  554,    2, 0x08,   68 /* Private */,
+      64,    0,  555,    2, 0x08,   69 /* Private */,
+      65,    0,  556,    2, 0x08,   70 /* Private */,
+      66,    0,  557,    2, 0x08,   71 /* Private */,
+      67,    0,  558,    2, 0x08,   72 /* Private */,
+      68,    0,  559,    2, 0x08,   73 /* Private */,
+      69,    0,  560,    2, 0x08,   74 /* Private */,
+      70,    0,  561,    2, 0x08,   75 /* Private */,
+      71,    0,  562,    2, 0x08,   76 /* Private */,
+      72,    0,  563,    2, 0x08,   77 /* Private */,
+      73,    0,  564,    2, 0x08,   78 /* Private */,
+      74,    0,  565,    2, 0x08,   79 /* Private */,
+      75,    0,  566,    2, 0x08,   80 /* Private */,
+      76,    0,  567,    2, 0x08,   81 /* Private */,
+      77,    0,  568,    2, 0x08,   82 /* Private */,
+      78,    0,  569,    2, 0x08,   83 /* Private */,
+      79,    1,  570,    2, 0x08,   84 /* Private */,
+      80,    2,  573,    2, 0x08,   86 /* Private */,
+      83,    1,  578,    2, 0x0a,   89 /* Public */,
+      84,    1,  581,    2, 0x0a,   91 /* Public */,
+      85,    1,  584,    2, 0x0a,   93 /* Public */,
 
  // slots: parameters
     QMetaType::Void,
@@ -248,7 +249,7 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSGemployeeENDCLASS[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
-    QMetaType::Void,
+    QMetaType::Void, QMetaType::QString,   32,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
@@ -261,7 +262,7 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSGemployeeENDCLASS[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void, 0x80000000 | 15,   16,
-    QMetaType::Void, QMetaType::QString,   45,
+    QMetaType::Void, QMetaType::QString,   46,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void, QMetaType::Int,   16,
@@ -274,7 +275,7 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSGemployeeENDCLASS[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void, 0x80000000 | 15,   16,
-    QMetaType::Void, QMetaType::QString,   45,
+    QMetaType::Void, QMetaType::QString,   46,
     QMetaType::Void, QMetaType::Int,   16,
     QMetaType::Void,
     QMetaType::Void,
@@ -295,10 +296,10 @@ Q_CONSTINIT static const uint qt_meta_data_CLASSGemployeeENDCLASS[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void, 0x80000000 | 15,   16,
-    QMetaType::Void, QMetaType::Int, QMetaType::Int,   80,   81,
+    QMetaType::Void, QMetaType::Int, QMetaType::Int,   81,   82,
     QMetaType::Void, 0x80000000 | 15,   16,
     QMetaType::Void, QMetaType::QString,   13,
-    QMetaType::Void, QMetaType::Bool,   85,
+    QMetaType::Void, QMetaType::Bool,   86,
 
        0        // eod
 };
@@ -368,6 +369,9 @@ Q_CONSTINIT const QMetaObject Gemployee::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'on_constructionSiteButton_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'handleArduinoInput'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
         // method 'on_resourcesButton_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'on_ADDButton_clicked'
@@ -381,8 +385,6 @@ Q_CONSTINIT const QMetaObject Gemployee::staticMetaObject = { {
         // method 'on_pushButtonSearch_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'on_sendMessage_clicked'
-        QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        // method 'onReadRFID'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'onSendDataClicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
@@ -518,14 +520,14 @@ void Gemployee::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, v
         case 23: _t->on_goToEmployee_clicked(); break;
         case 24: _t->on_clientsButton_clicked(); break;
         case 25: _t->on_constructionSiteButton_clicked(); break;
-        case 26: _t->on_resourcesButton_clicked(); break;
-        case 27: _t->on_ADDButton_clicked(); break;
-        case 28: _t->on_RefreshButton_clicked(); break;
-        case 29: _t->on_UPDATEButton_clicked(); break;
-        case 30: _t->on_pushButtonSort_clicked(); break;
-        case 31: _t->on_pushButtonSearch_clicked(); break;
-        case 32: _t->on_sendMessage_clicked(); break;
-        case 33: _t->onReadRFID(); break;
+        case 26: _t->handleArduinoInput((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 27: _t->on_resourcesButton_clicked(); break;
+        case 28: _t->on_ADDButton_clicked(); break;
+        case 29: _t->on_RefreshButton_clicked(); break;
+        case 30: _t->on_UPDATEButton_clicked(); break;
+        case 31: _t->on_pushButtonSort_clicked(); break;
+        case 32: _t->on_pushButtonSearch_clicked(); break;
+        case 33: _t->on_sendMessage_clicked(); break;
         case 34: _t->onSendDataClicked(); break;
         case 35: _t->on_ajouter_clicked(); break;
         case 36: _t->on_pushbutton_update_clicked(); break;

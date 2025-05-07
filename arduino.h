@@ -14,8 +14,10 @@ class Arduino : public QObject  // Inherit from QObject
 public:
     explicit Arduino(QObject *parent = nullptr);  // Correct constructor
     int connect_arduino();                        // Connect to Arduino
-    int close_arduino();                          // Close connection
-    void write_to_arduino(QByteArray);            // Send data to Arduino
+    int close_arduino();
+    QByteArray read_from_arduino1();        // Close connection
+    void write_to_arduino(QByteArray);
+    bool write_to_arduino1(QByteArray d);        // Send data to Arduino
     QByteArray read_from_arduino();               // Read data from Arduino
     QSerialPort* getserial();                     // Accessor for serial
     QString getarduino_port_name();               // Get port name
@@ -24,6 +26,7 @@ public:
 signals:
     void accessGranted();  // Emitted if ID is valid
     void accessDenied();   // Emitted if ID is invalid
+    void dataReceived(const QString &data);
 
 private:
     QSerialPort *serial;                         // Serial port object

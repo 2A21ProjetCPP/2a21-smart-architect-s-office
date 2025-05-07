@@ -91,11 +91,14 @@ Gemployee::Gemployee(QWidget *parent)
 
     ui->setupUi(this);
 
+    ui->stackedWidget->setCurrentIndex(1);
     QSqlTableModel *model = em.afficher();
-    ui->main->setCurrentIndex(1);
+
     ui->employeeList->setModel(model);
     ui->employeeList->hideColumn(model->fieldIndex("mdp"));
     ui->employeeList->hideColumn(model->fieldIndex("image"));
+    ui->employeeList->hideColumn(model->fieldIndex("question"));
+    ui->employeeList->hideColumn(model->fieldIndex("reponse"));
     ui->employeeList->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->employeeList->resizeColumnsToContents();
 
@@ -199,7 +202,7 @@ Gemployee::Gemployee(QWidget *parent)
     ui->chantierTable->setModel(displayModel);
     ui->chantierTable->horizontalHeader()->setStretchLastSection(true);
     ui->chantierTable->verticalHeader()->setVisible(false);
-    ui->chantierTable->setSortingEnabled(true);
+    //ui->chantierTable->setSortingEnabled(true);
     ui->chantierTable->horizontalHeader()->setSectionsClickable(true);
     ui->chantierTable->horizontalHeader()->setSortIndicatorShown(true);
     ui->chantierTable->setItemDelegateForColumn(5, new Chantier::ImageDelegate(ui->chantierTable));
@@ -222,17 +225,10 @@ Gemployee::Gemployee(QWidget *parent)
     chantier->initPieChart(ui->chartContainer_2);
 
     connect(ui->addImage, &QPushButton::clicked, this, &Gemployee::on_addImage_clicked);
-    connect(ui->confirmButton_5, &QPushButton::clicked, this, &Gemployee::on_confirmButton_5_clicked);
     connect(ui->leSearch_2, &QLineEdit::textChanged, this, &Gemployee::on_leSearch_2_textChanged);
     connect(ui->chantierTable, &QTableView::doubleClicked, this, &Gemployee::on_chantierTable_doubleClicked);
     connect(ui->chantierTable, &QTableView::clicked, this, &Gemployee::on_chantierTable_clicked);
-    connect(ui->pdfButton_2, &QPushButton::clicked, this, &Gemployee::on_pdfButton_2_clicked);
-    connect(ui->cancelButton, &QPushButton::clicked, this, &Gemployee::on_cancelButton_clicked);
-    connect(ui->sortButton_2, &QPushButton::clicked, this, &Gemployee::on_sortButton_2_clicked);
-    connect(ui->AddTask, &QPushButton::clicked, this, &Gemployee::on_AddTask_clicked);
-    connect(ui->ConfirmTask, &QPushButton::clicked, this, &Gemployee::on_ConfirmTask_clicked);
     connect(ui->todoTable, &QTableView::doubleClicked, this, &Gemployee::on_todoTable_doubleClicked);
-    connect(ui->GenerateButton, &QPushButton::clicked, this, &Gemployee::on_GenerateButton_clicked);
     connect(ui->tableView, &QTableWidget::itemChanged, this, &Gemployee::onTableDataChanged);
     connect(ui->tableView, &QTableView::doubleClicked, this, &Gemployee::onRowDoubleClicked1);
     connect(ui->tableView, &QTableWidget::cellClicked, this, &Gemployee::onTableRowSelected);
@@ -272,16 +268,29 @@ Gemployee::Gemployee(QWidget *parent)
     switch (ret) {
     case (0):
         qDebug() << "Arduino connected.";
+        ui->statusLabel->setText("Arduino connected");
+        ui->connectionStatus_4->setText("Connected");
         break;
     case (1):
         qDebug() << "Arduino port is available but cannot be opened.";
+        ui->statusLabel->setText("Arduino connection failed");
+        ui->connectionStatus_4->setText("Disconnected");
         break;
     case (-1):
         qDebug() << "Arduino not available.";
     }
-    connect(myArduino.getserial(), &QSerialPort::readyRead, this, &Gemployee::checkArduinoData);
-    connect(&myArduino, &Arduino::accessGranted, this, &Gemployee::showAccessGranted);
-    connect(&myArduino, &Arduino::accessDenied, this, &Gemployee::showAccessDenied);
+    // connect(myArduino.getserial(), &QSerialPort::readyRead, this, &Gemployee::checkArduinoData);
+    // connect(&myArduino, &Arduino::accessGranted, this, &Gemployee::showAccessGranted);
+    // connect(&myArduino, &Arduino::accessDenied, this, &Gemployee::showAccessDenied);
+
+
+    // connect(myArduino.getserial(), &QSerialPort::readyRead, this, &Gemployee::onReadRFID);
+
+    connect(myArduino.getserial(), &QSerialPort::readyRead, this, [this]() {
+        myArduino.read_from_arduino();  // this now emits dataReceived()
+    });
+
+    connect(&myArduino, &Arduino::dataReceived, this, &Gemployee::handleArduinoInput);
 
     connect(ui->tp, &QTableWidget::cellClicked, this, &Gemployee::onTableRowSelected1);
     connect(ui->tp, &QTableWidget::doubleClicked, this, &Gemployee::onRowDoubleClicked2);
@@ -519,6 +528,7 @@ void Gemployee::on_login_clicked()
         QString role = em.role(email);
         if (role == "admin" || role == "hr") {
             ui->stackedWidget->setCurrentIndex(0);
+            ui->main->setCurrentIndex(0);
             showUi(true);
         } else {
             ui->stackedWidget->setCurrentIndex(0);
@@ -839,12 +849,14 @@ void Gemployee::on_leSearch_2_textChanged(const QString &text){
 
 void Gemployee::on_sortButton_2_clicked()
 {
-    static Qt::SortOrder sortOrder = Qt::AscendingOrder;
-    sortOrder = (sortOrder == Qt::AscendingOrder) ? Qt::DescendingOrder : Qt::AscendingOrder;
-    chantier->sortByPriority(sortOrder);
-    ui->chantierTable->horizontalHeader()->setSortIndicator(4, sortOrder);
+    static bool ascending = true;
+    qDebug() << "Sorting order:" << (ascending ? "Ascending" : "Descending");  // debug line
+    chantier->sortByPriority(ascending);
     chantier->updatePieChart();
+    ascending = !ascending;
 }
+
+
 
 void Gemployee::on_pdfButton_2_clicked()
 {
@@ -1461,73 +1473,96 @@ void Gemployee::on_pushButtonSearch_clicked()
         });
     }
 }
-void Gemployee::initializeArduino()
+
+// void Gemployee::onReadRFID()
+// {
+
+//     QByteArray data = myArduino.getserial()->readLine();
+//     QString uid = QString(data).trimmed();
+
+//     // Validate UID format (adjust regex according to your UID format)
+//     QRegularExpression uidRegex("^[0-9A-F]{8}$"); // Example for 8-character hex UIDs
+//     if(!uidRegex.match(uid).hasMatch()) {
+//         qDebug() << "Invalid UID format:" << uid;
+//         return;
+//     }
+
+//     static QString lastUID;
+//     if(uid == lastUID) {
+//         qDebug() << "Duplicate UID ignored:" << uid;
+//         return;
+//     }
+
+//     lastUID = uid;
+//     qDebug() << "Valid UID scanned:" << uid;
+
+//     // Process the UID
+//     ui->rfidUID_4->setText(uid);
+
+//     // NEW: Look up supplier information
+//     QSqlQuery query;
+//     query.prepare("SELECT NOM FROM FOURNISSEUR1 WHERE ID = :uid");
+//     query.bindValue(":uid", uid);
+
+//     QString supplierName = "Nom inconnu"; // Default value
+
+//     if(query.exec() && query.next()) {
+//         supplierName = query.value(0).toString();
+//         qDebug() << "Found supplier:" << supplierName;
+//     } else {
+//         qDebug() << "Supplier not found or error:" << query.lastError().text();
+//     }
+
+//     // Log the RFID event
+//     logRFIDEvent(uid);
+
+//     // Send data to Arduino for LCD display
+//     QString currentDate = QDate::currentDate().toString("yyyy-MM-dd");
+//     myArduino.write_to_arduino1(currentDate.toUtf8() + "\n");
+//     myArduino.write_to_arduino1(supplierName.toUtf8() + "\n");
+
+//     updateLCD("UID: " + uid, "Fournisseur: " + supplierName);
+// }
+
+void Gemployee::handleArduinoInput(const QString &input)
 {
-    int ret = arduino.connect_arduino();
-    if (ret == 0) {
-        ui->statusLabel->setText("Arduino connected");
-        ui->connectionStatus_4->setText("Connected");
-    } else {
-        ui->statusLabel->setText("Arduino connection failed");
-        ui->connectionStatus_4->setText("Disconnected");
+    if (input.toInt() > 0) {
+        QString code = input.left(input.length());
+        if (myArduino.checkID(code)) {
+            showAccessGranted();
+        } else {
+            showAccessDenied();
+            qDebug() << input << "hey"<< code;
+        }
+    }
+    else if (QRegularExpression("^[0-9A-F]{8}$").match(input).hasMatch()) {
+        static QString lastUID;
+        if (input == lastUID) return;
+        lastUID = input;
+
+        ui->rfidUID_4->setText(input);
+        QSqlQuery query;
+        query.prepare("SELECT NOM FROM FOURNISSEUR1 WHERE ID = :uid");
+        query.bindValue(":uid", input);
+
+        QString supplierName = "Nom inconnu";
+        if (query.exec() && query.next()) {
+            supplierName = query.value(0).toString();
+        }
+
+        logRFIDEvent(input);
+            QString currentDate = QDate::currentDate().toString("yyyy-MM-dd");
+            myArduino.write_to_arduino1(currentDate.toUtf8() + "\n");
+            myArduino.write_to_arduino1(supplierName.toUtf8() + "\n");
+
+        updateLCD("UID: " + input, "Fournisseur: " + supplierName);
     }
 }
 
-
-void Gemployee::onReadRFID()
-{
-    if(!arduino.getserial()->canReadLine()) return;
-
-    QByteArray data = arduino.getserial()->readLine();
-    QString uid = QString(data).trimmed();
-
-    // Validate UID format (adjust regex according to your UID format)
-    QRegularExpression uidRegex("^[0-9A-F]{8}$"); // Example for 8-character hex UIDs
-    if(!uidRegex.match(uid).hasMatch()) {
-        qDebug() << "Invalid UID format:" << uid;
-        return;
-    }
-
-    static QString lastUID;
-    if(uid == lastUID) {
-        qDebug() << "Duplicate UID ignored:" << uid;
-        return;
-    }
-
-    lastUID = uid;
-    qDebug() << "Valid UID scanned:" << uid;
-
-    // Process the UID
-    ui->rfidUID_4->setText(uid);
-
-    // NEW: Look up supplier information
-    QSqlQuery query;
-    query.prepare("SELECT NOM FROM FOURNISSEURS1 WHERE ID = :uid");
-    query.bindValue(":uid", uid);
-
-    QString supplierName = "Nom inconnu"; // Default value
-
-    if(query.exec() && query.next()) {
-        supplierName = query.value(0).toString();
-        qDebug() << "Found supplier:" << supplierName;
-    } else {
-        qDebug() << "Supplier not found or error:" << query.lastError().text();
-    }
-
-    // Log the RFID event
-    logRFIDEvent(uid);
-
-    // Send data to Arduino for LCD display
-    QString currentDate = QDate::currentDate().toString("yyyy-MM-dd");
-    arduino.write_to_arduino(currentDate.toUtf8() + "\n");
-    arduino.write_to_arduino(supplierName.toUtf8() + "\n");
-
-    updateLCD("UID: " + uid, "Fournisseur: " + supplierName);
-}
 void Gemployee::logRFIDEvent(const QString &uid)
 {
     QSqlQuery query;
-    query.prepare("INSERT INTO CHANTIER_LIVRAISON (IDCHANTIER, DATE_L) "
+    query.prepare("INSERT INTO FOURNISSEUR_LIVRAISON (IDFOURNISSEUR, DATE_L) "
                   "VALUES (:id, TO_DATE(:date, 'YYYY-MM-DD'))");
     query.bindValue(":id", uid);
     query.bindValue(":date", QDate::currentDate().toString("yyyy-MM-dd"));
@@ -1543,7 +1578,7 @@ void Gemployee::onSendDataClicked()
 {
     QString customMessage = ui->customMessageEdit_4->text();
     if (!customMessage.isEmpty()) {
-        arduino.write_to_arduino(customMessage.toUtf8() + "\n");
+        myArduino.write_to_arduino1(customMessage.toUtf8() + "\n");
         updateLCD("Custom Message:", customMessage);
     }
 }
@@ -2768,7 +2803,4 @@ void Gemployee::on_providersButton_clicked()
     ui->main->setCurrentIndex(6);
     resetNavButtonStyles();
     ui->providersButton->setStyleSheet("background-color: #929292;");
-}
-
-;
-
+};
