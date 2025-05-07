@@ -651,6 +651,13 @@
 		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSpeechdPluginTargets.cmake",
 		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSpeechdPluginTargets-relwithdebinfo.cmake",
 		"/home/khalil/Qt/6.7.3/gcc_64/lib/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSpeechdPluginAdditionalTargetInfo.cmake",
+		"/usr/share/cmake/Modules/FindCURL.cmake",
+		"/usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake/Modules/FindPkgConfig.cmake",
+		"/usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake/Modules/SelectLibraryConfigurations.cmake",
 		"/usr/share/cmake/Modules/GNUInstallDirs.cmake",
 		"/home/khalil/projects/study/integration/icons.qrc",
 		"/home/khalil/projects/study/integration/resources.qrc"
@@ -661,6 +668,120 @@
 	"DEP_FILE_RULE_NAME" : "Gemployee_autogen/timestamp",
 	"HEADERS" : 
 	[
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/emailaddress.h",
+			"MU",
+			"2YRM2A6JKP/moc_emailaddress.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimeattachment.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimeattachment.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimebase64encoder.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimebase64encoder.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimebase64formatter.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimebase64formatter.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimebytearrayattachment.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimebytearrayattachment.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimecontentencoder.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimecontentencoder.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimecontentformatter.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimecontentformatter.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimefile.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimefile.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimehtml.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimehtml.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimeinlinefile.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimeinlinefile.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimemessage.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimemessage.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimemultipart.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimemultipart.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimepart.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimepart.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimeqpencoder.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimeqpencoder.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimeqpformatter.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimeqpformatter.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimetext.h",
+			"MU",
+			"2YRM2A6JKP/moc_mimetext.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/quotedprintable.h",
+			"MU",
+			"2YRM2A6JKP/moc_quotedprintable.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/smtpclient.h",
+			"MU",
+			"2YRM2A6JKP/moc_smtpclient.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/smtpmime_global.h",
+			"MU",
+			"2YRM2A6JKP/moc_smtpmime_global.cpp",
+			null
+		],
 		[
 			"/home/khalil/projects/study/integration/arduino.h",
 			"MU",
@@ -701,6 +822,12 @@
 			"/home/khalil/projects/study/integration/gemployee.h",
 			"MU",
 			"EWIEGA46WW/moc_gemployee.cpp",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/projet.h",
+			"MU",
+			"EWIEGA46WW/moc_projet.cpp",
 			null
 		],
 		[
@@ -815,6 +942,96 @@
 	"SETTINGS_FILE" : "/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug/CMakeFiles/Gemployee_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/emailaddress.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimeattachment.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimebase64encoder.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimebase64formatter.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimebytearrayattachment.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimecontentencoder.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimecontentformatter.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimefile.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimehtml.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimeinlinefile.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimemessage.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimemultipart.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimepart.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimeqpencoder.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimeqpformatter.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/mimetext.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/quotedprintable.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/khalil/projects/study/integration/SmtpClient-for-Qt/src/smtpclient.cpp",
+			"MU",
+			null
+		],
 		[ "/home/khalil/projects/study/integration/arduino.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/chantier.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/clients.cpp", "MU", null ],
@@ -827,6 +1044,7 @@
 		],
 		[ "/home/khalil/projects/study/integration/gemployee.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/main.cpp", "MU", null ],
+		[ "/home/khalil/projects/study/integration/projet.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/qrcode.cpp", "MU", null ],
 		[ "/home/khalil/projects/study/integration/ressources.cpp", "MU", null ]
 	],

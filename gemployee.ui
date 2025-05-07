@@ -3408,7 +3408,7 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
                        <rect>
                         <x>0</x>
                         <y>0</y>
-                        <width>1649</width>
+                        <width>1218</width>
                         <height>1218</height>
                        </rect>
                       </property>
@@ -4443,19 +4443,924 @@ border:1px solid #ffb43e</string>
               </layout>
              </widget>
              <widget class="QWidget" name="projet">
-              <widget class="QLabel" name="label_33">
-               <property name="geometry">
-                <rect>
-                 <x>300</x>
-                 <y>260</y>
-                 <width>66</width>
-                 <height>18</height>
-                </rect>
-               </property>
-               <property name="text">
-                <string>brahim</string>
-               </property>
-              </widget>
+              <layout class="QGridLayout" name="gridLayout_16">
+               <item row="0" column="0">
+                <widget class="QWidget" name="widget_10" native="true">
+                 <property name="maximumSize">
+                  <size>
+                   <width>1500</width>
+                   <height>1500</height>
+                  </size>
+                 </property>
+                 <widget class="QWidget" name="header" native="true">
+                  <property name="geometry">
+                   <rect>
+                    <x>170</x>
+                    <y>10</y>
+                    <width>981</width>
+                    <height>51</height>
+                   </rect>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">/* Base QWidget Style */
+QWidget {
+    background-color: #2C2F33;  /* Dark gray background */
+    color: #FFFFFF;  /* White text for contrast */
+    border: 2px solid #23272A;  /* Darker border */
+    border-radius: 8px;  /* Rounded corners */
+}
+
+/* QWidget with focus */
+QWidget:focus {
+    border: 2px solid #FFB43E;  /* Highlighted border on focus */
+    background-color: #3B3E42;  /* Slightly lighter background */
+}
+
+/* Disabled QWidget */
+QWidget:disabled {
+    background-color: #4F545C;  /* Muted dark gray */
+    color: #B0B3B8;  /* Soft gray text */
+    border: 2px solid #3B3E42;  /* Soft gray border */
+}
+
+/* Hover effect */
+QWidget:hover {
+    background-color: #40444B;  /* Slightly lighter background */
+}
+</string>
+                  </property>
+                  <widget class="QFrame" name="frame_4">
+                   <property name="geometry">
+                    <rect>
+                     <x>140</x>
+                     <y>0</y>
+                     <width>191</width>
+                     <height>41</height>
+                    </rect>
+                   </property>
+                   <property name="frameShape">
+                    <enum>QFrame::Shape::StyledPanel</enum>
+                   </property>
+                   <property name="frameShadow">
+                    <enum>QFrame::Shadow::Raised</enum>
+                   </property>
+                   <widget class="QPushButton" name="voice">
+                    <property name="geometry">
+                     <rect>
+                      <x>20</x>
+                      <y>10</y>
+                      <width>41</width>
+                      <height>29</height>
+                     </rect>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background-color:transparent;
+border:null;
+/* Base QPushButton style */
+QPushButton {
+    background-color: #FFB43E;  /* Warm orange background */
+    color: #FFFFFF;  /* White text */
+    border: 2px solid #D98A23;  /* Slightly darker border */
+    border-radius: 8px;  /* Rounded corners */
+    padding: 8px 16px;  /* Padding for a good button size */
+    font-size: 14px;  /* Font size */
+    font-weight: bold;  /* Bold text */
+    transition: all 0.3s ease-in-out;  /* Smooth transition for hover and click */
+}
+
+/* Hover effect */
+QPushButton:hover {
+    background-color: #FFA726;  /* Lighter orange */
+    border: 2px solid #E07A2C;  /* Slightly darker border */
+    transform: scale(1.05);  /* Slight zoom effect */
+}
+
+/* Pressed effect */
+QPushButton:pressed {
+    background-color: #FF9800;  /* Darker orange */
+    border: 2px solid #C76A1B;  /* Even darker border */
+    transform: scale(0.95);  /* Slight shrink effect */
+}
+
+/* Disabled state */
+QPushButton:disabled {
+    background-color: #D9A76B;  /* Muted orange */
+    color: #B0BEC5;  /* Muted text color */
+    border: 2px solid #B8865B;  /* Softer border */
+    transform: none;  /* No animation when disabled */
+}
+</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="resources.qrc">
+                      <normaloff>:/icons/Assets/micro.png</normaloff>:/icons/Assets/micro.png</iconset>
+                    </property>
+                    <property name="iconSize">
+                     <size>
+                      <width>30</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                   </widget>
+                   <widget class="QPushButton" name="mail">
+                    <property name="geometry">
+                     <rect>
+                      <x>80</x>
+                      <y>10</y>
+                      <width>41</width>
+                      <height>29</height>
+                     </rect>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background-color:transparent;
+border:null;
+/* Base QPushButton style */
+QPushButton {
+    background-color: #FFB43E;  /* Warm orange background */
+    color: #FFFFFF;  /* White text */
+    border: 2px solid #D98A23;  /* Slightly darker border */
+    border-radius: 8px;  /* Rounded corners */
+    padding: 8px 16px;  /* Padding for a good button size */
+    font-size: 14px;  /* Font size */
+    font-weight: bold;  /* Bold text */
+    transition: all 0.3s ease-in-out;  /* Smooth transition for hover and click */
+}
+
+/* Hover effect */
+QPushButton:hover {
+    background-color: #FFA726;  /* Lighter orange */
+    border: 2px solid #E07A2C;  /* Slightly darker border */
+    transform: scale(1.05);  /* Slight zoom effect */
+}
+
+/* Pressed effect */
+QPushButton:pressed {
+    background-color: #FF9800;  /* Darker orange */
+    border: 2px solid #C76A1B;  /* Even darker border */
+    transform: scale(0.95);  /* Slight shrink effect */
+}
+
+/* Disabled state */
+QPushButton:disabled {
+    background-color: #D9A76B;  /* Muted orange */
+    color: #B0BEC5;  /* Muted text color */
+    border: 2px solid #B8865B;  /* Softer border */
+    transform: none;  /* No animation when disabled */
+}
+</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="resources.qrc">
+                      <normaloff>:/icons/Assets/afficher.png</normaloff>:/icons/Assets/afficher.png</iconset>
+                    </property>
+                    <property name="iconSize">
+                     <size>
+                      <width>30</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                   </widget>
+                   <widget class="QPushButton" name="stat">
+                    <property name="geometry">
+                     <rect>
+                      <x>140</x>
+                      <y>10</y>
+                      <width>41</width>
+                      <height>29</height>
+                     </rect>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background-color:transparent;
+border:null;</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="resources.qrc">
+                      <normaloff>:/icons/Assets/stat.png</normaloff>:/icons/Assets/stat.png</iconset>
+                    </property>
+                    <property name="iconSize">
+                     <size>
+                      <width>30</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                   </widget>
+                  </widget>
+                  <widget class="QFrame" name="frame_6">
+                   <property name="geometry">
+                    <rect>
+                     <x>440</x>
+                     <y>10</y>
+                     <width>221</width>
+                     <height>31</height>
+                    </rect>
+                   </property>
+                   <property name="frameShape">
+                    <enum>QFrame::Shape::StyledPanel</enum>
+                   </property>
+                   <property name="frameShadow">
+                    <enum>QFrame::Shadow::Raised</enum>
+                   </property>
+                   <widget class="QPushButton" name="recherches">
+                    <property name="geometry">
+                     <rect>
+                      <x>140</x>
+                      <y>0</y>
+                      <width>91</width>
+                      <height>29</height>
+                     </rect>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background-color:transparent;
+border:null;</string>
+                    </property>
+                    <property name="text">
+                     <string/>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="resources.qrc">
+                      <normaloff>:/icons/Assets/searchressources.png</normaloff>:/icons/Assets/searchressources.png</iconset>
+                    </property>
+                    <property name="iconSize">
+                     <size>
+                      <width>30</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                   </widget>
+                   <widget class="QLineEdit" name="recherche">
+                    <property name="geometry">
+                     <rect>
+                      <x>10</x>
+                      <y>0</y>
+                      <width>113</width>
+                      <height>31</height>
+                     </rect>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">/* Base QLineEdit style */
+QLineEdit {
+    background-color: #E3F2FD;  /* Light blue background */
+    color: #1A237E;  /* Dark blue text for readability */
+    border: 2px solid #1976D2;  /* Primary blue border */
+    border-radius: 6px;  /* Rounded corners */
+    padding: 6px;  /* Inner padding for spacing */
+    font-size: 14px;  /* Font size */
+    selection-background-color: #1565C0;  /* Darker blue when selecting text */
+    selection-color: #FFFFFF;  /* White text when selected */
+}
+
+/* When QLineEdit is focused */
+QLineEdit:focus {
+    border: 2px solid #0D47A1;  /* Darker blue border when focused */
+    background-color: #BBDEFB;  /* Slightly lighter blue background */
+}
+
+/* When QLineEdit is disabled */
+QLineEdit:disabled {
+    background-color: #B0BEC5;  /* Grayish-blue background */
+    color: #546E7A;  /* Muted grayish text */
+    border: 2px solid #90A4AE;  /* Soft gray border */
+}
+
+/* Placeholder text style */
+QLineEdit::placeholder {
+    color: #5C6BC0;  /* Soft purple-blue placeholder */
+    font-style: italic;  /* Italic placeholder for distinction */
+}
+</string>
+                    </property>
+                    <property name="placeholderText">
+                     <string>   search....</string>
+                    </property>
+                   </widget>
+                  </widget>
+                  <widget class="QPushButton" name="tri">
+                   <property name="geometry">
+                    <rect>
+                     <x>790</x>
+                     <y>10</y>
+                     <width>71</width>
+                     <height>31</height>
+                    </rect>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">	background-color: rgb(189, 211, 232);
+    border: 2px solid #0A2472; /* Bordure bleu nuit */
+    border-radius: 5px; /* Coins arrondis */
+    color: rgb(0, 0, 127); /* Texte en blanc */
+    font-size: 14px; /* Taille de police */
+    padding: 5px; /* Espacement interne */
+    font-weight: bold; /* Texte en gras */
+    transition: background-color 0.3s ease; /* Transition douce pour le hover */</string>
+                   </property>
+                   <property name="text">
+                    <string>trier</string>
+                   </property>
+                  </widget>
+                 </widget>
+                 <widget class="QWidget" name="nav" native="true">
+                  <property name="geometry">
+                   <rect>
+                    <x>170</x>
+                    <y>60</y>
+                    <width>921</width>
+                    <height>501</height>
+                   </rect>
+                  </property>
+                  <layout class="QGridLayout" name="gridLayout_13">
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <item row="0" column="0">
+                    <widget class="QWidget" name="leftmenu" native="true">
+                     <property name="maximumSize">
+                      <size>
+                       <width>306</width>
+                       <height>501</height>
+                      </size>
+                     </property>
+                     <layout class="QGridLayout" name="gridLayout_14">
+                      <item row="0" column="0">
+                       <widget class="QWidget" name="widget_20" native="true">
+                        <property name="maximumSize">
+                         <size>
+                          <width>288</width>
+                          <height>16777215</height>
+                         </size>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">/* Base QWidget Style */
+QWidget {
+    background-color: #2C2F33;  /* Dark gray background */
+    color: #FFFFFF;  /* White text for contrast */
+    border: 2px solid #23272A;  /* Darker border */
+    border-radius: 8px;  /* Rounded corners */
+}
+
+/* QWidget with focus */
+QWidget:focus {
+    border: 2px solid #FFB43E;  /* Highlighted border on focus */
+    background-color: #3B3E42;  /* Slightly lighter background */
+}
+
+/* Disabled QWidget */
+QWidget:disabled {
+    background-color: #4F545C;  /* Muted dark gray */
+    color: #B0B3B8;  /* Soft gray text */
+    border: 2px solid #3B3E42;  /* Soft gray border */
+}
+
+/* Hover effect */
+QWidget:hover {
+    background-color: #40444B;  /* Slightly lighter background */
+}
+</string>
+                        </property>
+                        <layout class="QGridLayout" name="gridLayout_15">
+                         <item row="0" column="1" colspan="2">
+                          <widget class="QLabel" name="label_33">
+                           <property name="maximumSize">
+                            <size>
+                             <width>125</width>
+                             <height>41</height>
+                            </size>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">font: 9pt &quot;Rockwell&quot;;
+color:rgb(255, 170, 0);</string>
+                           </property>
+                           <property name="text">
+                            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;ADD Projet&lt;/span&gt;&lt;/p&gt;&lt;p align=&quot;center&quot;&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="1" column="0">
+                          <widget class="QLabel" name="label_34">
+                           <property name="text">
+                            <string>Nom</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="1" column="2">
+                          <widget class="QLineEdit" name="nom">
+                           <property name="styleSheet">
+                            <string notr="true">/* Base QLineEdit style */
+QLineEdit {
+    background-color: #E3F2FD;  /* Light blue background */
+    color: #1A237E;  /* Dark blue text for readability */
+    border: 2px solid #1976D2;  /* Primary blue border */
+    border-radius: 6px;  /* Rounded corners */
+    padding: 6px;  /* Inner padding for spacing */
+    font-size: 14px;  /* Font size */
+    selection-background-color: #1565C0;  /* Darker blue when selecting text */
+    selection-color: #FFFFFF;  /* White text when selected */
+}
+
+/* When QLineEdit is focused */
+QLineEdit:focus {
+    border: 2px solid #0D47A1;  /* Darker blue border when focused */
+    background-color: #BBDEFB;  /* Slightly lighter blue background */
+}
+
+/* When QLineEdit is disabled */
+QLineEdit:disabled {
+    background-color: #B0BEC5;  /* Grayish-blue background */
+    color: #546E7A;  /* Muted grayish text */
+    border: 2px solid #90A4AE;  /* Soft gray border */
+}
+
+/* Placeholder text style */
+QLineEdit::placeholder {
+    color: #5C6BC0;  /* Soft purple-blue placeholder */
+    font-style: italic;  /* Italic placeholder for distinction */
+}
+</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="2" column="0" colspan="2">
+                          <widget class="QLabel" name="label_35">
+                           <property name="text">
+                            <string>Budjet</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="2" column="2">
+                          <widget class="QLineEdit" name="budget">
+                           <property name="styleSheet">
+                            <string notr="true">/* Base QLineEdit style */
+QLineEdit {
+    background-color: #E3F2FD;  /* Light blue background */
+    color: #1A237E;  /* Dark blue text for readability */
+    border: 2px solid #1976D2;  /* Primary blue border */
+    border-radius: 6px;  /* Rounded corners */
+    padding: 6px;  /* Inner padding for spacing */
+    font-size: 14px;  /* Font size */
+    selection-background-color: #1565C0;  /* Darker blue when selecting text */
+    selection-color: #FFFFFF;  /* White text when selected */
+}
+
+/* When QLineEdit is focused */
+QLineEdit:focus {
+    border: 2px solid #0D47A1;  /* Darker blue border when focused */
+    background-color: #BBDEFB;  /* Slightly lighter blue background */
+}
+
+/* When QLineEdit is disabled */
+QLineEdit:disabled {
+    background-color: #B0BEC5;  /* Grayish-blue background */
+    color: #546E7A;  /* Muted grayish text */
+    border: 2px solid #90A4AE;  /* Soft gray border */
+}
+
+/* Placeholder text style */
+QLineEdit::placeholder {
+    color: #5C6BC0;  /* Soft purple-blue placeholder */
+    font-style: italic;  /* Italic placeholder for distinction */
+}
+</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="3" column="0" colspan="2">
+                          <widget class="QLabel" name="label_36">
+                           <property name="text">
+                            <string>statue</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="3" column="2">
+                          <widget class="QLineEdit" name="statue">
+                           <property name="styleSheet">
+                            <string notr="true">/* Base QLineEdit style */
+QLineEdit {
+    background-color: #E3F2FD;  /* Light blue background */
+    color: #1A237E;  /* Dark blue text for readability */
+    border: 2px solid #1976D2;  /* Primary blue border */
+    border-radius: 6px;  /* Rounded corners */
+    padding: 6px;  /* Inner padding for spacing */
+    font-size: 14px;  /* Font size */
+    selection-background-color: #1565C0;  /* Darker blue when selecting text */
+    selection-color: #FFFFFF;  /* White text when selected */
+}
+
+/* When QLineEdit is focused */
+QLineEdit:focus {
+    border: 2px solid #0D47A1;  /* Darker blue border when focused */
+    background-color: #BBDEFB;  /* Slightly lighter blue background */
+}
+
+/* When QLineEdit is disabled */
+QLineEdit:disabled {
+    background-color: #B0BEC5;  /* Grayish-blue background */
+    color: #546E7A;  /* Muted grayish text */
+    border: 2px solid #90A4AE;  /* Soft gray border */
+}
+
+/* Placeholder text style */
+QLineEdit::placeholder {
+    color: #5C6BC0;  /* Soft purple-blue placeholder */
+    font-style: italic;  /* Italic placeholder for distinction */
+}
+</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="4" column="0" colspan="2">
+                          <widget class="QLabel" name="label_37">
+                           <property name="text">
+                            <string>date_deb</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="4" column="2">
+                          <widget class="QDateEdit" name="date_deb">
+                           <property name="displayFormat">
+                            <string>MM/dd/yyyy</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="5" column="0" colspan="2">
+                          <widget class="QLabel" name="label_38">
+                           <property name="text">
+                            <string>date_fin</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="5" column="2">
+                          <widget class="QDateEdit" name="date_fin">
+                           <property name="displayFormat">
+                            <string>MM/dd/yyyy</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="6" column="0" colspan="2">
+                          <widget class="QPushButton" name="add">
+                           <property name="maximumSize">
+                            <size>
+                             <width>141</width>
+                             <height>16777215</height>
+                            </size>
+                           </property>
+                           <property name="cursor">
+                            <cursorShape>PointingHandCursor</cursorShape>
+                           </property>
+                           <property name="whatsThis">
+                            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">/* Base QPushButton style */
+QPushButton {
+    background-color: #FFB43E;  /* Warm orange background */
+    color: #FFFFFF;  /* White text */
+    border: 2px solid #D98A23;  /* Slightly darker border */
+    border-radius: 8px;  /* Rounded corners */
+    padding: 8px 16px;  /* Padding for a good button size */
+    font-size: 14px;  /* Font size */
+    font-weight: bold;  /* Bold text */
+}
+
+/* Hover effect */
+QPushButton:hover {
+    background-color: #FFA726;  /* Lighter orange */
+    border: 2px solid #E07A2C;  /* Slightly darker border */
+}
+
+/* Pressed effect */
+QPushButton:pressed {
+    background-color: #FF9800;  /* Darker orange */
+    border: 2px solid #C76A1B;  /* Even darker border */
+}
+
+/* Disabled state */
+QPushButton:disabled {
+    background-color: #D9A76B;  /* Muted orange */
+    color: #B0BEC5;  /* Muted text color */
+    border: 2px solid #B8865B;  /* Softer border */
+}
+</string>
+                           </property>
+                           <property name="text">
+                            <string>ADD</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="6" column="2">
+                          <widget class="QPushButton" name="up">
+                           <property name="maximumSize">
+                            <size>
+                             <width>141</width>
+                             <height>16777215</height>
+                            </size>
+                           </property>
+                           <property name="cursor">
+                            <cursorShape>PointingHandCursor</cursorShape>
+                           </property>
+                           <property name="whatsThis">
+                            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">/* Base QPushButton style */
+QPushButton {
+    background-color: #FFB43E;  /* Warm orange background */
+    color: #FFFFFF;  /* White text */
+    border: 2px solid #D98A23;  /* Slightly darker border */
+    border-radius: 8px;  /* Rounded corners */
+    padding: 8px 16px;  /* Padding for a good button size */
+    font-size: 14px;  /* Font size */
+    font-weight: bold;  /* Bold text */
+}
+
+/* Hover effect */
+QPushButton:hover {
+    background-color: #FFA726;  /* Lighter orange */
+    border: 2px solid #E07A2C;  /* Slightly darker border */
+}
+
+/* Pressed effect */
+QPushButton:pressed {
+    background-color: #FF9800;  /* Darker orange */
+    border: 2px solid #C76A1B;  /* Even darker border */
+}
+
+/* Disabled state */
+QPushButton:disabled {
+    background-color: #D9A76B;  /* Muted orange */
+    color: #B0BEC5;  /* Muted text color */
+    border: 2px solid #B8865B;  /* Softer border */
+}
+</string>
+                           </property>
+                           <property name="text">
+                            <string>up</string>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
+                       </widget>
+                      </item>
+                     </layout>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <widget class="QWidget" name="affichage" native="true">
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                     <layout class="QVBoxLayout" name="verticalLayout_15">
+                      <item>
+                       <widget class="QWidget" name="widget_21" native="true">
+                        <layout class="QHBoxLayout" name="horizontalLayout_14">
+                         <item>
+                          <widget class="QPushButton" name="pdf">
+                           <property name="maximumSize">
+                            <size>
+                             <width>141</width>
+                             <height>16777215</height>
+                            </size>
+                           </property>
+                           <property name="cursor">
+                            <cursorShape>PointingHandCursor</cursorShape>
+                           </property>
+                           <property name="whatsThis">
+                            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">background-color:transparent;
+border:null;</string>
+                           </property>
+                           <property name="text">
+                            <string/>
+                           </property>
+                           <property name="icon">
+                            <iconset resource="resources.qrc">
+                             <normaloff>:/icons/Assets/pdf (2).png</normaloff>:/icons/Assets/pdf (2).png</iconset>
+                           </property>
+                           <property name="iconSize">
+                            <size>
+                             <width>36</width>
+                             <height>36</height>
+                            </size>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QPushButton" name="ref">
+                           <property name="maximumSize">
+                            <size>
+                             <width>141</width>
+                             <height>16777215</height>
+                            </size>
+                           </property>
+                           <property name="cursor">
+                            <cursorShape>PointingHandCursor</cursorShape>
+                           </property>
+                           <property name="whatsThis">
+                            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ADD&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                           </property>
+                           <property name="styleSheet">
+                            <string notr="true">/* Base QPushButton style */
+QPushButton {
+    background-color: #FFB43E;  /* Warm orange background */
+    color: #FFFFFF;  /* White text */
+    border: 2px solid #D98A23;  /* Slightly darker border */
+    border-radius: 8px;  /* Rounded corners */
+    padding: 8px 16px;  /* Padding for a good button size */
+    font-size: 14px;  /* Font size */
+    font-weight: bold;  /* Bold text */
+}
+
+/* Hover effect */
+QPushButton:hover {
+    background-color: #FFA726;  /* Lighter orange */
+    border: 2px solid #E07A2C;  /* Slightly darker border */
+}
+
+/* Pressed effect */
+QPushButton:pressed {
+    background-color: #FF9800;  /* Darker orange */
+    border: 2px solid #C76A1B;  /* Even darker border */
+}
+
+/* Disabled state */
+QPushButton:disabled {
+    background-color: #D9A76B;  /* Muted orange */
+    color: #B0BEC5;  /* Muted text color */
+    border: 2px solid #B8865B;  /* Softer border */
+}
+</string>
+                           </property>
+                           <property name="text">
+                            <string>afficher</string>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QTableWidget" name="tp">
+                        <property name="minimumSize">
+                         <size>
+                          <width>597</width>
+                          <height>326</height>
+                         </size>
+                        </property>
+                        <property name="styleSheet">
+                         <string notr="true">QTableWidget {
+    background-color: #f1f1f1;
+    alternate-background-color: #f1f1f1;
+    gridline-color: #d0d0d0;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    selection-background-color: #0078d7; /* Bleu Windows-like */
+    selection-color: white;
+}
+
+QHeaderView::section {
+    background-color: #3B3E42;
+    color: white;
+    padding: 4px;
+    border: 1px solid #005a9e;
+    font-weight: bold;
+    text-align: left;
+}
+
+QTableWidget::item {
+    padding: 4px;
+    border: 0px;
+}
+
+QTableWidget::item:selected {
+    background-color: #3B3E42;
+    color: white;
+}
+
+QTableCornerButton::section {
+    background-color: #3B3E42;
+    border: 1px solid #005a9e;
+}
+
+QScrollBar:vertical {
+    border: 1px solid #d0d0d0;
+    background: #3B3E42;
+    width: 12px;
+    margin: 0px 0px 0px 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #0078d7;
+    min-height: 20px;
+    border-radius: 4px;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    background: none;
+}
+
+QScrollBar:horizontal {
+    border: 1px solid #d0d0d0;
+    background: #f1f1f1;
+    height: 12px;
+    margin: 0px 0px 0px 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #0078d7;
+    min-width: 20px;
+    border-radius: 4px;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    background: none;
+}
+</string>
+                        </property>
+                        <column>
+                         <property name="text">
+                          <string>id</string>
+                         </property>
+                        </column>
+                        <column>
+                         <property name="text">
+                          <string>nom</string>
+                         </property>
+                        </column>
+                        <column>
+                         <property name="text">
+                          <string>budget</string>
+                         </property>
+                        </column>
+                        <column>
+                         <property name="text">
+                          <string>satue</string>
+                         </property>
+                        </column>
+                        <column>
+                         <property name="text">
+                          <string>date_deb</string>
+                         </property>
+                        </column>
+                        <column>
+                         <property name="text">
+                          <string>date_fin</string>
+                         </property>
+                        </column>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="labelTemperature">
+                        <property name="text">
+                         <string>Température: </string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="labelHumidity">
+                        <property name="text">
+                         <string>Humidité: </string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="labelStatus">
+                        <property name="text">
+                         <string>Status: </string>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </widget>
+               </item>
+              </layout>
              </widget>
              <widget class="QWidget" name="provider">
               <layout class="QGridLayout" name="gridLayout_12">

@@ -442,6 +442,18 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qvectornd.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qwindow.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtGui/qwindowdefs.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/QAudioDevice \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/QAudioSource \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/QMediaDevices \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qaudio.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qaudiodevice.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qaudioformat.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qaudiosource.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qmediadevices.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qtaudio.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qtmultimedia-config.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qtmultimediaexports.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtMultimedia/qtmultimediaglobal.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtNetwork/QNetworkAccessManager \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtNetwork/QNetworkReply \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtNetwork/QNetworkRequest \
@@ -502,6 +514,10 @@
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlexports.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlglobal.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtSql/qtsqlversion.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtTextToSpeech/QTextToSpeech \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtTextToSpeech/qtexttospeech.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtTextToSpeech/qtexttospeech_global.h \
+  /home/khalil/Qt/6.7.3/gcc_64/include/QtTextToSpeech/qvoice.h \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QCompleter \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QFileDialog \
   /home/khalil/Qt/6.7.3/gcc_64/include/QtWidgets/QGraphicsLayout \
@@ -572,13 +588,23 @@
   /home/khalil/projects/study/integration/clients.h \
   /home/khalil/projects/study/integration/employee.h \
   /home/khalil/projects/study/integration/fournisseurs.h \
+  /home/khalil/projects/study/integration/projet.h \
   /home/khalil/projects/study/integration/ressources.h \
   /home/khalil/projects/study/integration/smssender.h \
   /usr/include/GL/gl.h \
   /usr/include/alloca.h \
+  /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
+  /usr/include/asm-generic/posix_types.h \
+  /usr/include/asm-generic/socket.h \
+  /usr/include/asm-generic/sockios.h \
+  /usr/include/asm/bitsperlong.h \
   /usr/include/asm/errno.h \
+  /usr/include/asm/posix_types.h \
+  /usr/include/asm/posix_types_64.h \
+  /usr/include/asm/socket.h \
+  /usr/include/asm/sockios.h \
   /usr/include/assert.h \
   /usr/include/bits/atomic_wide_counter.h \
   /usr/include/bits/byteswap.h \
@@ -600,6 +626,9 @@
   /usr/include/bits/sched.h \
   /usr/include/bits/select.h \
   /usr/include/bits/setjmp.h \
+  /usr/include/bits/sockaddr.h \
+  /usr/include/bits/socket.h \
+  /usr/include/bits/socket_type.h \
   /usr/include/bits/stdint-intn.h \
   /usr/include/bits/stdint-least.h \
   /usr/include/bits/stdint-uintn.h \
@@ -629,7 +658,9 @@
   /usr/include/bits/types/sigset_t.h \
   /usr/include/bits/types/struct_FILE.h \
   /usr/include/bits/types/struct___jmp_buf_tag.h \
+  /usr/include/bits/types/struct_iovec.h \
   /usr/include/bits/types/struct_itimerspec.h \
+  /usr/include/bits/types/struct_osockaddr.h \
   /usr/include/bits/types/struct_sched_param.h \
   /usr/include/bits/types/struct_timespec.h \
   /usr/include/bits/types/struct_timeval.h \
@@ -836,6 +867,16 @@
   /usr/include/c++/14/x86_64-redhat-linux/bits/opt_random.h \
   /usr/include/c++/14/x86_64-redhat-linux/bits/os_defines.h \
   /usr/include/ctype.h \
+  /usr/include/curl/curl.h \
+  /usr/include/curl/curlver.h \
+  /usr/include/curl/easy.h \
+  /usr/include/curl/header.h \
+  /usr/include/curl/mprintf.h \
+  /usr/include/curl/multi.h \
+  /usr/include/curl/options.h \
+  /usr/include/curl/system.h \
+  /usr/include/curl/urlapi.h \
+  /usr/include/curl/websockets.h \
   /usr/include/endian.h \
   /usr/include/errno.h \
   /usr/include/features-time64.h \
@@ -846,6 +887,8 @@
   /usr/include/limits.h \
   /usr/include/linux/errno.h \
   /usr/include/linux/limits.h \
+  /usr/include/linux/posix_types.h \
+  /usr/include/linux/stddef.h \
   /usr/include/locale.h \
   /usr/include/pthread.h \
   /usr/include/sched.h \
@@ -857,6 +900,8 @@
   /usr/include/strings.h \
   /usr/include/sys/cdefs.h \
   /usr/include/sys/select.h \
+  /usr/include/sys/socket.h \
+  /usr/include/sys/time.h \
   /usr/include/sys/types.h \
   /usr/include/time.h \
   /usr/include/wchar.h \

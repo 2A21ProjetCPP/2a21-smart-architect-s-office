@@ -95,15 +95,25 @@ void Chantier::search(const QString &text)
 
 void Chantier::sortByPriority(Qt::SortOrder order)
 {
-    QString sortDirection = (order == Qt::AscendingOrder) ? "ASC" : "DESC";
-    QString orderCondition = QString(
-                                 "ORDER BY CASE UPPER(PRIORITY) "
-                                 "WHEN 'LOW' THEN 1 "
-                                 "WHEN 'MEDIUM' THEN 2 "
-                                 "WHEN 'HIGH' THEN 3 "
-                                 "ELSE 0 END %1").arg(sortDirection);
+    QString caseStatement;
 
-    QString queryString = "SELECT ID, NAME, LOCALISATION, DESCRIPTION, PRIORITY, BLUEPRINT, IDPROJET FROM PROJETARCHI.CHANTIERS " + orderCondition;
+    if (order == Qt::AscendingOrder) {
+        caseStatement = "CASE UPPER(PRIORITY) "
+                        "WHEN 'LOW' THEN 1 "
+                        "WHEN 'MEDIUM' THEN 2 "
+                        "WHEN 'HIGH' THEN 3 "
+                        "ELSE 0 END";
+    } else {
+        caseStatement = "CASE UPPER(PRIORITY) "
+                        "WHEN 'LOW' THEN 3 "
+                        "WHEN 'MEDIUM' THEN 2 "
+                        "WHEN 'HIGH' THEN 1 "
+                        "ELSE 0 END";
+    }
+
+    QString queryString = QString(
+                              "SELECT ID, NAME, LOCALISATION, DESCRIPTION, PRIORITY, BLUEPRINT, IDPROJET "
+                              "FROM PROJETARCHI.CHANTIERS ORDER BY %1").arg(caseStatement);
 
     displayModel->setQuery(queryString);
 

@@ -26,5 +26,10 @@
         <file>Assets/cin.png</file>
         <file>Assets/tel.png</file>
         <file>Assets/faceId.png</file>
+        <file>Assets/afficher.png</file>
+        <file>Assets/micro.png</file>
+        <file>Assets/pdf (2).png</file>
+        <file>Assets/searchressources.png</file>
+        <file>Assets/stat.png</file>
     </qresource>
 </RCC>

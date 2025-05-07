@@ -276,6 +276,18 @@ CUPS_INCLUDE_DIR:PATH=/usr/include
 //Path to a library.
 CUPS_LIBRARIES:FILEPATH=/usr/lib64/libcups.so
 
+//The directory containing a CMake configuration file for CURL.
+CURL_DIR:PATH=CURL_DIR-NOTFOUND
+
+//Path to a file.
+CURL_INCLUDE_DIR:PATH=/usr/include
+
+//Path to a library.
+CURL_LIBRARY_DEBUG:FILEPATH=CURL_LIBRARY_DEBUG-NOTFOUND
+
+//Path to a library.
+CURL_LIBRARY_RELEASE:FILEPATH=/usr/lib64/libcurl.so
+
 //Value Computed by CMake
 Gemployee_BINARY_DIR:STATIC=/home/khalil/projects/study/integration/build/Desktop_Qt_6_7_3-Debug
 
@@ -438,6 +450,9 @@ XKB_INCLUDE_DIR:PATH=/usr/include
 
 //Path to a library.
 XKB_LIBRARY:FILEPATH=/usr/lib64/libxkbcommon.so
+
+//Path to a library.
+pkgcfg_lib_PC_CURL_curl:FILEPATH=/usr/lib64/libcurl.so
 
 //Path to a library.
 pkgcfg_lib_PKG_XKB_xkbcommon:FILEPATH=/usr/lib64/libxkbcommon.so
@@ -610,6 +625,16 @@ CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 CUPS_INCLUDE_DIR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CUPS_LIBRARIES
 CUPS_LIBRARIES-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CURL_DIR
+CURL_DIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CURL_INCLUDE_DIR
+CURL_INCLUDE_DIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CURL_LIBRARY_DEBUG
+CURL_LIBRARY_DEBUG-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CURL_LIBRARY_RELEASE
+CURL_LIBRARY_RELEASE-ADVANCED:INTERNAL=1
+//Details about finding CURL
+FIND_PACKAGE_MESSAGE_DETAILS_CURL:INTERNAL=[/usr/lib64/libcurl.so][/usr/include][c ][v8.9.1()]
 //Details about finding Cups
 FIND_PACKAGE_MESSAGE_DETAILS_Cups:INTERNAL=[/usr/lib64/libcups.so][/usr/include][v2.4.11()]
 //Details about finding OpenGL
@@ -652,6 +677,41 @@ OPENGL_glx_LIBRARY-ADVANCED:INTERNAL=1
 OPENGL_opengl_LIBRARY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: OPENGL_xmesa_INCLUDE_DIR
 OPENGL_xmesa_INCLUDE_DIR-ADVANCED:INTERNAL=1
+PC_CURL_CFLAGS:INTERNAL=-I/usr/include;-DWITH_GZFILEOP
+PC_CURL_CFLAGS_I:INTERNAL=
+PC_CURL_CFLAGS_OTHER:INTERNAL=-DWITH_GZFILEOP
+PC_CURL_FOUND:INTERNAL=1
+PC_CURL_INCLUDEDIR:INTERNAL=/usr/include
+PC_CURL_INCLUDE_DIRS:INTERNAL=/usr/include
+PC_CURL_LDFLAGS:INTERNAL=-L/usr/lib64;-lcurl
+PC_CURL_LDFLAGS_OTHER:INTERNAL=
+PC_CURL_LIBDIR:INTERNAL=/usr/lib64
+PC_CURL_LIBRARIES:INTERNAL=curl
+PC_CURL_LIBRARY_DIRS:INTERNAL=/usr/lib64
+PC_CURL_LIBS:INTERNAL=
+PC_CURL_LIBS_L:INTERNAL=
+PC_CURL_LIBS_OTHER:INTERNAL=
+PC_CURL_LIBS_PATHS:INTERNAL=
+PC_CURL_MODULE_NAME:INTERNAL=libcurl
+PC_CURL_PREFIX:INTERNAL=/usr
+PC_CURL_STATIC_CFLAGS:INTERNAL=-I/usr/include;-DWITH_GZFILEOP
+PC_CURL_STATIC_CFLAGS_I:INTERNAL=
+PC_CURL_STATIC_CFLAGS_OTHER:INTERNAL=-DWITH_GZFILEOP
+PC_CURL_STATIC_INCLUDE_DIRS:INTERNAL=/usr/include
+PC_CURL_STATIC_LDFLAGS:INTERNAL=-L/usr/lib64;-lcurl;-lssh;-lssl;-lcrypto;-lgssapi_krb5;-lldap;-llber;-lbrotlidec;-lidn2;-L/usr/lib64;-lunistring;-lz;-lbrotlidec;-lbrotlicommon;-lssl;-lcrypto;-lz;-ldl;-pthread;-lpsl;-lssh;-lnghttp2
+PC_CURL_STATIC_LDFLAGS_OTHER:INTERNAL=-pthread
+PC_CURL_STATIC_LIBDIR:INTERNAL=
+PC_CURL_STATIC_LIBRARIES:INTERNAL=curl;ssh;ssl;crypto;gssapi_krb5;ldap;lber;brotlidec;idn2;unistring;z;brotlidec;brotlicommon;ssl;crypto;z;dl;psl;ssh;nghttp2
+PC_CURL_STATIC_LIBRARY_DIRS:INTERNAL=/usr/lib64;/usr/lib64
+PC_CURL_STATIC_LIBS:INTERNAL=
+PC_CURL_STATIC_LIBS_L:INTERNAL=
+PC_CURL_STATIC_LIBS_OTHER:INTERNAL=
+PC_CURL_STATIC_LIBS_PATHS:INTERNAL=
+PC_CURL_VERSION:INTERNAL=8.9.1
+PC_CURL_libcurl_INCLUDEDIR:INTERNAL=
+PC_CURL_libcurl_LIBDIR:INTERNAL=
+PC_CURL_libcurl_PREFIX:INTERNAL=
+PC_CURL_libcurl_VERSION:INTERNAL=
 //ADVANCED property for variable: PKG_CONFIG_ARGN
 PKG_CONFIG_ARGN-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: PKG_CONFIG_EXECUTABLE
@@ -1601,9 +1661,13 @@ Vulkan_LIBRARY-ADVANCED:INTERNAL=1
 _CMAKE_LINKER_PUSHPOP_STATE_SUPPORTED:INTERNAL=TRUE
 //CMAKE_INSTALL_PREFIX during last run
 _GNUInstallDirs_LAST_CMAKE_INSTALL_PREFIX:INTERNAL=/usr/local
+__pkg_config_arguments_PC_CURL:INTERNAL=QUIET;libcurl
 __pkg_config_arguments_PKG_XKB:INTERNAL=QUIET;xkbcommon
+__pkg_config_checked_PC_CURL:INTERNAL=1
 __pkg_config_checked_PKG_XKB:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_PC_CURL_curl
+pkgcfg_lib_PC_CURL_curl-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_PKG_XKB_xkbcommon
 pkgcfg_lib_PKG_XKB_xkbcommon-ADVANCED:INTERNAL=1
-prefix_result:INTERNAL=/usr/lib64
+prefix_result:INTERNAL=alt-svc;AsynchDNS;brotli;GSS-API;HSTS;HTTP2;HTTPS-proxy;IDN;IPv6;Kerberos;Largefile;libz;NTLM;PSL;SPNEGO;SSL;threadsafe;TLS-SRP;UnixSockets
 

@@ -8,49 +8,70 @@
 #include "chantier.h"
 #include "clients.h"
 #include "smssender.h"
+#include "projet.h"
+
+//  UI
 #include <QMainWindow>
+#include <QPushButton>
+#include <QLineEdit>
 #include <QTextEdit>
 #include <QPlainTextEdit>
-#include <QLineEdit>
-#include <QPushButton>
-#include <QNetworkAccessManager>
-#include <QNetworkReply>
-#include <QJsonDocument>
-#include <QJsonObject>
-#include <QJsonArray>
+#include <QLabel>
 #include <QVBoxLayout>
-#include <QSerialPort>
+#include <QDate>
+#include <QCompleter>
+#include <QStringList>
+#include <QMovie>
+#include <QTableWidget>
+#include <QTableWidgetItem>
+#include <QHeaderView>
+#include <QMessageBox>
+#include <QPixmap>
+#include <QFileDialog>
+#include <QProcess>
+#include <QTimer>
+#include <QDebug>
+#include <QPropertyAnimation>
+#include <QGraphicsOpacityEffect>
+#include <QRegularExpression>
+
+// SQL
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QSqlTableModel>
 #include <QSqlQueryModel>
 #include <QSortFilterProxyModel>
-#include <QHeaderView>
-#include <QMessageBox>
-#include <QPixmap>
-#include <QBuffer>
-#include <QFileDialog>
-#include <QProcess>
-#include <QTimer>
-#include <QDebug>
-#include <QPropertyAnimation>
-#include <QTableWidget>
-#include <QTableWidgetItem>
-#include <QGraphicsOpacityEffect>
-#include <QCompleter>
-#include <QStringList>
-#include <QMovie>
-#include <QDate>
-#include <QRegularExpression>
 
+// network
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+
+// audio
+#include <QAudioSource>
+#include <QAudioDevice>
+#include <QMediaDevices>
+#include <QBuffer>
+#include <QTextToSpeech>
+
+// arduino
+#include <QSerialPort>
+#include <QSerialPortInfo>
+
+// 3D
 #include <Qt3DCore/QEntity>
 #include <Qt3DRender/QCamera>
 #include <Qt3DRender/QPointLight>
 #include <Qt3DRender/QMesh>
 #include <Qt3DExtras/QPhongMaterial>
 #include <Qt3DExtras/Qt3DWindow>
-#include<Qt3DExtras/QOrbitCameraController>
+#include <Qt3DExtras/QOrbitCameraController>
+
+#include <curl/curl.h>
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -186,6 +207,21 @@ private slots:
     void showAccessGranted();
     void showAccessDenied();
 
+    void generatepdf();
+    void on_add_clicked();
+    void on_ref_clicked();
+    void on_up_clicked();
+    void trierParId();
+    void rechercherProjet();
+    void afficherStatistiques();
+    void envoyerParEmail();
+    // Audio and Speech processing slots
+    void on_voice_clicked();
+    void processAudioBuffer();
+    //void readData();
+    void onRowDoubleClicked2(const QModelIndex &index);
+    void onTableRowSelected1(int row, int column);
+
 
 private:
     Ui::Gemployee *ui;
@@ -193,6 +229,7 @@ private:
     Employee em;
     Chantier *chantier;
     QSqlTableModel *model;
+    QSqlTableModel *chantiermodel;
     QSqlQueryModel *displayModel;
     QSqlTableModel *todoSqlModel;
     QSqlQueryModel *todoDisplayModel;
@@ -215,6 +252,32 @@ private:
     SmsSender sender;
     QByteArray data;
     Fournisseurs f;
+    Projet P;
+    QSqlTableModel *projectModel;
+
+    // Private Members
+    QAudioSource* audioInput = nullptr;  // Updated to QAudioSource
+    QBuffer* audioBuffer = nullptr;
+    QTextToSpeech* speech = nullptr;  // Initialized in constructor
+
+    // Methods for audio recording and speech recognition
+    void startRecording();
+    void stopRecording();
+    QString recognizeSpeech(const QByteArray &audioData);
+
+    // Widgets UI
+    QLabel *labelTemperature;
+    QLabel *labelHumidity;
+    QLabel *labelStatus;
+
+    // Méthodes d'initialisation
+    void setupUI();
+    void setupArduino();
+
+    // Méthodes de traitement
+    void processLine(const QByteArray &line);
+    void updateUI(float temperature, float humidity);
+    void showError(const QString &message);
 
 public slots:
     void onRowDoubleClicked(const QModelIndex &index);

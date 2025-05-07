@@ -298,7 +298,46 @@ public:
     QLabel *rfidUID_4;
     QWidget *page_9;
     QWidget *projet;
+    QGridLayout *gridLayout_16;
+    QWidget *widget_10;
+    QWidget *header;
+    QFrame *frame_4;
+    QPushButton *voice;
+    QPushButton *mail;
+    QPushButton *stat;
+    QFrame *frame_6;
+    QPushButton *recherches;
+    QLineEdit *recherche;
+    QPushButton *tri;
+    QWidget *nav;
+    QGridLayout *gridLayout_13;
+    QWidget *leftmenu;
+    QGridLayout *gridLayout_14;
+    QWidget *widget_20;
+    QGridLayout *gridLayout_15;
     QLabel *label_33;
+    QLabel *label_34;
+    QLineEdit *nom;
+    QLabel *label_35;
+    QLineEdit *budget;
+    QLabel *label_36;
+    QLineEdit *statue;
+    QLabel *label_37;
+    QDateEdit *date_deb;
+    QLabel *label_38;
+    QDateEdit *date_fin;
+    QPushButton *add;
+    QPushButton *up;
+    QWidget *affichage;
+    QVBoxLayout *verticalLayout_15;
+    QWidget *widget_21;
+    QHBoxLayout *horizontalLayout_14;
+    QPushButton *pdf;
+    QPushButton *ref;
+    QTableWidget *tp;
+    QLabel *labelTemperature;
+    QLabel *labelHumidity;
+    QLabel *labelStatus;
     QWidget *provider;
     QGridLayout *gridLayout_12;
     QStackedWidget *stackedWidget_5;
@@ -2457,7 +2496,7 @@ public:
         scrollArea->setWidgetResizable(true);
         scrollAreaWidgetContents = new QWidget();
         scrollAreaWidgetContents->setObjectName("scrollAreaWidgetContents");
-        scrollAreaWidgetContents->setGeometry(QRect(0, 0, 1649, 1218));
+        scrollAreaWidgetContents->setGeometry(QRect(0, 0, 1218, 1218));
         verticalLayout_13 = new QVBoxLayout(scrollAreaWidgetContents);
         verticalLayout_13->setObjectName("verticalLayout_13");
         frame_2 = new QFrame(scrollAreaWidgetContents);
@@ -2914,9 +2953,651 @@ public:
         main->addWidget(ressources);
         projet = new QWidget();
         projet->setObjectName("projet");
-        label_33 = new QLabel(projet);
+        gridLayout_16 = new QGridLayout(projet);
+        gridLayout_16->setObjectName("gridLayout_16");
+        widget_10 = new QWidget(projet);
+        widget_10->setObjectName("widget_10");
+        widget_10->setMaximumSize(QSize(1500, 1500));
+        header = new QWidget(widget_10);
+        header->setObjectName("header");
+        header->setGeometry(QRect(170, 10, 981, 51));
+        header->setStyleSheet(QString::fromUtf8("/* Base QWidget Style */\n"
+"QWidget {\n"
+"    background-color: #2C2F33;  /* Dark gray background */\n"
+"    color: #FFFFFF;  /* White text for contrast */\n"
+"    border: 2px solid #23272A;  /* Darker border */\n"
+"    border-radius: 8px;  /* Rounded corners */\n"
+"}\n"
+"\n"
+"/* QWidget with focus */\n"
+"QWidget:focus {\n"
+"    border: 2px solid #FFB43E;  /* Highlighted border on focus */\n"
+"    background-color: #3B3E42;  /* Slightly lighter background */\n"
+"}\n"
+"\n"
+"/* Disabled QWidget */\n"
+"QWidget:disabled {\n"
+"    background-color: #4F545C;  /* Muted dark gray */\n"
+"    color: #B0B3B8;  /* Soft gray text */\n"
+"    border: 2px solid #3B3E42;  /* Soft gray border */\n"
+"}\n"
+"\n"
+"/* Hover effect */\n"
+"QWidget:hover {\n"
+"    background-color: #40444B;  /* Slightly lighter background */\n"
+"}\n"
+""));
+        frame_4 = new QFrame(header);
+        frame_4->setObjectName("frame_4");
+        frame_4->setGeometry(QRect(140, 0, 191, 41));
+        frame_4->setFrameShape(QFrame::Shape::StyledPanel);
+        frame_4->setFrameShadow(QFrame::Shadow::Raised);
+        voice = new QPushButton(frame_4);
+        voice->setObjectName("voice");
+        voice->setGeometry(QRect(20, 10, 41, 29));
+        voice->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+"border:null;\n"
+"/* Base QPushButton style */\n"
+"QPushButton {\n"
+"    background-color: #FFB43E;  /* Warm orange background */\n"
+"    color: #FFFFFF;  /* White text */\n"
+"    border: 2px solid #D98A23;  /* Slightly darker border */\n"
+"    border-radius: 8px;  /* Rounded corners */\n"
+"    padding: 8px 16px;  /* Padding for a good button size */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    font-weight: bold;  /* Bold text */\n"
+"    transition: all 0.3s ease-in-out;  /* Smooth transition for hover and click */\n"
+"}\n"
+"\n"
+"/* Hover effect */\n"
+"QPushButton:hover {\n"
+"    background-color: #FFA726;  /* Lighter orange */\n"
+"    border: 2px solid #E07A2C;  /* Slightly darker border */\n"
+"    transform: scale(1.05);  /* Slight zoom effect */\n"
+"}\n"
+"\n"
+"/* Pressed effect */\n"
+"QPushButton:pressed {\n"
+"    background-color: #FF9800;  /* Darker orange */\n"
+"    border: 2px solid #C76A1B;  /* Even darker border */\n"
+"    transform: scale(0.95);  /* Slight shrink"
+                        " effect */\n"
+"}\n"
+"\n"
+"/* Disabled state */\n"
+"QPushButton:disabled {\n"
+"    background-color: #D9A76B;  /* Muted orange */\n"
+"    color: #B0BEC5;  /* Muted text color */\n"
+"    border: 2px solid #B8865B;  /* Softer border */\n"
+"    transform: none;  /* No animation when disabled */\n"
+"}\n"
+""));
+        QIcon icon26;
+        icon26.addFile(QString::fromUtf8(":/icons/Assets/micro.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        voice->setIcon(icon26);
+        voice->setIconSize(QSize(30, 30));
+        mail = new QPushButton(frame_4);
+        mail->setObjectName("mail");
+        mail->setGeometry(QRect(80, 10, 41, 29));
+        mail->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+"border:null;\n"
+"/* Base QPushButton style */\n"
+"QPushButton {\n"
+"    background-color: #FFB43E;  /* Warm orange background */\n"
+"    color: #FFFFFF;  /* White text */\n"
+"    border: 2px solid #D98A23;  /* Slightly darker border */\n"
+"    border-radius: 8px;  /* Rounded corners */\n"
+"    padding: 8px 16px;  /* Padding for a good button size */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    font-weight: bold;  /* Bold text */\n"
+"    transition: all 0.3s ease-in-out;  /* Smooth transition for hover and click */\n"
+"}\n"
+"\n"
+"/* Hover effect */\n"
+"QPushButton:hover {\n"
+"    background-color: #FFA726;  /* Lighter orange */\n"
+"    border: 2px solid #E07A2C;  /* Slightly darker border */\n"
+"    transform: scale(1.05);  /* Slight zoom effect */\n"
+"}\n"
+"\n"
+"/* Pressed effect */\n"
+"QPushButton:pressed {\n"
+"    background-color: #FF9800;  /* Darker orange */\n"
+"    border: 2px solid #C76A1B;  /* Even darker border */\n"
+"    transform: scale(0.95);  /* Slight shrink"
+                        " effect */\n"
+"}\n"
+"\n"
+"/* Disabled state */\n"
+"QPushButton:disabled {\n"
+"    background-color: #D9A76B;  /* Muted orange */\n"
+"    color: #B0BEC5;  /* Muted text color */\n"
+"    border: 2px solid #B8865B;  /* Softer border */\n"
+"    transform: none;  /* No animation when disabled */\n"
+"}\n"
+""));
+        QIcon icon27;
+        icon27.addFile(QString::fromUtf8(":/icons/Assets/afficher.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        mail->setIcon(icon27);
+        mail->setIconSize(QSize(30, 30));
+        stat = new QPushButton(frame_4);
+        stat->setObjectName("stat");
+        stat->setGeometry(QRect(140, 10, 41, 29));
+        stat->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+"border:null;"));
+        QIcon icon28;
+        icon28.addFile(QString::fromUtf8(":/icons/Assets/stat.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        stat->setIcon(icon28);
+        stat->setIconSize(QSize(30, 30));
+        frame_6 = new QFrame(header);
+        frame_6->setObjectName("frame_6");
+        frame_6->setGeometry(QRect(440, 10, 221, 31));
+        frame_6->setFrameShape(QFrame::Shape::StyledPanel);
+        frame_6->setFrameShadow(QFrame::Shadow::Raised);
+        recherches = new QPushButton(frame_6);
+        recherches->setObjectName("recherches");
+        recherches->setGeometry(QRect(140, 0, 91, 29));
+        recherches->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+"border:null;"));
+        QIcon icon29;
+        icon29.addFile(QString::fromUtf8(":/icons/Assets/searchressources.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        recherches->setIcon(icon29);
+        recherches->setIconSize(QSize(30, 30));
+        recherche = new QLineEdit(frame_6);
+        recherche->setObjectName("recherche");
+        recherche->setGeometry(QRect(10, 0, 113, 31));
+        recherche->setStyleSheet(QString::fromUtf8("/* Base QLineEdit style */\n"
+"QLineEdit {\n"
+"    background-color: #E3F2FD;  /* Light blue background */\n"
+"    color: #1A237E;  /* Dark blue text for readability */\n"
+"    border: 2px solid #1976D2;  /* Primary blue border */\n"
+"    border-radius: 6px;  /* Rounded corners */\n"
+"    padding: 6px;  /* Inner padding for spacing */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    selection-background-color: #1565C0;  /* Darker blue when selecting text */\n"
+"    selection-color: #FFFFFF;  /* White text when selected */\n"
+"}\n"
+"\n"
+"/* When QLineEdit is focused */\n"
+"QLineEdit:focus {\n"
+"    border: 2px solid #0D47A1;  /* Darker blue border when focused */\n"
+"    background-color: #BBDEFB;  /* Slightly lighter blue background */\n"
+"}\n"
+"\n"
+"/* When QLineEdit is disabled */\n"
+"QLineEdit:disabled {\n"
+"    background-color: #B0BEC5;  /* Grayish-blue background */\n"
+"    color: #546E7A;  /* Muted grayish text */\n"
+"    border: 2px solid #90A4AE;  /* Soft gray border */\n"
+"}\n"
+"\n"
+"/* Placeholder "
+                        "text style */\n"
+"QLineEdit::placeholder {\n"
+"    color: #5C6BC0;  /* Soft purple-blue placeholder */\n"
+"    font-style: italic;  /* Italic placeholder for distinction */\n"
+"}\n"
+""));
+        tri = new QPushButton(header);
+        tri->setObjectName("tri");
+        tri->setGeometry(QRect(790, 10, 71, 31));
+        tri->setStyleSheet(QString::fromUtf8("	background-color: rgb(189, 211, 232);\n"
+"    border: 2px solid #0A2472; /* Bordure bleu nuit */\n"
+"    border-radius: 5px; /* Coins arrondis */\n"
+"    color: rgb(0, 0, 127); /* Texte en blanc */\n"
+"    font-size: 14px; /* Taille de police */\n"
+"    padding: 5px; /* Espacement interne */\n"
+"    font-weight: bold; /* Texte en gras */\n"
+"    transition: background-color 0.3s ease; /* Transition douce pour le hover */"));
+        nav = new QWidget(widget_10);
+        nav->setObjectName("nav");
+        nav->setGeometry(QRect(170, 60, 921, 501));
+        gridLayout_13 = new QGridLayout(nav);
+        gridLayout_13->setSpacing(0);
+        gridLayout_13->setObjectName("gridLayout_13");
+        gridLayout_13->setContentsMargins(0, 0, 0, 0);
+        leftmenu = new QWidget(nav);
+        leftmenu->setObjectName("leftmenu");
+        leftmenu->setMaximumSize(QSize(306, 501));
+        gridLayout_14 = new QGridLayout(leftmenu);
+        gridLayout_14->setObjectName("gridLayout_14");
+        widget_20 = new QWidget(leftmenu);
+        widget_20->setObjectName("widget_20");
+        widget_20->setMaximumSize(QSize(288, 16777215));
+        widget_20->setStyleSheet(QString::fromUtf8("/* Base QWidget Style */\n"
+"QWidget {\n"
+"    background-color: #2C2F33;  /* Dark gray background */\n"
+"    color: #FFFFFF;  /* White text for contrast */\n"
+"    border: 2px solid #23272A;  /* Darker border */\n"
+"    border-radius: 8px;  /* Rounded corners */\n"
+"}\n"
+"\n"
+"/* QWidget with focus */\n"
+"QWidget:focus {\n"
+"    border: 2px solid #FFB43E;  /* Highlighted border on focus */\n"
+"    background-color: #3B3E42;  /* Slightly lighter background */\n"
+"}\n"
+"\n"
+"/* Disabled QWidget */\n"
+"QWidget:disabled {\n"
+"    background-color: #4F545C;  /* Muted dark gray */\n"
+"    color: #B0B3B8;  /* Soft gray text */\n"
+"    border: 2px solid #3B3E42;  /* Soft gray border */\n"
+"}\n"
+"\n"
+"/* Hover effect */\n"
+"QWidget:hover {\n"
+"    background-color: #40444B;  /* Slightly lighter background */\n"
+"}\n"
+""));
+        gridLayout_15 = new QGridLayout(widget_20);
+        gridLayout_15->setObjectName("gridLayout_15");
+        label_33 = new QLabel(widget_20);
         label_33->setObjectName("label_33");
-        label_33->setGeometry(QRect(300, 260, 66, 18));
+        label_33->setMaximumSize(QSize(125, 41));
+        label_33->setStyleSheet(QString::fromUtf8("font: 9pt \"Rockwell\";\n"
+"color:rgb(255, 170, 0);"));
+
+        gridLayout_15->addWidget(label_33, 0, 1, 1, 2);
+
+        label_34 = new QLabel(widget_20);
+        label_34->setObjectName("label_34");
+
+        gridLayout_15->addWidget(label_34, 1, 0, 1, 1);
+
+        nom = new QLineEdit(widget_20);
+        nom->setObjectName("nom");
+        nom->setStyleSheet(QString::fromUtf8("/* Base QLineEdit style */\n"
+"QLineEdit {\n"
+"    background-color: #E3F2FD;  /* Light blue background */\n"
+"    color: #1A237E;  /* Dark blue text for readability */\n"
+"    border: 2px solid #1976D2;  /* Primary blue border */\n"
+"    border-radius: 6px;  /* Rounded corners */\n"
+"    padding: 6px;  /* Inner padding for spacing */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    selection-background-color: #1565C0;  /* Darker blue when selecting text */\n"
+"    selection-color: #FFFFFF;  /* White text when selected */\n"
+"}\n"
+"\n"
+"/* When QLineEdit is focused */\n"
+"QLineEdit:focus {\n"
+"    border: 2px solid #0D47A1;  /* Darker blue border when focused */\n"
+"    background-color: #BBDEFB;  /* Slightly lighter blue background */\n"
+"}\n"
+"\n"
+"/* When QLineEdit is disabled */\n"
+"QLineEdit:disabled {\n"
+"    background-color: #B0BEC5;  /* Grayish-blue background */\n"
+"    color: #546E7A;  /* Muted grayish text */\n"
+"    border: 2px solid #90A4AE;  /* Soft gray border */\n"
+"}\n"
+"\n"
+"/* Placeholder "
+                        "text style */\n"
+"QLineEdit::placeholder {\n"
+"    color: #5C6BC0;  /* Soft purple-blue placeholder */\n"
+"    font-style: italic;  /* Italic placeholder for distinction */\n"
+"}\n"
+""));
+
+        gridLayout_15->addWidget(nom, 1, 2, 1, 1);
+
+        label_35 = new QLabel(widget_20);
+        label_35->setObjectName("label_35");
+
+        gridLayout_15->addWidget(label_35, 2, 0, 1, 2);
+
+        budget = new QLineEdit(widget_20);
+        budget->setObjectName("budget");
+        budget->setStyleSheet(QString::fromUtf8("/* Base QLineEdit style */\n"
+"QLineEdit {\n"
+"    background-color: #E3F2FD;  /* Light blue background */\n"
+"    color: #1A237E;  /* Dark blue text for readability */\n"
+"    border: 2px solid #1976D2;  /* Primary blue border */\n"
+"    border-radius: 6px;  /* Rounded corners */\n"
+"    padding: 6px;  /* Inner padding for spacing */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    selection-background-color: #1565C0;  /* Darker blue when selecting text */\n"
+"    selection-color: #FFFFFF;  /* White text when selected */\n"
+"}\n"
+"\n"
+"/* When QLineEdit is focused */\n"
+"QLineEdit:focus {\n"
+"    border: 2px solid #0D47A1;  /* Darker blue border when focused */\n"
+"    background-color: #BBDEFB;  /* Slightly lighter blue background */\n"
+"}\n"
+"\n"
+"/* When QLineEdit is disabled */\n"
+"QLineEdit:disabled {\n"
+"    background-color: #B0BEC5;  /* Grayish-blue background */\n"
+"    color: #546E7A;  /* Muted grayish text */\n"
+"    border: 2px solid #90A4AE;  /* Soft gray border */\n"
+"}\n"
+"\n"
+"/* Placeholder "
+                        "text style */\n"
+"QLineEdit::placeholder {\n"
+"    color: #5C6BC0;  /* Soft purple-blue placeholder */\n"
+"    font-style: italic;  /* Italic placeholder for distinction */\n"
+"}\n"
+""));
+
+        gridLayout_15->addWidget(budget, 2, 2, 1, 1);
+
+        label_36 = new QLabel(widget_20);
+        label_36->setObjectName("label_36");
+
+        gridLayout_15->addWidget(label_36, 3, 0, 1, 2);
+
+        statue = new QLineEdit(widget_20);
+        statue->setObjectName("statue");
+        statue->setStyleSheet(QString::fromUtf8("/* Base QLineEdit style */\n"
+"QLineEdit {\n"
+"    background-color: #E3F2FD;  /* Light blue background */\n"
+"    color: #1A237E;  /* Dark blue text for readability */\n"
+"    border: 2px solid #1976D2;  /* Primary blue border */\n"
+"    border-radius: 6px;  /* Rounded corners */\n"
+"    padding: 6px;  /* Inner padding for spacing */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    selection-background-color: #1565C0;  /* Darker blue when selecting text */\n"
+"    selection-color: #FFFFFF;  /* White text when selected */\n"
+"}\n"
+"\n"
+"/* When QLineEdit is focused */\n"
+"QLineEdit:focus {\n"
+"    border: 2px solid #0D47A1;  /* Darker blue border when focused */\n"
+"    background-color: #BBDEFB;  /* Slightly lighter blue background */\n"
+"}\n"
+"\n"
+"/* When QLineEdit is disabled */\n"
+"QLineEdit:disabled {\n"
+"    background-color: #B0BEC5;  /* Grayish-blue background */\n"
+"    color: #546E7A;  /* Muted grayish text */\n"
+"    border: 2px solid #90A4AE;  /* Soft gray border */\n"
+"}\n"
+"\n"
+"/* Placeholder "
+                        "text style */\n"
+"QLineEdit::placeholder {\n"
+"    color: #5C6BC0;  /* Soft purple-blue placeholder */\n"
+"    font-style: italic;  /* Italic placeholder for distinction */\n"
+"}\n"
+""));
+
+        gridLayout_15->addWidget(statue, 3, 2, 1, 1);
+
+        label_37 = new QLabel(widget_20);
+        label_37->setObjectName("label_37");
+
+        gridLayout_15->addWidget(label_37, 4, 0, 1, 2);
+
+        date_deb = new QDateEdit(widget_20);
+        date_deb->setObjectName("date_deb");
+
+        gridLayout_15->addWidget(date_deb, 4, 2, 1, 1);
+
+        label_38 = new QLabel(widget_20);
+        label_38->setObjectName("label_38");
+
+        gridLayout_15->addWidget(label_38, 5, 0, 1, 2);
+
+        date_fin = new QDateEdit(widget_20);
+        date_fin->setObjectName("date_fin");
+
+        gridLayout_15->addWidget(date_fin, 5, 2, 1, 1);
+
+        add = new QPushButton(widget_20);
+        add->setObjectName("add");
+        add->setMaximumSize(QSize(141, 16777215));
+        add->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        add->setStyleSheet(QString::fromUtf8("/* Base QPushButton style */\n"
+"QPushButton {\n"
+"    background-color: #FFB43E;  /* Warm orange background */\n"
+"    color: #FFFFFF;  /* White text */\n"
+"    border: 2px solid #D98A23;  /* Slightly darker border */\n"
+"    border-radius: 8px;  /* Rounded corners */\n"
+"    padding: 8px 16px;  /* Padding for a good button size */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    font-weight: bold;  /* Bold text */\n"
+"}\n"
+"\n"
+"/* Hover effect */\n"
+"QPushButton:hover {\n"
+"    background-color: #FFA726;  /* Lighter orange */\n"
+"    border: 2px solid #E07A2C;  /* Slightly darker border */\n"
+"}\n"
+"\n"
+"/* Pressed effect */\n"
+"QPushButton:pressed {\n"
+"    background-color: #FF9800;  /* Darker orange */\n"
+"    border: 2px solid #C76A1B;  /* Even darker border */\n"
+"}\n"
+"\n"
+"/* Disabled state */\n"
+"QPushButton:disabled {\n"
+"    background-color: #D9A76B;  /* Muted orange */\n"
+"    color: #B0BEC5;  /* Muted text color */\n"
+"    border: 2px solid #B8865B;  /* Softer border */\n"
+"}\n"
+""));
+
+        gridLayout_15->addWidget(add, 6, 0, 1, 2);
+
+        up = new QPushButton(widget_20);
+        up->setObjectName("up");
+        up->setMaximumSize(QSize(141, 16777215));
+        up->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        up->setStyleSheet(QString::fromUtf8("/* Base QPushButton style */\n"
+"QPushButton {\n"
+"    background-color: #FFB43E;  /* Warm orange background */\n"
+"    color: #FFFFFF;  /* White text */\n"
+"    border: 2px solid #D98A23;  /* Slightly darker border */\n"
+"    border-radius: 8px;  /* Rounded corners */\n"
+"    padding: 8px 16px;  /* Padding for a good button size */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    font-weight: bold;  /* Bold text */\n"
+"}\n"
+"\n"
+"/* Hover effect */\n"
+"QPushButton:hover {\n"
+"    background-color: #FFA726;  /* Lighter orange */\n"
+"    border: 2px solid #E07A2C;  /* Slightly darker border */\n"
+"}\n"
+"\n"
+"/* Pressed effect */\n"
+"QPushButton:pressed {\n"
+"    background-color: #FF9800;  /* Darker orange */\n"
+"    border: 2px solid #C76A1B;  /* Even darker border */\n"
+"}\n"
+"\n"
+"/* Disabled state */\n"
+"QPushButton:disabled {\n"
+"    background-color: #D9A76B;  /* Muted orange */\n"
+"    color: #B0BEC5;  /* Muted text color */\n"
+"    border: 2px solid #B8865B;  /* Softer border */\n"
+"}\n"
+""));
+
+        gridLayout_15->addWidget(up, 6, 2, 1, 1);
+
+
+        gridLayout_14->addWidget(widget_20, 0, 0, 1, 1);
+
+
+        gridLayout_13->addWidget(leftmenu, 0, 0, 1, 1);
+
+        affichage = new QWidget(nav);
+        affichage->setObjectName("affichage");
+        affichage->setMinimumSize(QSize(0, 0));
+        verticalLayout_15 = new QVBoxLayout(affichage);
+        verticalLayout_15->setObjectName("verticalLayout_15");
+        widget_21 = new QWidget(affichage);
+        widget_21->setObjectName("widget_21");
+        horizontalLayout_14 = new QHBoxLayout(widget_21);
+        horizontalLayout_14->setObjectName("horizontalLayout_14");
+        pdf = new QPushButton(widget_21);
+        pdf->setObjectName("pdf");
+        pdf->setMaximumSize(QSize(141, 16777215));
+        pdf->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        pdf->setStyleSheet(QString::fromUtf8("background-color:transparent;\n"
+"border:null;"));
+        QIcon icon30;
+        icon30.addFile(QString::fromUtf8(":/icons/Assets/pdf (2).png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pdf->setIcon(icon30);
+        pdf->setIconSize(QSize(36, 36));
+
+        horizontalLayout_14->addWidget(pdf);
+
+        ref = new QPushButton(widget_21);
+        ref->setObjectName("ref");
+        ref->setMaximumSize(QSize(141, 16777215));
+        ref->setCursor(QCursor(Qt::CursorShape::PointingHandCursor));
+        ref->setStyleSheet(QString::fromUtf8("/* Base QPushButton style */\n"
+"QPushButton {\n"
+"    background-color: #FFB43E;  /* Warm orange background */\n"
+"    color: #FFFFFF;  /* White text */\n"
+"    border: 2px solid #D98A23;  /* Slightly darker border */\n"
+"    border-radius: 8px;  /* Rounded corners */\n"
+"    padding: 8px 16px;  /* Padding for a good button size */\n"
+"    font-size: 14px;  /* Font size */\n"
+"    font-weight: bold;  /* Bold text */\n"
+"}\n"
+"\n"
+"/* Hover effect */\n"
+"QPushButton:hover {\n"
+"    background-color: #FFA726;  /* Lighter orange */\n"
+"    border: 2px solid #E07A2C;  /* Slightly darker border */\n"
+"}\n"
+"\n"
+"/* Pressed effect */\n"
+"QPushButton:pressed {\n"
+"    background-color: #FF9800;  /* Darker orange */\n"
+"    border: 2px solid #C76A1B;  /* Even darker border */\n"
+"}\n"
+"\n"
+"/* Disabled state */\n"
+"QPushButton:disabled {\n"
+"    background-color: #D9A76B;  /* Muted orange */\n"
+"    color: #B0BEC5;  /* Muted text color */\n"
+"    border: 2px solid #B8865B;  /* Softer border */\n"
+"}\n"
+""));
+
+        horizontalLayout_14->addWidget(ref);
+
+
+        verticalLayout_15->addWidget(widget_21);
+
+        tp = new QTableWidget(affichage);
+        if (tp->columnCount() < 6)
+            tp->setColumnCount(6);
+        QTableWidgetItem *__qtablewidgetitem5 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(0, __qtablewidgetitem5);
+        QTableWidgetItem *__qtablewidgetitem6 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(1, __qtablewidgetitem6);
+        QTableWidgetItem *__qtablewidgetitem7 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(2, __qtablewidgetitem7);
+        QTableWidgetItem *__qtablewidgetitem8 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(3, __qtablewidgetitem8);
+        QTableWidgetItem *__qtablewidgetitem9 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(4, __qtablewidgetitem9);
+        QTableWidgetItem *__qtablewidgetitem10 = new QTableWidgetItem();
+        tp->setHorizontalHeaderItem(5, __qtablewidgetitem10);
+        tp->setObjectName("tp");
+        tp->setMinimumSize(QSize(597, 326));
+        tp->setStyleSheet(QString::fromUtf8("QTableWidget {\n"
+"    background-color: #f1f1f1;\n"
+"    alternate-background-color: #f1f1f1;\n"
+"    gridline-color: #d0d0d0;\n"
+"    border: 1px solid #ccc;\n"
+"    font-size: 14px;\n"
+"    selection-background-color: #0078d7; /* Bleu Windows-like */\n"
+"    selection-color: white;\n"
+"}\n"
+"\n"
+"QHeaderView::section {\n"
+"    background-color: #3B3E42;\n"
+"    color: white;\n"
+"    padding: 4px;\n"
+"    border: 1px solid #005a9e;\n"
+"    font-weight: bold;\n"
+"    text-align: left;\n"
+"}\n"
+"\n"
+"QTableWidget::item {\n"
+"    padding: 4px;\n"
+"    border: 0px;\n"
+"}\n"
+"\n"
+"QTableWidget::item:selected {\n"
+"    background-color: #3B3E42;\n"
+"    color: white;\n"
+"}\n"
+"\n"
+"QTableCornerButton::section {\n"
+"    background-color: #3B3E42;\n"
+"    border: 1px solid #005a9e;\n"
+"}\n"
+"\n"
+"QScrollBar:vertical {\n"
+"    border: 1px solid #d0d0d0;\n"
+"    background: #3B3E42;\n"
+"    width: 12px;\n"
+"    margin: 0px 0px 0px 0px;\n"
+"}\n"
+"\n"
+"QScrollBar::handle:vertical {\n"
+"    background: #0078d7;\n"
+"    m"
+                        "in-height: 20px;\n"
+"    border-radius: 4px;\n"
+"}\n"
+"\n"
+"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {\n"
+"    background: none;\n"
+"}\n"
+"\n"
+"QScrollBar:horizontal {\n"
+"    border: 1px solid #d0d0d0;\n"
+"    background: #f1f1f1;\n"
+"    height: 12px;\n"
+"    margin: 0px 0px 0px 0px;\n"
+"}\n"
+"\n"
+"QScrollBar::handle:horizontal {\n"
+"    background: #0078d7;\n"
+"    min-width: 20px;\n"
+"    border-radius: 4px;\n"
+"}\n"
+"\n"
+"QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {\n"
+"    background: none;\n"
+"}\n"
+""));
+
+        verticalLayout_15->addWidget(tp);
+
+        labelTemperature = new QLabel(affichage);
+        labelTemperature->setObjectName("labelTemperature");
+
+        verticalLayout_15->addWidget(labelTemperature);
+
+        labelHumidity = new QLabel(affichage);
+        labelHumidity->setObjectName("labelHumidity");
+
+        verticalLayout_15->addWidget(labelHumidity);
+
+        labelStatus = new QLabel(affichage);
+        labelStatus->setObjectName("labelStatus");
+
+        verticalLayout_15->addWidget(labelStatus);
+
+
+        gridLayout_13->addWidget(affichage, 0, 1, 1, 1);
+
+
+        gridLayout_16->addWidget(widget_10, 0, 0, 1, 1);
+
         main->addWidget(projet);
         provider = new QWidget();
         provider->setObjectName("provider");
@@ -3088,9 +3769,9 @@ public:
 "QPushButton:hover{\n"
 "background-color:#929292;\n"
 "}"));
-        QIcon icon26;
-        icon26.addFile(QString::fromUtf8(":/new/prefix1/assets/pdfressources.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_16->setIcon(icon26);
+        QIcon icon31;
+        icon31.addFile(QString::fromUtf8(":/new/prefix1/assets/pdfressources.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_16->setIcon(icon31);
         pushButton_16->setIconSize(QSize(120, 120));
         pushButton_18 = new QPushButton(page_14);
         pushButton_18->setObjectName("pushButton_18");
@@ -3101,9 +3782,9 @@ public:
 "min-width:50px;\n"
 "min-height:50px;\n"
 "}"));
-        QIcon icon27;
-        icon27.addFile(QString::fromUtf8(":/accountlogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_18->setIcon(icon27);
+        QIcon icon32;
+        icon32.addFile(QString::fromUtf8(":/accountlogo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_18->setIcon(icon32);
         pushButton_18->setIconSize(QSize(80, 80));
         tabf_2 = new QTableView(page_14);
         tabf_2->setObjectName("tabf_2");
@@ -3253,9 +3934,9 @@ public:
         pushButton_19 = new QPushButton(page_15);
         pushButton_19->setObjectName("pushButton_19");
         pushButton_19->setGeometry(QRect(130, 100, 351, 321));
-        QIcon icon28;
-        icon28.addFile(QString::fromUtf8(":/Screenshot 2025-02-19 160237.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_19->setIcon(icon28);
+        QIcon icon33;
+        icon33.addFile(QString::fromUtf8(":/Screenshot 2025-02-19 160237.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_19->setIcon(icon33);
         pushButton_19->setIconSize(QSize(299, 300));
         pushButton_20 = new QPushButton(page_15);
         pushButton_20->setObjectName("pushButton_20");
@@ -3267,13 +3948,13 @@ public:
 "min-height:50px;\n"
 "}\n"
 ""));
-        QIcon icon29;
+        QIcon icon34;
         if (QIcon::hasThemeIcon(QIcon::ThemeIcon::GoPrevious)) {
-            icon29 = QIcon::fromTheme(QIcon::ThemeIcon::GoPrevious);
+            icon34 = QIcon::fromTheme(QIcon::ThemeIcon::GoPrevious);
         } else {
-            icon29.addFile(QString::fromUtf8("../../Downloads/fournisseurs"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+            icon34.addFile(QString::fromUtf8("../../Downloads/fournisseurs"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
         }
-        pushButton_20->setIcon(icon29);
+        pushButton_20->setIcon(icon34);
         pushButton_20->setIconSize(QSize(30, 30));
         stackedWidget_7->addWidget(page_15);
         stackedWidget_5->addWidget(page_13);
@@ -3540,9 +4221,9 @@ public:
         pushButton_3->setStyleSheet(QString::fromUtf8("margin-top:5px;\n"
 "background-color:none;\n"
 "border:none"));
-        QIcon icon30;
-        icon30.addFile(QString::fromUtf8(":/icons/Assets/faceId.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_3->setIcon(icon30);
+        QIcon icon35;
+        icon35.addFile(QString::fromUtf8(":/icons/Assets/faceId.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_3->setIcon(icon35);
         pushButton_3->setIconSize(QSize(50, 50));
 
         gridLayout_8->addWidget(pushButton_3, 0, 1, 1, 1);
@@ -3980,7 +4661,51 @@ public:
         rfidGroup->setTitle(QCoreApplication::translate("Gemployee", "RFID Information", nullptr));
         uidLabel_4->setText(QCoreApplication::translate("Gemployee", "Detected UID:", nullptr));
         rfidUID_4->setText(QCoreApplication::translate("Gemployee", "None", nullptr));
-        label_33->setText(QCoreApplication::translate("Gemployee", "brahim", nullptr));
+        voice->setText(QString());
+        mail->setText(QString());
+        stat->setText(QString());
+        recherches->setText(QString());
+        recherche->setPlaceholderText(QCoreApplication::translate("Gemployee", "   search....", nullptr));
+        tri->setText(QCoreApplication::translate("Gemployee", "trier", nullptr));
+        label_33->setText(QCoreApplication::translate("Gemployee", "<html><head/><body><p><span style=\" font-size:16pt; font-weight:700;\">ADD Projet</span></p><p align=\"center\"><br/></p></body></html>", nullptr));
+        label_34->setText(QCoreApplication::translate("Gemployee", "Nom", nullptr));
+        label_35->setText(QCoreApplication::translate("Gemployee", "Budjet", nullptr));
+        label_36->setText(QCoreApplication::translate("Gemployee", "statue", nullptr));
+        label_37->setText(QCoreApplication::translate("Gemployee", "date_deb", nullptr));
+        date_deb->setDisplayFormat(QCoreApplication::translate("Gemployee", "MM/dd/yyyy", nullptr));
+        label_38->setText(QCoreApplication::translate("Gemployee", "date_fin", nullptr));
+        date_fin->setDisplayFormat(QCoreApplication::translate("Gemployee", "MM/dd/yyyy", nullptr));
+#if QT_CONFIG(whatsthis)
+        add->setWhatsThis(QCoreApplication::translate("Gemployee", "<html><head/><body><p>ADD</p></body></html>", nullptr));
+#endif // QT_CONFIG(whatsthis)
+        add->setText(QCoreApplication::translate("Gemployee", "ADD", nullptr));
+#if QT_CONFIG(whatsthis)
+        up->setWhatsThis(QCoreApplication::translate("Gemployee", "<html><head/><body><p>ADD</p></body></html>", nullptr));
+#endif // QT_CONFIG(whatsthis)
+        up->setText(QCoreApplication::translate("Gemployee", "up", nullptr));
+#if QT_CONFIG(whatsthis)
+        pdf->setWhatsThis(QCoreApplication::translate("Gemployee", "<html><head/><body><p>ADD</p></body></html>", nullptr));
+#endif // QT_CONFIG(whatsthis)
+        pdf->setText(QString());
+#if QT_CONFIG(whatsthis)
+        ref->setWhatsThis(QCoreApplication::translate("Gemployee", "<html><head/><body><p>ADD</p></body></html>", nullptr));
+#endif // QT_CONFIG(whatsthis)
+        ref->setText(QCoreApplication::translate("Gemployee", "afficher", nullptr));
+        QTableWidgetItem *___qtablewidgetitem5 = tp->horizontalHeaderItem(0);
+        ___qtablewidgetitem5->setText(QCoreApplication::translate("Gemployee", "id", nullptr));
+        QTableWidgetItem *___qtablewidgetitem6 = tp->horizontalHeaderItem(1);
+        ___qtablewidgetitem6->setText(QCoreApplication::translate("Gemployee", "nom", nullptr));
+        QTableWidgetItem *___qtablewidgetitem7 = tp->horizontalHeaderItem(2);
+        ___qtablewidgetitem7->setText(QCoreApplication::translate("Gemployee", "budget", nullptr));
+        QTableWidgetItem *___qtablewidgetitem8 = tp->horizontalHeaderItem(3);
+        ___qtablewidgetitem8->setText(QCoreApplication::translate("Gemployee", "satue", nullptr));
+        QTableWidgetItem *___qtablewidgetitem9 = tp->horizontalHeaderItem(4);
+        ___qtablewidgetitem9->setText(QCoreApplication::translate("Gemployee", "date_deb", nullptr));
+        QTableWidgetItem *___qtablewidgetitem10 = tp->horizontalHeaderItem(5);
+        ___qtablewidgetitem10->setText(QCoreApplication::translate("Gemployee", "date_fin", nullptr));
+        labelTemperature->setText(QCoreApplication::translate("Gemployee", "Temp\303\251rature: ", nullptr));
+        labelHumidity->setText(QCoreApplication::translate("Gemployee", "Humidit\303\251: ", nullptr));
+        labelStatus->setText(QCoreApplication::translate("Gemployee", "Status: ", nullptr));
         push_Button_add_5->setText(QCoreApplication::translate("Gemployee", "ADD", nullptr));
         pushButton_c_3->setText(QCoreApplication::translate("Gemployee", "UPDATE", nullptr));
         lmail_2->setText(QCoreApplication::translate("Gemployee", "Mail :", nullptr));
