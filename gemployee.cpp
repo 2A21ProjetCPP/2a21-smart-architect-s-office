@@ -101,6 +101,14 @@ Gemployee::Gemployee(QWidget *parent)
     ui->employeeList->hideColumn(model->fieldIndex("reponse"));
     ui->employeeList->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->employeeList->resizeColumnsToContents();
+    ui->tabf_2->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    ui->tabf_2->resizeColumnsToContents();
+
+    ui->tabc->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    ui->tabc->resizeColumnsToContents();
+    ui->tableView_2->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    ui->tableView_2->resizeColumnsToContents();
+
 
     ui->employeeList->horizontalHeader()->setStretchLastSection(true);
     ui->employeeList->verticalHeader()->setVisible(false);
@@ -308,6 +316,7 @@ Gemployee::Gemployee(QWidget *parent)
     ui->labelTemperature->setStyleSheet("font-size: 14px; margin-left: 20px;");
     ui->labelHumidity->setStyleSheet("font-size: 14px; margin-left: 20px;");
     ui->labelStatus->setStyleSheet("font-size: 14px; font-style: italic;");
+
 
 }
 

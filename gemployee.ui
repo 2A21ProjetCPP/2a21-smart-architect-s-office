@@ -568,7 +568,7 @@ border: none;</string>
                          <item row="4" column="1">
                           <widget class="QLabel" name="label_6">
                            <property name="text">
-                            <string>Tel</string>
+                            <string>Phone Number</string>
                            </property>
                           </widget>
                          </item>
@@ -585,7 +585,7 @@ border: none;</string>
                          <item row="6" column="1">
                           <widget class="QLabel" name="label_14">
                            <property name="text">
-                            <string>Question</string>
+                            <string>Security Question</string>
                            </property>
                           </widget>
                          </item>
@@ -599,14 +599,14 @@ border: none;</string>
                          <item row="2" column="1">
                           <widget class="QLabel" name="label_7">
                            <property name="text">
-                            <string>Salaire</string>
+                            <string>Salary</string>
                            </property>
                           </widget>
                          </item>
                          <item row="2" column="0">
                           <widget class="QLabel" name="label_3">
                            <property name="text">
-                            <string>Nom</string>
+                            <string>First Name</string>
                            </property>
                           </widget>
                          </item>
@@ -676,7 +676,7 @@ border: none;</string>
                          <item row="4" column="0">
                           <widget class="QLabel" name="label_4">
                            <property name="text">
-                            <string>Prenom</string>
+                            <string>Last Name</string>
                            </property>
                           </widget>
                          </item>
@@ -731,14 +731,14 @@ QComboBox:focus {
                          <item row="0" column="1">
                           <widget class="QLabel" name="label_2">
                            <property name="text">
-                            <string>Poste</string>
+                            <string>Position</string>
                            </property>
                           </widget>
                          </item>
                          <item row="0" column="2">
                           <widget class="QLabel" name="label_15">
                            <property name="text">
-                            <string>Reponse</string>
+                            <string>Answer</string>
                            </property>
                           </widget>
                          </item>
@@ -996,8 +996,8 @@ border:none;
                   <widget class="QPushButton" name="pushbutton_add">
                    <property name="geometry">
                     <rect>
-                     <x>220</x>
-                     <y>20</y>
+                     <x>170</x>
+                     <y>10</y>
                      <width>271</width>
                      <height>61</height>
                     </rect>
@@ -1045,8 +1045,8 @@ QPushButton#pushbutton_add:disabled {
                   <widget class="QPushButton" name="pushButton_TRI1_2">
                    <property name="geometry">
                     <rect>
-                     <x>1280</x>
-                     <y>400</y>
+                     <x>1230</x>
+                     <y>390</y>
                      <width>141</width>
                      <height>51</height>
                     </rect>
@@ -1086,8 +1086,8 @@ QPushButton#pushButton_TRI1_2:disabled {
                   <widget class="QFrame" name="frame">
                    <property name="geometry">
                     <rect>
-                     <x>80</x>
-                     <y>110</y>
+                     <x>40</x>
+                     <y>90</y>
                      <width>581</width>
                      <height>741</height>
                     </rect>
@@ -1450,8 +1450,8 @@ QPushButton#pushbutton_delete:disabled {
                   <widget class="QLabel" name="label_26">
                    <property name="geometry">
                     <rect>
-                     <x>730</x>
-                     <y>50</y>
+                     <x>670</x>
+                     <y>40</y>
                      <width>201</width>
                      <height>71</height>
                     </rect>
@@ -1483,8 +1483,8 @@ QPushButton#pushbutton_delete:disabled {
                   <widget class="QLabel" name="label_27">
                    <property name="geometry">
                     <rect>
-                     <x>720</x>
-                     <y>460</y>
+                     <x>660</x>
+                     <y>450</y>
                      <width>331</width>
                      <height>71</height>
                     </rect>
@@ -1503,9 +1503,9 @@ QPushButton#pushbutton_delete:disabled {
                   <widget class="QTableView" name="tabc">
                    <property name="geometry">
                     <rect>
-                     <x>720</x>
+                     <x>660</x>
                      <y>120</y>
-                     <width>971</width>
+                     <width>941</width>
                      <height>251</height>
                     </rect>
                    </property>
@@ -1513,8 +1513,8 @@ QPushButton#pushbutton_delete:disabled {
                   <widget class="QPushButton" name="pushButton_10">
                    <property name="geometry">
                     <rect>
-                     <x>1480</x>
-                     <y>400</y>
+                     <x>1440</x>
+                     <y>390</y>
                      <width>91</width>
                      <height>61</height>
                     </rect>
@@ -1540,8 +1540,8 @@ border:none</string>
                   <widget class="QPushButton" name="STAT">
                    <property name="geometry">
                     <rect>
-                     <x>1120</x>
-                     <y>400</y>
+                     <x>1060</x>
+                     <y>390</y>
                      <width>131</width>
                      <height>51</height>
                     </rect>
@@ -1581,8 +1581,8 @@ QPushButton#STAT:disabled {
                   <widget class="QComboBox" name="comboBox_2">
                    <property name="geometry">
                     <rect>
-                     <x>730</x>
-                     <y>400</y>
+                     <x>700</x>
+                     <y>390</y>
                      <width>291</width>
                      <height>41</height>
                     </rect>
@@ -1606,9 +1606,9 @@ QPushButton#STAT:disabled {
                   <widget class="QTableView" name="tableView_2">
                    <property name="geometry">
                     <rect>
-                     <x>720</x>
-                     <y>520</y>
-                     <width>471</width>
+                     <x>660</x>
+                     <y>510</y>
+                     <width>651</width>
                      <height>281</height>
                     </rect>
                    </property>
@@ -1616,8 +1616,8 @@ QPushButton#STAT:disabled {
                   <widget class="QPushButton" name="pushButton_verifRessources">
                    <property name="geometry">
                     <rect>
-                     <x>1360</x>
-                     <y>520</y>
+                     <x>1420</x>
+                     <y>580</y>
                      <width>171</width>
                      <height>61</height>
                     </rect>
@@ -3407,8 +3407,8 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
                       <property name="geometry">
                        <rect>
                         <x>0</x>
-                        <y>-176</y>
-                        <width>1649</width>
+                        <y>0</y>
+                        <width>1218</width>
                         <height>1218</height>
                        </rect>
                       </property>
@@ -5373,10 +5373,10 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
                   <widget class="QStackedWidget" name="stackedWidget_7">
                    <property name="geometry">
                     <rect>
-                     <x>-20</x>
+                     <x>-150</x>
                      <y>20</y>
-                     <width>1591</width>
-                     <height>671</height>
+                     <width>1871</width>
+                     <height>961</height>
                     </rect>
                    </property>
                    <property name="currentIndex">
@@ -5386,11 +5386,16 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
                     <widget class="QFrame" name="frame_5">
                      <property name="geometry">
                       <rect>
-                       <x>320</x>
-                       <y>60</y>
-                       <width>401</width>
-                       <height>541</height>
+                       <x>180</x>
+                       <y>110</y>
+                       <width>571</width>
+                       <height>791</height>
                       </rect>
+                     </property>
+                     <property name="styleSheet">
+                      <string notr="true">background-color:#9d9d9d;
+ border:2px solid #E69A2A;
+  border-radius:8px;</string>
                      </property>
                      <property name="frameShape">
                       <enum>QFrame::Shape::NoFrame</enum>
@@ -5401,15 +5406,15 @@ QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
                      <widget class="QPushButton" name="push_Button_add_5">
                       <property name="geometry">
                        <rect>
-                        <x>22</x>
-                        <y>480</y>
-                        <width>121</width>
-                        <height>51</height>
+                        <x>60</x>
+                        <y>540</y>
+                        <width>151</width>
+                        <height>71</height>
                        </rect>
                       </property>
                       <property name="styleSheet">
                        <string notr="true">QPushButton{
-    background-color: rgb(44, 170, 37);
+    background-color:#FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
     border: 2px solid #E69A2D;
@@ -5442,184 +5447,15 @@ QPushButton:disabled {
                      <widget class="QPushButton" name="pushButton_c_3">
                       <property name="geometry">
                        <rect>
-                        <x>250</x>
-                        <y>480</y>
-                        <width>141</width>
-                        <height>51</height>
-                       </rect>
-                      </property>
-                      <property name="styleSheet">
-                       <string notr="true">QPushButton#pushButton_c {
-    background-color: #FFB43E;
-    color: white;
-    font: bold 14px &quot;Segoe UI&quot;;
-    border: 2px solid #E69A2D;
-    border-radius: 8px;
-    padding: 8px 16px;
-    outline: none;
-}
-
-QPushButton#pushButton_c:hover {
-    background-color: #E69A2D;
-    border-color: #D68926;
-}
-
-QPushButton#pushButton_c:pressed {
-    background-color: #D68926;
-    border-color: #B57420;
-    padding-top: 10px; /* Slight press effect */
-}
-
-QPushButton#pushButton_c:disabled {
-    background-color: #B0B0B0;
-    border-color: #909090;
-    color: #F0F0F0;
-}</string>
-                      </property>
-                      <property name="text">
-                       <string>UPDATE</string>
-                      </property>
-                     </widget>
-                     <widget class="QLabel" name="lmail_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>30</x>
-                        <y>330</y>
-                        <width>63</width>
-                        <height>20</height>
-                       </rect>
-                      </property>
-                      <property name="text">
-                       <string>Mail :</string>
-                      </property>
-                     </widget>
-                     <widget class="QLineEdit" name="adressef_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>150</x>
-                        <y>170</y>
-                        <width>221</width>
-                        <height>41</height>
-                       </rect>
-                      </property>
-                     </widget>
-                     <widget class="QLabel" name="lnumero_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>20</x>
-                        <y>260</y>
-                        <width>111</width>
-                        <height>20</height>
-                       </rect>
-                      </property>
-                      <property name="text">
-                       <string>Phone number :</string>
-                      </property>
-                     </widget>
-                     <widget class="QLineEdit" name="mailf_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>150</x>
-                        <y>320</y>
-                        <width>221</width>
-                        <height>41</height>
-                       </rect>
-                      </property>
-                     </widget>
-                     <widget class="QLineEdit" name="numerof_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>150</x>
-                        <y>250</y>
-                        <width>221</width>
-                        <height>41</height>
-                       </rect>
-                      </property>
-                     </widget>
-                     <widget class="QLineEdit" name="namef_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>150</x>
-                        <y>90</y>
-                        <width>221</width>
-                        <height>41</height>
-                       </rect>
-                      </property>
-                     </widget>
-                     <widget class="QLabel" name="adress_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>20</x>
-                        <y>180</y>
-                        <width>63</width>
-                        <height>20</height>
-                       </rect>
-                      </property>
-                      <property name="text">
-                       <string>Adress :</string>
-                      </property>
-                     </widget>
-                     <widget class="QLabel" name="lname_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>20</x>
-                        <y>90</y>
-                        <width>81</width>
-                        <height>41</height>
-                       </rect>
-                      </property>
-                      <property name="text">
-                       <string>Name :</string>
-                      </property>
-                     </widget>
-                     <widget class="QLineEdit" name="lineEdit_search_LCD_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>250</x>
-                        <y>390</y>
-                        <width>113</width>
-                        <height>26</height>
-                       </rect>
-                      </property>
-                     </widget>
-                     <widget class="QLabel" name="label_40">
-                      <property name="geometry">
-                       <rect>
-                        <x>30</x>
-                        <y>380</y>
-                        <width>181</width>
-                        <height>20</height>
-                       </rect>
-                      </property>
-                      <property name="text">
-                       <string>Search a supplier by his ID</string>
-                      </property>
-                     </widget>
-                     <widget class="QLabel" name="label_41">
-                      <property name="geometry">
-                       <rect>
-                        <x>10</x>
-                        <y>400</y>
-                        <width>241</width>
-                        <height>20</height>
-                       </rect>
-                      </property>
-                      <property name="text">
-                       <string>and display his info on the screen :</string>
-                      </property>
-                     </widget>
-                     <widget class="QPushButton" name="searchAndDisplayOnLCDButton_2">
-                      <property name="geometry">
-                       <rect>
-                        <x>130</x>
-                        <y>430</y>
-                        <width>131</width>
-                        <height>31</height>
+                        <x>330</x>
+                        <y>540</y>
+                        <width>151</width>
+                        <height>71</height>
                        </rect>
                       </property>
                       <property name="styleSheet">
                        <string notr="true">QPushButton{
-    background-color: rgb(44, 170, 37);
+    background-color:#FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
     border: 2px solid #E69A2D;
@@ -5646,7 +5482,142 @@ QPushButton:disabled {
 }</string>
                       </property>
                       <property name="text">
-                       <string>Search</string>
+                       <string>UPDATE</string>
+                      </property>
+                     </widget>
+                     <widget class="QLabel" name="lmail_2">
+                      <property name="geometry">
+                       <rect>
+                        <x>50</x>
+                        <y>410</y>
+                        <width>63</width>
+                        <height>20</height>
+                       </rect>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">border:0px;</string>
+                      </property>
+                      <property name="text">
+                       <string>Mail :</string>
+                      </property>
+                     </widget>
+                     <widget class="QLineEdit" name="adressef_2">
+                      <property name="geometry">
+                       <rect>
+                        <x>270</x>
+                        <y>170</y>
+                        <width>241</width>
+                        <height>51</height>
+                       </rect>
+                      </property>
+                     </widget>
+                     <widget class="QLabel" name="lnumero_2">
+                      <property name="geometry">
+                       <rect>
+                        <x>20</x>
+                        <y>290</y>
+                        <width>111</width>
+                        <height>20</height>
+                       </rect>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">border:0px;</string>
+                      </property>
+                      <property name="text">
+                       <string>Phone number :</string>
+                      </property>
+                     </widget>
+                     <widget class="QLineEdit" name="mailf_2">
+                      <property name="geometry">
+                       <rect>
+                        <x>270</x>
+                        <y>390</y>
+                        <width>241</width>
+                        <height>51</height>
+                       </rect>
+                      </property>
+                     </widget>
+                     <widget class="QLineEdit" name="numerof_2">
+                      <property name="geometry">
+                       <rect>
+                        <x>270</x>
+                        <y>270</y>
+                        <width>241</width>
+                        <height>51</height>
+                       </rect>
+                      </property>
+                     </widget>
+                     <widget class="QLineEdit" name="namef_2">
+                      <property name="geometry">
+                       <rect>
+                        <x>260</x>
+                        <y>70</y>
+                        <width>251</width>
+                        <height>51</height>
+                       </rect>
+                      </property>
+                     </widget>
+                     <widget class="QLabel" name="adress_2">
+                      <property name="geometry">
+                       <rect>
+                        <x>20</x>
+                        <y>180</y>
+                        <width>63</width>
+                        <height>20</height>
+                       </rect>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">border:0px;</string>
+                      </property>
+                      <property name="text">
+                       <string>Adress :</string>
+                      </property>
+                     </widget>
+                     <widget class="QLabel" name="lname_2">
+                      <property name="geometry">
+                       <rect>
+                        <x>20</x>
+                        <y>80</y>
+                        <width>81</width>
+                        <height>41</height>
+                       </rect>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">border:0px;</string>
+                      </property>
+                      <property name="text">
+                       <string>Name :</string>
+                      </property>
+                     </widget>
+                     <widget class="QPushButton" name="pushButton_c_4">
+                      <property name="geometry">
+                       <rect>
+                        <x>200</x>
+                        <y>650</y>
+                        <width>171</width>
+                        <height>71</height>
+                       </rect>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">QPushButton {
+    background-color: rgb(231, 0, 0);
+    color: white;
+    font: bold 14px &quot;Segoe UI&quot;;
+    border: 2px solid #E69A2D;
+    border-radius: 8px;
+    padding: 8px 16px;
+    outline: none;
+}
+
+
+QPushButton:disabled {
+    background-color: #B0B0B0;
+    border-color: #909090;
+    color: #F0F0F0;
+}</string>
+                      </property>
+                      <property name="text">
+                       <string>DELETE</string>
                       </property>
                      </widget>
                     </widget>
@@ -5655,9 +5626,15 @@ QPushButton:disabled {
                       <rect>
                        <x>740</x>
                        <y>50</y>
-                       <width>211</width>
-                       <height>41</height>
+                       <width>261</width>
+                       <height>51</height>
                       </rect>
+                     </property>
+                     <property name="minimumSize">
+                      <size>
+                       <width>171</width>
+                       <height>0</height>
+                      </size>
                      </property>
                      <property name="toolTip">
                       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;SUPPLIER LIST&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -5666,26 +5643,26 @@ QPushButton:disabled {
                       <string notr="true"/>
                      </property>
                      <property name="text">
-                      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700; color:#ffaa00;&quot;&gt;SUPPLIER LIST&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:22pt; font-weight:700; color:#ffaa00;&quot;&gt;PROVIDERS LIST&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                      </property>
                     </widget>
                     <widget class="QLineEdit" name="lineEdit_9">
                      <property name="geometry">
                       <rect>
-                       <x>750</x>
-                       <y>130</y>
-                       <width>271</width>
-                       <height>31</height>
+                       <x>880</x>
+                       <y>120</y>
+                       <width>341</width>
+                       <height>41</height>
                       </rect>
                      </property>
                     </widget>
                     <widget class="QComboBox" name="comboBox_4">
                      <property name="geometry">
                       <rect>
-                       <x>790</x>
-                       <y>560</y>
-                       <width>151</width>
-                       <height>31</height>
+                       <x>880</x>
+                       <y>600</y>
+                       <width>181</width>
+                       <height>41</height>
                       </rect>
                      </property>
                      <item>
@@ -5707,10 +5684,10 @@ QPushButton:disabled {
                     <widget class="QLabel" name="label_43">
                      <property name="geometry">
                       <rect>
-                       <x>730</x>
-                       <y>560</y>
-                       <width>81</width>
-                       <height>31</height>
+                       <x>800</x>
+                       <y>600</y>
+                       <width>91</width>
+                       <height>41</height>
                       </rect>
                      </property>
                      <property name="text">
@@ -5720,9 +5697,9 @@ QPushButton:disabled {
                     <widget class="QPushButton" name="pushButton_16">
                      <property name="geometry">
                       <rect>
-                       <x>1250</x>
-                       <y>541</y>
-                       <width>151</width>
+                       <x>1450</x>
+                       <y>570</y>
+                       <width>211</width>
                        <height>80</height>
                       </rect>
                      </property>
@@ -5789,97 +5766,52 @@ min-height:50px;
                     <widget class="QTableView" name="tabf_2">
                      <property name="geometry">
                       <rect>
-                       <x>740</x>
+                       <x>800</x>
                        <y>180</y>
-                       <width>571</width>
+                       <width>861</width>
                        <height>361</height>
                       </rect>
-                     </property>
-                    </widget>
-                    <widget class="QPushButton" name="pushButton_c_4">
-                     <property name="geometry">
-                      <rect>
-                       <x>1040</x>
-                       <y>560</y>
-                       <width>111</width>
-                       <height>31</height>
-                      </rect>
-                     </property>
-                     <property name="styleSheet">
-                      <string notr="true">QPushButton {
-    background-color: rgb(231, 0, 0);
-    color: white;
-    font: bold 14px &quot;Segoe UI&quot;;
-    border: 2px solid #E69A2D;
-    border-radius: 8px;
-    padding: 8px 16px;
-    outline: none;
-}
-
-
-QPushButton:disabled {
-    background-color: #B0B0B0;
-    border-color: #909090;
-    color: #F0F0F0;
-}</string>
-                     </property>
-                     <property name="text">
-                      <string>DELETE</string>
                      </property>
                     </widget>
                     <widget class="QPushButton" name="push_Button_add_6">
                      <property name="geometry">
                       <rect>
-                       <x>950</x>
-                       <y>560</y>
-                       <width>81</width>
-                       <height>31</height>
+                       <x>1100</x>
+                       <y>580</y>
+                       <width>91</width>
+                       <height>71</height>
                       </rect>
                      </property>
                      <property name="styleSheet">
-                      <string notr="true">QPushButton{
-    background-color: rgb(44, 170, 37);
-    color: white;
-    font: bold 14px &quot;Segoe UI&quot;;
-    border: 2px solid #E69A2D;
-    border-radius: 8px;
-    padding: 8px 16px;
-    outline: none;
-}
-
-QPushButton:hover {
-    background-color: #E69A2D;
-    border-color: #D68926;
-}
-
-QPushButton:pressed {
-    background-color: #D68926;
-    border-color: #B57420;
-    padding-top: 10px; /* Slight press effect */
-}
-
-QPushButton:disabled {
-    background-color: #B0B0B0;
-    border-color: #909090;
-    color: #F0F0F0;
-}</string>
+                      <string notr="true">border:none;
+background-color:none;</string>
                      </property>
                      <property name="text">
-                      <string>PDF</string>
+                      <string/>
+                     </property>
+                     <property name="icon">
+                      <iconset resource="resources.qrc">
+                       <normaloff>:/icons/Assets/pdf (2).png</normaloff>:/icons/Assets/pdf (2).png</iconset>
+                     </property>
+                     <property name="iconSize">
+                      <size>
+                       <width>50</width>
+                       <height>50</height>
+                      </size>
                      </property>
                     </widget>
                     <widget class="QPushButton" name="push_Button_add_7">
                      <property name="geometry">
                       <rect>
-                       <x>1160</x>
-                       <y>560</y>
-                       <width>81</width>
-                       <height>31</height>
+                       <x>1260</x>
+                       <y>590</y>
+                       <width>141</width>
+                       <height>41</height>
                       </rect>
                      </property>
                      <property name="styleSheet">
                       <string notr="true">QPushButton{
-    background-color: rgb(44, 170, 37);
+    background-color:#FFB43E;
     color: white;
     font: bold 14px &quot;Segoe UI&quot;;
     border: 2px solid #E69A2D;
@@ -5909,25 +5841,12 @@ QPushButton:disabled {
                       <string>QR </string>
                      </property>
                     </widget>
-                    <widget class="QLabel" name="qr_2">
-                     <property name="geometry">
-                      <rect>
-                       <x>1320</x>
-                       <y>250</y>
-                       <width>201</width>
-                       <height>191</height>
-                      </rect>
-                     </property>
-                     <property name="text">
-                      <string/>
-                     </property>
-                    </widget>
                     <widget class="QPushButton" name="push_Button_add_8">
                      <property name="geometry">
                       <rect>
-                       <x>1250</x>
-                       <y>560</y>
-                       <width>91</width>
+                       <x>1470</x>
+                       <y>590</y>
+                       <width>171</width>
                        <height>31</height>
                       </rect>
                      </property>
@@ -5961,6 +5880,38 @@ QPushButton:disabled {
                      </property>
                      <property name="text">
                       <string>Call</string>
+                     </property>
+                    </widget>
+                    <widget class="QLabel" name="qr_2">
+                     <property name="geometry">
+                      <rect>
+                       <x>1130</x>
+                       <y>690</y>
+                       <width>201</width>
+                       <height>191</height>
+                      </rect>
+                     </property>
+                     <property name="text">
+                      <string/>
+                     </property>
+                    </widget>
+                    <widget class="QLabel" name="label_39">
+                     <property name="geometry">
+                      <rect>
+                       <x>820</x>
+                       <y>130</y>
+                       <width>41</width>
+                       <height>31</height>
+                      </rect>
+                     </property>
+                     <property name="text">
+                      <string/>
+                     </property>
+                     <property name="pixmap">
+                      <pixmap resource="resources.qrc">:/icons/Assets/searchressources.png</pixmap>
+                     </property>
+                     <property name="scaledContents">
+                      <bool>true</bool>
                      </property>
                     </widget>
                    </widget>
