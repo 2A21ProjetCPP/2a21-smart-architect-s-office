@@ -86,22 +86,31 @@ bool Employee::supprimer(QString id) {
 
 QChartView* Employee::createPieChart() {
     QSqlQuery query;
-    query.prepare("SELECT salaire, COUNT(*) FROM employee GROUP BY salaire");
+    query.prepare("SELECT poste FROM employee");
     if (!query.exec()) {
         qWarning() << "Failed to execute query:" << query.lastError().text();
         return nullptr;
     }
 
-    QPieSeries *series = new QPieSeries();
+    // Count number of employees per 'poste'
+    QMap<QString, int> posteCounts;
 
     while (query.next()) {
-        QString salaire = query.value(0).toString().trimmed();
-        int count = query.value(1).toInt();
-
-        QString label = salaire + " DT";
-        series->append(label, count);
+        QString poste = query.value(0).toString();
+        posteCounts[poste]++;
     }
 
+    // Create pie series
+    QPieSeries *series = new QPieSeries();
+
+    // Add postes to the pie chart
+    for (auto it = posteCounts.constBegin(); it != posteCounts.constEnd(); ++it) {
+        if (it.value() > 0) {
+            series->append(it.key(), it.value());
+        }
+    }
+
+    // Customize pie slices (labels and percentages)
     for (QPieSlice *slice : series->slices()) {
         slice->setLabelVisible(true);
         slice->setLabel(QString("%1 (%2%)")
@@ -109,9 +118,10 @@ QChartView* Employee::createPieChart() {
                             .arg(slice->percentage() * 100, 0, 'f', 1));
     }
 
+    // Create and configure the chart
     QChart *chart = new QChart();
     chart->addSeries(series);
-    chart->setTitle("Distribution des employés par salaire");
+    chart->setTitle("Distribution des employés par poste");
     chart->legend()->setVisible(true);
     chart->legend()->setAlignment(Qt::AlignBottom);
 
@@ -120,6 +130,7 @@ QChartView* Employee::createPieChart() {
 
     return chartView;
 }
+
 
 
 void Employee::pdf(){

@@ -143,11 +143,6 @@ public:
     QVBoxLayout *verticalLayout_8;
     QWidget *widget_79;
     QGridLayout *gridLayout_9;
-    QWidget *paggingWidget_7;
-    QHBoxLayout *horizontalLayout_45;
-    QPushButton *pushButton_41;
-    QPushButton *goPage2;
-    QWidget *chartContainer_2;
     QWidget *widget_76;
     QGridLayout *gridLayout_31;
     QGroupBox *groupBox;
@@ -181,15 +176,25 @@ public:
     QPushButton *pushButton_40;
     QSpacerItem *horizontalSpacer_25;
     QPushButton *pdfButton_2;
-    QSpacerItem *horizontalSpacer_26;
     QPushButton *sortButton_2;
     QTableView *chantierTable;
+    QWidget *paggingWidget_7;
+    QHBoxLayout *horizontalLayout_45;
+    QSpacerItem *horizontalSpacer_2;
+    QPushButton *pushButton_41;
+    QPushButton *goPage2;
+    QWidget *chartContainer_2;
     QWidget *chantierP2;
     QVBoxLayout *verticalLayout_9;
     QWidget *widget_84;
     QVBoxLayout *verticalLayout_11;
     QWidget *widget_88;
     QVBoxLayout *verticalLayout_10;
+    QWidget *widget_22;
+    QHBoxLayout *horizontalLayout_15;
+    QSpacerItem *horizontalSpacer_3;
+    QPushButton *goPage1;
+    QPushButton *pushButton_44;
     QWidget *widget_85;
     QVBoxLayout *verticalLayout_7;
     QLabel *label_61;
@@ -199,8 +204,6 @@ public:
     QSpacerItem *horizontalSpacer;
     QPushButton *addPromptImage;
     QSpacerItem *horizontalSpacer_27;
-    QPushButton *goPage1;
-    QPushButton *pushButton_44;
     QWidget *widget_87;
     QHBoxLayout *horizontalLayout_10;
     QSpacerItem *horizontalSpacer_28;
@@ -1329,42 +1332,6 @@ public:
         widget_79->setObjectName("widget_79");
         gridLayout_9 = new QGridLayout(widget_79);
         gridLayout_9->setObjectName("gridLayout_9");
-        paggingWidget_7 = new QWidget(widget_79);
-        paggingWidget_7->setObjectName("paggingWidget_7");
-        paggingWidget_7->setStyleSheet(QString::fromUtf8("QPushButton{\n"
-"background-color:none;\n"
-"border:none;\n"
-"}"));
-        horizontalLayout_45 = new QHBoxLayout(paggingWidget_7);
-        horizontalLayout_45->setSpacing(0);
-        horizontalLayout_45->setObjectName("horizontalLayout_45");
-        horizontalLayout_45->setContentsMargins(0, 0, 0, 0);
-        pushButton_41 = new QPushButton(paggingWidget_7);
-        pushButton_41->setObjectName("pushButton_41");
-        QIcon icon12;
-        icon12.addFile(QString::fromUtf8(":/icons/Assets/1-active.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_41->setIcon(icon12);
-        pushButton_41->setIconSize(QSize(24, 24));
-
-        horizontalLayout_45->addWidget(pushButton_41);
-
-        goPage2 = new QPushButton(paggingWidget_7);
-        goPage2->setObjectName("goPage2");
-        QIcon icon13;
-        icon13.addFile(QString::fromUtf8(":/icons/Assets/2-inactive.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        goPage2->setIcon(icon13);
-        goPage2->setIconSize(QSize(24, 24));
-
-        horizontalLayout_45->addWidget(goPage2);
-
-
-        gridLayout_9->addWidget(paggingWidget_7, 0, 1, 1, 1);
-
-        chartContainer_2 = new QWidget(widget_79);
-        chartContainer_2->setObjectName("chartContainer_2");
-
-        gridLayout_9->addWidget(chartContainer_2, 2, 1, 1, 1);
-
         widget_76 = new QWidget(widget_79);
         widget_76->setObjectName("widget_76");
         widget_76->setMinimumSize(QSize(411, 0));
@@ -1525,9 +1492,9 @@ public:
 "border:none;\n"
 "color:black;\n"
 "}"));
-        QIcon icon14;
-        icon14.addFile(QString::fromUtf8(":/icons/Assets/add-image.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        addImage->setIcon(icon14);
+        QIcon icon12;
+        icon12.addFile(QString::fromUtf8(":/icons/Assets/add-image.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        addImage->setIcon(icon12);
         addImage->setIconSize(QSize(30, 30));
 
         horizontalLayout_42->addWidget(addImage);
@@ -1680,9 +1647,9 @@ public:
 "background-color:none;\n"
 "border:none;\n"
 "}"));
-        QIcon icon15;
-        icon15.addFile(QString::fromUtf8(":/icons/Assets/search.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_40->setIcon(icon15);
+        QIcon icon13;
+        icon13.addFile(QString::fromUtf8(":/icons/Assets/search.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_40->setIcon(icon13);
         pushButton_40->setIconSize(QSize(40, 40));
 
         horizontalLayout_44->addWidget(pushButton_40);
@@ -1701,10 +1668,6 @@ public:
         pdfButton_2->setIconSize(QSize(40, 40));
 
         horizontalLayout_44->addWidget(pdfButton_2);
-
-        horizontalSpacer_26 = new QSpacerItem(100, 20, QSizePolicy::Policy::MinimumExpanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_44->addItem(horizontalSpacer_26);
 
         sortButton_2 = new QPushButton(widget_81);
         sortButton_2->setObjectName("sortButton_2");
@@ -1748,6 +1711,48 @@ public:
 
         gridLayout_9->addWidget(widget_80, 1, 1, 1, 1);
 
+        paggingWidget_7 = new QWidget(widget_79);
+        paggingWidget_7->setObjectName("paggingWidget_7");
+        paggingWidget_7->setStyleSheet(QString::fromUtf8("QPushButton{\n"
+"background-color:none;\n"
+"border:none;\n"
+"}"));
+        horizontalLayout_45 = new QHBoxLayout(paggingWidget_7);
+        horizontalLayout_45->setSpacing(0);
+        horizontalLayout_45->setObjectName("horizontalLayout_45");
+        horizontalLayout_45->setContentsMargins(0, 0, 0, 0);
+        horizontalSpacer_2 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_45->addItem(horizontalSpacer_2);
+
+        pushButton_41 = new QPushButton(paggingWidget_7);
+        pushButton_41->setObjectName("pushButton_41");
+        pushButton_41->setMaximumSize(QSize(36, 30));
+        QIcon icon14;
+        icon14.addFile(QString::fromUtf8(":/icons/Assets/1-active.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_41->setIcon(icon14);
+        pushButton_41->setIconSize(QSize(24, 24));
+
+        horizontalLayout_45->addWidget(pushButton_41);
+
+        goPage2 = new QPushButton(paggingWidget_7);
+        goPage2->setObjectName("goPage2");
+        goPage2->setMaximumSize(QSize(36, 30));
+        QIcon icon15;
+        icon15.addFile(QString::fromUtf8(":/icons/Assets/2-inactive.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        goPage2->setIcon(icon15);
+        goPage2->setIconSize(QSize(24, 24));
+
+        horizontalLayout_45->addWidget(goPage2);
+
+
+        gridLayout_9->addWidget(paggingWidget_7, 0, 1, 1, 1);
+
+        chartContainer_2 = new QWidget(widget_79);
+        chartContainer_2->setObjectName("chartContainer_2");
+
+        gridLayout_9->addWidget(chartContainer_2, 2, 1, 1, 1);
+
 
         verticalLayout_8->addWidget(widget_79);
 
@@ -1755,7 +1760,9 @@ public:
         chantierP2 = new QWidget();
         chantierP2->setObjectName("chantierP2");
         verticalLayout_9 = new QVBoxLayout(chantierP2);
+        verticalLayout_9->setSpacing(0);
         verticalLayout_9->setObjectName("verticalLayout_9");
+        verticalLayout_9->setContentsMargins(0, 0, 0, 0);
         widget_84 = new QWidget(chantierP2);
         widget_84->setObjectName("widget_84");
         widget_84->setMinimumSize(QSize(0, 473));
@@ -1766,6 +1773,43 @@ public:
         widget_88->setMinimumSize(QSize(0, 0));
         verticalLayout_10 = new QVBoxLayout(widget_88);
         verticalLayout_10->setObjectName("verticalLayout_10");
+        widget_22 = new QWidget(widget_88);
+        widget_22->setObjectName("widget_22");
+        widget_22->setStyleSheet(QString::fromUtf8("QPushButton{\n"
+"background-color:none;\n"
+"border:none;\n"
+"}"));
+        horizontalLayout_15 = new QHBoxLayout(widget_22);
+        horizontalLayout_15->setSpacing(0);
+        horizontalLayout_15->setObjectName("horizontalLayout_15");
+        horizontalLayout_15->setContentsMargins(0, 0, 0, 0);
+        horizontalSpacer_3 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_15->addItem(horizontalSpacer_3);
+
+        goPage1 = new QPushButton(widget_22);
+        goPage1->setObjectName("goPage1");
+        goPage1->setMaximumSize(QSize(36, 30));
+        QIcon icon16;
+        icon16.addFile(QString::fromUtf8(":/icons/Assets/1-inactive.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        goPage1->setIcon(icon16);
+        goPage1->setIconSize(QSize(24, 24));
+
+        horizontalLayout_15->addWidget(goPage1);
+
+        pushButton_44 = new QPushButton(widget_22);
+        pushButton_44->setObjectName("pushButton_44");
+        pushButton_44->setMaximumSize(QSize(36, 30));
+        QIcon icon17;
+        icon17.addFile(QString::fromUtf8(":/icons/Assets/2-ative.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        pushButton_44->setIcon(icon17);
+        pushButton_44->setIconSize(QSize(24, 24));
+
+        horizontalLayout_15->addWidget(pushButton_44);
+
+
+        verticalLayout_10->addWidget(widget_22);
+
         widget_85 = new QWidget(widget_88);
         widget_85->setObjectName("widget_85");
         widget_85->setMaximumSize(QSize(800, 500));
@@ -1809,7 +1853,7 @@ public:
 "border:none;\n"
 "color:black;\n"
 "}"));
-        addPromptImage->setIcon(icon14);
+        addPromptImage->setIcon(icon12);
         addPromptImage->setIconSize(QSize(40, 40));
 
         horizontalLayout_9->addWidget(addPromptImage);
@@ -1817,24 +1861,6 @@ public:
         horizontalSpacer_27 = new QSpacerItem(221, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
 
         horizontalLayout_9->addItem(horizontalSpacer_27);
-
-        goPage1 = new QPushButton(widget_86);
-        goPage1->setObjectName("goPage1");
-        QIcon icon16;
-        icon16.addFile(QString::fromUtf8(":/icons/Assets/1-inactive.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        goPage1->setIcon(icon16);
-        goPage1->setIconSize(QSize(24, 24));
-
-        horizontalLayout_9->addWidget(goPage1);
-
-        pushButton_44 = new QPushButton(widget_86);
-        pushButton_44->setObjectName("pushButton_44");
-        QIcon icon17;
-        icon17.addFile(QString::fromUtf8(":/icons/Assets/2-ative.svg"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        pushButton_44->setIcon(icon17);
-        pushButton_44->setIconSize(QSize(24, 24));
-
-        horizontalLayout_9->addWidget(pushButton_44);
 
 
         verticalLayout_7->addWidget(widget_86);
@@ -4506,8 +4532,6 @@ public:
         comboBox_2->setItemText(2, QCoreApplication::translate("Gemployee", "ID", nullptr));
 
         pushButton_verifRessources->setText(QCoreApplication::translate("Gemployee", "verifi\303\251 source", nullptr));
-        pushButton_41->setText(QString());
-        goPage2->setText(QString());
         groupBox->setTitle(QCoreApplication::translate("Gemployee", "Add ConstructionSite", nullptr));
         label_55->setText(QCoreApplication::translate("Gemployee", "Construction Name", nullptr));
         label_56->setText(QCoreApplication::translate("Gemployee", "Priority", nullptr));
@@ -4523,11 +4547,13 @@ public:
         pushButton_40->setText(QString());
         pdfButton_2->setText(QString());
         sortButton_2->setText(QString());
+        pushButton_41->setText(QString());
+        goPage2->setText(QString());
+        goPage1->setText(QString());
+        pushButton_44->setText(QString());
         label_61->setText(QCoreApplication::translate("Gemployee", "3D Model Generator", nullptr));
         promptImage->setText(QString());
         addPromptImage->setText(QString());
-        goPage1->setText(QString());
-        pushButton_44->setText(QString());
         GenerateButton->setText(QCoreApplication::translate("Gemployee", "Generate", nullptr));
         AddTask->setText(QCoreApplication::translate("Gemployee", "Add", nullptr));
         groupBox_8->setTitle(QCoreApplication::translate("Gemployee", "Add Task", nullptr));
